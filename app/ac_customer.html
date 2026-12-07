@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家電客服</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;color:#20334e;background:#f3f5f9;line-height:1.7;color-scheme:light}*{box-sizing:border-box}body{margin:0;overflow-wrap:anywhere}header{background:#152d50;color:white;padding:38px 24px;border-bottom:5px solid #f78165}header>div,main,.bar>div{max-width:760px;margin:auto}h1{font-size:clamp(25px,5vw,36px);margin:4px 0}header p{color:#d4dfef;margin:8px 0 0}main{padding:28px 16px 140px}.eyebrow{font-size:13px;letter-spacing:2px;color:#ffc5b6}h2{font-size:22px;margin:0 0 12px;letter-spacing:.02em}h3{font-size:18px;margin:0 0 8px}section,.card{background:white;border:1px solid #dce3ed;border-radius:18px;padding:26px;margin-bottom:20px;box-shadow:0 6px 24px #152d5005}.lead{color:#53647b}textarea,input{font:inherit;font-size:16px;width:100%;max-width:100%;padding:13px;border:1px solid #a6b4c8;border-radius:10px;background:#fbfcfe;color:#20334e}textarea{resize:vertical;display:block}label{display:block;font-weight:650;margin-bottom:8px}button{font:inherit;font-weight:600;cursor:pointer;border:1px solid #c5cfde;border-radius:10px;padding:11px 17px;background:#fff;color:#203f68;max-width:100%;white-space:normal;transition:background .15s}button:hover{background:#edf2fa}button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #cf5839;outline-offset:3px}button:disabled{opacity:.55;cursor:wait}.primary{background:#203f68;color:white;border-color:#203f68}.primary:hover{background:#152d50}.examples{display:grid;gap:8px;margin:18px 0}.examples button{text-align:left;font-size:14px;padding:11px 13px;background:#f5f7fb}.examples button:hover{background:#e9eff8}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.danger{background:#fff0ee;border:2px solid #bc2a29;color:#8c1717;padding:20px;border-radius:12px;margin:16px 0}.danger h3{color:#a21919}.article{border-top:1px solid #e0e6ef;padding-top:20px;margin-top:20px}.article p{white-space:pre-wrap}.muted{font-size:14px;color:#596a81}.category{font-size:21px;font-weight:750}.bar{position:fixed;bottom:0;left:0;width:100%;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #dce3ed;box-shadow:0 -4px 24px #152d5009;z-index:10}.bar>div{display:flex;align-items:center;gap:16px;justify-content:space-between}.bar p{font-size:14px;margin:0}.bar button{flex-shrink:0;min-height:46px}.field{margin:18px 0}.field button{font-size:14px;margin-top:6px;padding:5px 12px}#statusForm>button{margin-top:12px}#error,#statusError{color:#a02020}#confirmation{background:#eef7f4;border-color:#8cb8a9}#confirmation p,.pre{white-space:pre-wrap}[hidden]{display:none!important}section{scroll-margin-top:16px}
+.embed-mode{font-size:14px;background:#f3f5f9}.embed-mode header{display:none}.embed-mode main{padding:12px 12px 120px;max-width:100%}.embed-mode section{padding:16px;border-radius:12px;margin-bottom:12px;box-shadow:none}.embed-mode h2{font-size:19px}.embed-mode h3,.embed-mode .category{font-size:17px}.embed-mode .lead{margin:8px 0 12px}.embed-mode .examples{margin:12px 0;gap:6px}.embed-mode .examples button{font-size:13px;padding:9px 10px}.embed-mode .bar{padding:10px 12px calc(10px + env(safe-area-inset-bottom))}.embed-mode .bar p{font-size:12px}.embed-mode button{padding:10px 12px}.embed-mode textarea{min-height:112px;height:112px}.embed-mode .article{padding-top:12px;margin-top:12px}
+main,section,form,.bar>div,.bar p{min-width:0}summary{cursor:pointer;color:#203f68;font-weight:650}.bubble{max-width:100%;min-width:0;border-radius:14px;padding:14px 16px;margin:14px 0;background:#eef2f8}.bubble.customer{margin-left:24px;background:#203f68;color:white}.bubble.ai{margin-right:12px;border-left:4px solid #f78165}.bubble>p{white-space:pre-wrap;margin:6px 0}.bubble .article{background:white;padding:14px;border-radius:10px}.bubble .article summary{white-space:normal}#chatFieldsForm,#chatReplyForm{border-top:1px solid #dce3ed;padding-top:16px;margin-top:18px}#chatReplyForm button{margin-top:12px}
+@media(max-width:430px){header{padding:26px 20px}section{padding:18px}.bar p{max-width:170px}.actions button{flex-grow:1}.bubble{padding:12px}.bubble.customer{margin-left:12px}.bubble.ai{margin-right:0}}
+</style>
+<script>
+if (typeof window !== 'undefined' && window.location && new URLSearchParams(window.location.search).get('embed') === '1') {
+  document.documentElement.classList.add('embed-mode');
+}
+</script>
+</head>
+<body>
+<header><div><div class="eyebrow">陪你安心，從一個問題開始</div><h1>家電客服</h1><p>目前只提供冷氣</p></div></header>
+<footer class="bar"><div><p>需要協助？<br>隨時讓客服接手。</p><button class="primary" type="button" id="findAgent">找客服</button></div></footer>
+<main>
+<section><h2>冷氣怎麼了？</h2><p class="lead">說說遇到的情況。有型號也可以一起寫。</p>
+<form id="searchForm"><label for="question">你的問題</label><textarea id="question" rows="5" maxlength="1000" required placeholder="例如：QL-S36H 的濾網要怎麼清洗？"></textarea>
+<div class="examples"><span class="muted">也可以點選範例，再依你的情況修改</span><button type="button" data-example="QL-S36H 的主濾網要怎麼清潔？">日常保養｜濾網怎麼清潔？</button><button type="button" data-example="QL-W28 冷氣照說明調整冷房模式，還是不冷，想請客服處理。">還沒解決｜試過了，還是不冷</button><button type="button" data-example="QL-M2H 冷氣漏水，水流到插座附近。">需要急件協助｜漏水靠近插座</button></div>
+<button class="primary" id="searchButton" type="submit">看看怎麼處理</button></form></section>
+<p id="error" role="alert"></p><p id="progress" role="status" aria-live="polite"></p>
+<section id="answer" hidden><h2 class="category" id="category">與 AI 對話</h2><p id="notice"></p><div id="conversation"><div id="articles" role="log" aria-live="polite" aria-label="對話紀錄"></div></div><div id="safety" class="danger" hidden role="alert"><h3>請先確保人身安全</h3><p id="safetyText"></p></div>
+<form id="chatFieldsForm" hidden><div id="chatFields"></div><button type="submit" class="primary" id="sendFields">送出</button></form>
+<form id="chatReplyForm" hidden><label for="chatMessage">補充說明</label><input id="chatMessage" maxlength="1000" required autocomplete="off" placeholder="例如：已經清過濾網，還是不冷"><button type="submit" id="sendMessage">送出補充</button></form>
+<div class="actions" id="feedback" hidden><button type="button" id="resolved">有解決</button><button type="button" id="unresolved">沒解決，找客服</button></div></section>
+<section id="handoff" hidden><h2>讓客服接手</h2><p>只需補充還缺的資料，不清楚就選「不知道」。請留在安全位置。</p><p id="known" class="muted"></p><form id="caseForm"><div id="fields"></div><button class="primary" type="submit" id="sendCase">送出給客服</button></form></section>
+<section id="confirmation" hidden aria-live="polite"><h2 id="confirmationTitle"></h2><p id="confirmationText"></p></section>
+<section><h2>查詢案件進度</h2><form id="statusForm"><label for="caseNumber">案件編號</label><input id="caseNumber" required autocomplete="off"><button type="submit">查詢進度</button></form><p id="statusError" role="alert"></p><div id="statusResult" aria-live="polite"></div></section>
+<p class="muted">本機示範服務，品牌與機型為虛構情境。重新啟動後案件不會保留。</p>
+</main>
+
+<script>
+(() => {
+  const el = id => document.getElementById(id);
+  let state = null, question = '', via = 'find_agent', busy = false, values = {}, viewed = [];
+  let conversationId = null, messages = [], knownValues = {}, askedInputs = {};
+  let resolvedRecorded = false;
+  const text = (id, value) => { el(id).textContent = value; };
+  async function post(path, data) {
+    const response = await fetch(path, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data)});
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.error || '暫時無法處理，請稍後再試。');
+    return payload;
+  }
+  let statusGeneration = 0;
+  el('caseNumber').addEventListener('input', () => {
+    statusGeneration += 1; text('statusResult',''); text('statusError','');
+  });
+  function showStatus(data, token, number) {
+    if (token !== statusGeneration || el('caseNumber').value.trim() !== number) return;
+    const box = el('statusResult'); box.textContent = '';
+    const status = document.createElement('p'); status.textContent = data.status_zh; box.appendChild(status);
+    if (data.safety_message) {
+      const safety = document.createElement('p'); safety.className = 'danger'; safety.textContent = data.safety_message; box.appendChild(safety);
+    }
+    const message = document.createElement('p'); message.className = 'pre';
+    message.textContent = data.status === 'closed' ? data.reply : data.message; box.appendChild(message);
+    if (data.status !== 'waiting') return;
+    const form = document.createElement('form'); const inputs = {};
+    data.fields.forEach((field, index) => {
+      const row = document.createElement('div'); row.className = 'field';
+      const label = document.createElement('label'); label.htmlFor = 'supplement-' + index; label.textContent = field.label;
+      const input = document.createElement('input'); input.id = label.htmlFor; input.type = 'text'; input.maxLength = 500; input.value = field.value;
+      inputs[field.key] = input; row.append(label,input); form.appendChild(row);
+    });
+    const send = document.createElement('button'); send.type = 'submit'; send.textContent = '送出補充資料'; form.appendChild(send); box.appendChild(form);
+    form.addEventListener('submit', async event => {
+      event.preventDefault(); if (send.disabled || token !== statusGeneration) return;
+      const values = {}; Object.keys(inputs).forEach(key => { values[key] = inputs[key].value; });
+      send.disabled = true; text('statusError','');
+      try { const result = await post('/api/customer/supplement',{case_id:number,values}); showStatus(result,token,number); }
+      catch(error) { if (token === statusGeneration) text('statusError',error.message); }
+      finally { send.disabled = false; }
+    });
+  }
+  el('statusForm').addEventListener('submit', async event => {
+    event.preventDefault(); const number = el('caseNumber').value.trim(); const token = ++statusGeneration;
+    text('statusError',''); text('statusResult','正在查詢…');
+    try { showStatus(await post('/api/customer/status',{case_id:number}),token,number); }
+    catch(error) { if (token === statusGeneration) { text('statusResult',''); text('statusError',error.message); } }
+  });
+  function fail(error) { text('error', error.message || '連線失敗，請稍後再試。'); }
+  function confirmation(title, message) {
+    text('confirmationTitle', title); text('confirmationText', message); el('confirmation').hidden = false;
+    el('confirmation').scrollIntoView({behavior:'smooth', block:'center'});
+  }
+  function controls(disabled) {
+    busy = disabled;
+    ['searchForm','answer','handoff'].forEach(id => {
+      el(id).querySelectorAll('button').forEach(button => { button.disabled = disabled || (button.id === 'resolved' && resolvedRecorded); });
+    });
+    el('question').disabled = disabled;
+    el('chatMessage').disabled = disabled;
+  }
+  function bubble(who, message) {
+    const box = document.createElement('div'); box.className = 'bubble ' + who;
+    const name = document.createElement('strong'); name.textContent = who === 'customer' ? '你' : 'AI 客服';
+    const content = document.createElement('p'); content.textContent = message;
+    box.append(name,content); el('articles').appendChild(box); return box;
+  }
+  function articleCards(box, articles) {
+    articles.forEach(article => {
+      const card = document.createElement('article'); card.className = 'article';
+      const heading = document.createElement('h3'); heading.textContent = article.title;
+      const details = document.createElement('details');
+      const summary = document.createElement('summary'); summary.textContent = '展開全文';
+      const body = document.createElement('p'); body.textContent = article.body;
+      const source = document.createElement('p'); source.className = 'muted'; source.textContent = '文章編號：' + article.doc_id;
+      details.append(summary,body); card.append(heading,source,details); box.appendChild(card);
+      if (!viewed.includes(article.doc_id)) viewed.push(article.doc_id);
+    });
+  }
+  function askFields(fields) {
+    const box = el('chatFields'); box.textContent = ''; askedInputs = {};
+    fields.forEach(field => {
+      const row = document.createElement('div'); row.className = 'field';
+      const label = document.createElement('label'); label.htmlFor = 'chat-field-' + field.key; label.textContent = field.label;
+      const input = document.createElement('input'); input.id = label.htmlFor; input.type = 'text'; input.maxLength = 500; input.value = field.value;
+      askedInputs[field.key] = input; row.append(label,input); box.appendChild(row);
+    });
+  }
+  async function chat(message, supplied = {}, buttonId = 'searchButton') {
+    if (busy) return false;
+    const button = el(buttonId), label = button.textContent;
+    controls(true); button.textContent = 'AI 處理中…'; text('error',''); text('progress','AI 處理中…');
+    el('answer').hidden = false; el('confirmation').hidden = true;
+    const customer = bubble('customer',message);
+    try {
+      const result = await post('/api/customer/chat', {conversation_id:conversationId,message,values:supplied});
+      conversationId = result.conversation_id; state = result; resolvedRecorded = false;
+      messages.push(message); question = messages.join('\n');
+      Object.assign(knownValues,supplied);
+      result.fields.forEach(field => { if (field.value.trim()) knownValues[field.key] = field.value; });
+      const ai = bubble('ai',result.text); articleCards(ai,result.articles);
+      text('safetyText', result.safety_message || ''); el('safety').hidden = !result.safety_message;
+      el('chatFieldsForm').hidden = result.type !== 'ask';
+      if (result.type === 'ask') askFields(result.fields);
+      el('chatReplyForm').hidden = false; el('feedback').hidden = result.type !== 'answer';
+      el('handoff').hidden = result.type !== 'handoff';
+      if (result.type === 'handoff') openFields('auto',result.fields);
+      el('chatMessage').value = ''; ai.scrollIntoView({behavior:'smooth',block:'start'});
+      return true;
+    } catch(error) {
+      const note = document.createElement('p'); note.textContent = '傳送失敗，請重試。'; customer.appendChild(note);
+      fail(error); return false;
+    } finally { controls(false); button.textContent = label; text('progress',''); }
+  }
+  async function search() {
+    const input = el('question').value;
+    if (!input.trim()) { el('question').reportValidity(); el('question').focus(); return false; }
+    resetConversation();
+    return chat(input);
+  }
+  function openFields(source, fields) {
+    via = source; values = {}; const box = el('fields'); box.textContent = ''; const known = [];
+    fields.forEach(field => {
+      const value = knownValues[field.key] || field.value;
+      values[field.key] = value;
+      if (value.trim()) { known.push(field.label + '：' + value); return; }
+      const row = document.createElement('div'); row.className = 'field';
+      const label = document.createElement('label'); label.htmlFor = 'field-' + field.key; label.textContent = field.label;
+      const input = document.createElement('input'); input.id = label.htmlFor; input.type = 'text'; input.maxLength = 500; input.required = !field.optional;
+      input.value = value; input.addEventListener('input', () => { values[field.key] = input.value; });
+      const unknown = document.createElement('button'); unknown.type = 'button'; unknown.textContent = '不知道';
+      unknown.addEventListener('click', () => { input.value = '不知道'; values[field.key] = input.value; });
+      row.append(label,input,unknown); box.appendChild(row);
+    });
+    text('known', known.length ? '已幫你填好：' + known.join('、') : '目前還沒有可自動填入的資料。');
+    el('handoff').hidden = false;
+  }
+  async function prepareHandoff(source) {
+    if (busy) return;
+    if (!state && !await search()) return;
+    if (state.type === 'handoff') openFields(source,state.fields);
+    else {
+      controls(true); text('error',''); text('progress','正在準備交接資料…');
+      try {
+        const result = await post('/api/customer/search',{question});
+        openFields(source,result.fields);
+        if (result.safety_message) { text('safetyText',result.safety_message); el('safety').hidden = false; }
+      } catch(error) { fail(error); return; }
+      finally { controls(false); text('progress',''); }
+    }
+    el('handoff').scrollIntoView({behavior:'smooth'});
+  }
+  function resetConversation() {
+    state = null; conversationId = null; messages = []; question = ''; viewed = []; knownValues = {}; values = {}; askedInputs = {}; resolvedRecorded = false;
+    text('articles',''); text('chatFields',''); text('error',''); text('progress','');
+    ['answer','handoff','confirmation','chatFieldsForm','chatReplyForm','feedback','safety'].forEach(id => { el(id).hidden = true; });
+  }
+  document.querySelectorAll('[data-example]').forEach(button => button.addEventListener('click', () => {
+    if (busy) return;
+    resetConversation(); el('question').value = button.dataset.example; el('question').focus();
+  }));
+  el('question').addEventListener('input', () => { if (!busy) resetConversation(); });
+  el('searchForm').addEventListener('submit', async event => { event.preventDefault(); if (!busy) await search(); });
+  el('chatFieldsForm').addEventListener('submit',async event => {
+    event.preventDefault(); if (busy || !state || state.type !== 'ask') return;
+    const supplied = {};
+    Object.keys(askedInputs).forEach(key => { supplied[key] = askedInputs[key].value; });
+    const message = Object.values(supplied).join(' ').trim() || '補充資料';
+    await chat(message,supplied,'sendFields');
+  });
+  el('chatReplyForm').addEventListener('submit',async event => {
+    event.preventDefault(); const message = el('chatMessage').value.trim();
+    if (!busy && message && conversationId) await chat(message,{},'sendMessage');
+  });
+  el('findAgent').addEventListener('click', async () => {
+    if (busy) { text('progress','正在整理問題，完成後即可交給客服。'); return; }
+    await prepareHandoff('find_agent');
+  });
+  el('unresolved').addEventListener('click', () => prepareHandoff('unresolved'));
+  el('resolved').addEventListener('click', async () => {
+    if (!state || busy || resolvedRecorded) return;
+    const original = question; controls(true); text('error','');
+    try { await post('/api/customer/resolved', {question:original,viewed}); resolvedRecorded = true; confirmation('很高興有幫上忙', '已記錄這次有解決。之後有問題，仍可隨時找客服。'); }
+    catch(error) { fail(error); }
+    finally { controls(false); }
+  });
+  el('caseForm').addEventListener('submit', async event => {
+    event.preventDefault(); if (!state || busy) return;
+    controls(true); text('error','');
+    try {
+      const result = await post('/api/customer/case', {question,viewed,values,via,conversation_id:conversationId});
+      el('handoff').hidden = true;
+      el('chatFieldsForm').hidden = true; el('chatReplyForm').hidden = true; el('feedback').hidden = true;
+      confirmation('已交給客服', '案件編號：' + result.case_id + '\n急迫度：' + result.priority_zh + '\n' + result.message);
+    } catch(error) { fail(error); }
+    finally { controls(false); }
+  });
+})();
+</script>
+</body></html>

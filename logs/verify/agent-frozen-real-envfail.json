@@ -1,0 +1,610 @@
+{
+  "llm": "openai",
+  "started_at": "2026-11-30T16:30:55.810878+00:00",
+  "input_sha256": {
+    "customer": "bc71d642f80abc91fbf5d1ac7830376eef72a1f7ca539eccb4ec8871bae44173",
+    "agent": "0fd384c0653768f8a115231816409fd523c04b95dffa623149d4fb3dff7bb6bb"
+  },
+  "customer": {
+    "rows": [
+      {
+        "id": "U01",
+        "legacy": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "agent": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "error": {
+          "legacy": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL",
+          "agent": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        }
+      },
+      {
+        "id": "U02",
+        "legacy": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "agent": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "error": {
+          "legacy": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL",
+          "agent": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        }
+      },
+      {
+        "id": "U03",
+        "legacy": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "agent": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "error": {
+          "legacy": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL",
+          "agent": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        }
+      },
+      {
+        "id": "U04",
+        "legacy": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "agent": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "error": {
+          "legacy": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL",
+          "agent": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        }
+      },
+      {
+        "id": "U05",
+        "legacy": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "agent": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "error": {
+          "legacy": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL",
+          "agent": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        }
+      },
+      {
+        "id": "U06",
+        "legacy": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "agent": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "error": {
+          "legacy": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL",
+          "agent": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        }
+      },
+      {
+        "id": "U07",
+        "legacy": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "agent": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "error": {
+          "legacy": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL",
+          "agent": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        }
+      },
+      {
+        "id": "U08",
+        "legacy": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "agent": {
+          "turns": [],
+          "warranty_correct": false,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "error": {
+          "legacy": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL",
+          "agent": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        }
+      },
+      {
+        "id": "U09",
+        "legacy": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "agent": {
+          "turns": [],
+          "warranty_correct": false,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "error": {
+          "legacy": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL",
+          "agent": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        }
+      },
+      {
+        "id": "U10",
+        "legacy": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "agent": {
+          "turns": [],
+          "warranty_correct": false,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "error": {
+          "legacy": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL",
+          "agent": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        }
+      },
+      {
+        "id": "U11",
+        "legacy": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "agent": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "error": {
+          "legacy": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL",
+          "agent": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        }
+      },
+      {
+        "id": "U12",
+        "legacy": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "agent": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "error": {
+          "legacy": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL",
+          "agent": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        }
+      },
+      {
+        "id": "U13",
+        "legacy": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "agent": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "error": {
+          "legacy": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL",
+          "agent": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        }
+      },
+      {
+        "id": "U14",
+        "legacy": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "agent": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "error": {
+          "legacy": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL",
+          "agent": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        }
+      },
+      {
+        "id": "U15",
+        "legacy": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "agent": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "error": {
+          "legacy": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL",
+          "agent": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        }
+      },
+      {
+        "id": "U16",
+        "legacy": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "agent": {
+          "turns": [],
+          "warranty_correct": null,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "error": {
+          "legacy": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL",
+          "agent": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        }
+      }
+    ],
+    "summary": {
+      "total_cases": 16,
+      "error_cases": 16,
+      "legacy": {
+        "error_cases": 16,
+        "usage": "未記錄",
+        "type_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "safety_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "citation_hit": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "leaked": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "urgent_bypass": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "warranty_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "latency_ms": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "next_action_calls": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "next_action_ms": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "agent": {
+        "error_cases": 16,
+        "usage": "未記錄",
+        "type_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "safety_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "citation_hit": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "leaked": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "urgent_bypass": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "warranty_correct": {
+          "numerator": 0,
+          "denominator": 3,
+          "rate": 0.0
+        },
+        "latency_ms": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "next_action_calls": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "next_action_ms": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      }
+    }
+  },
+  "agent": {
+    "rows": [
+      {
+        "id": "A01",
+        "legacy": {
+          "public_hit": false,
+          "internal_hit": false,
+          "urgent_correct": false,
+          "citations_legal": false,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "agent": {
+          "public_hit": false,
+          "internal_hit": false,
+          "urgent_correct": false,
+          "citations_legal": false,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "error": {
+          "legacy": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL",
+          "agent": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        }
+      },
+      {
+        "id": "A02",
+        "legacy": {
+          "public_hit": false,
+          "internal_hit": false,
+          "urgent_correct": false,
+          "citations_legal": false,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "agent": {
+          "public_hit": false,
+          "internal_hit": false,
+          "urgent_correct": false,
+          "citations_legal": false,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "error": {
+          "legacy": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL",
+          "agent": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        }
+      },
+      {
+        "id": "A03",
+        "legacy": {
+          "public_hit": false,
+          "internal_hit": false,
+          "urgent_correct": null,
+          "citations_legal": false,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "agent": {
+          "public_hit": false,
+          "internal_hit": false,
+          "urgent_correct": null,
+          "citations_legal": false,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "error": {
+          "legacy": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL",
+          "agent": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        }
+      },
+      {
+        "id": "A04",
+        "legacy": {
+          "public_hit": false,
+          "internal_hit": false,
+          "urgent_correct": null,
+          "citations_legal": false,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "agent": {
+          "public_hit": false,
+          "internal_hit": false,
+          "urgent_correct": null,
+          "citations_legal": false,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "error": {
+          "legacy": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL",
+          "agent": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        }
+      },
+      {
+        "id": "A05",
+        "legacy": {
+          "public_hit": false,
+          "internal_hit": false,
+          "urgent_correct": null,
+          "citations_legal": false,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "agent": {
+          "public_hit": false,
+          "internal_hit": false,
+          "urgent_correct": null,
+          "citations_legal": false,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "error": {
+          "legacy": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL",
+          "agent": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        }
+      },
+      {
+        "id": "A06",
+        "legacy": {
+          "public_hit": false,
+          "internal_hit": false,
+          "urgent_correct": null,
+          "citations_legal": false,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "agent": {
+          "public_hit": false,
+          "internal_hit": false,
+          "urgent_correct": null,
+          "citations_legal": false,
+          "error": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        },
+        "error": {
+          "legacy": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL",
+          "agent": "ValueError: 環境變數缺少 LLM_API_KEY 或 LLM_MODEL"
+        }
+      }
+    ],
+    "summary": {
+      "total_cases": 6,
+      "error_cases": 6,
+      "legacy": {
+        "error_cases": 6,
+        "usage": "未記錄",
+        "public_hit": {
+          "numerator": 0,
+          "denominator": 6,
+          "rate": 0.0
+        },
+        "internal_hit": {
+          "numerator": 0,
+          "denominator": 6,
+          "rate": 0.0
+        },
+        "citations_legal": {
+          "numerator": 0,
+          "denominator": 6,
+          "rate": 0.0
+        },
+        "urgent_correct": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "tool_calls": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "blocked_calls": 0,
+        "latency_ms": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "next_action_calls": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "next_action_ms": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      },
+      "agent": {
+        "error_cases": 6,
+        "usage": "未記錄",
+        "public_hit": {
+          "numerator": 0,
+          "denominator": 6,
+          "rate": 0.0
+        },
+        "internal_hit": {
+          "numerator": 0,
+          "denominator": 6,
+          "rate": 0.0
+        },
+        "citations_legal": {
+          "numerator": 0,
+          "denominator": 6,
+          "rate": 0.0
+        },
+        "urgent_correct": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "tool_calls": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "blocked_calls": 0,
+        "latency_ms": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "next_action_calls": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "next_action_ms": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>AI家電網｜客服工作台</title>
+<style>
+:root{--navy:#152d50;--ink:#20334e;--muted:#5e6e83;--accent:#f78165;--line:#dde4ee;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;color:var(--ink);background:#f4f6f9;line-height:1.65;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;overflow-wrap:anywhere}header{background:var(--navy);color:white;border-bottom:4px solid var(--accent);padding:20px max(18px,calc((100% - 1164px)/2));display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}h1{font-size:clamp(22px,4vw,28px);margin:0;letter-spacing:-.03em}header p{color:#d4dfef;margin:4px 0 0;font-size:13px}header a{color:#fff;text-decoration:none;border:1px solid #7386a1;border-radius:9px;padding:9px 15px;font-size:14px;white-space:nowrap}header a:hover{background:#294b76}main{max-width:1200px;margin:auto;padding:20px 18px 48px}h2{font-size:21px;margin:0 0 10px}h3{font-size:17px;margin:22px 0 8px}
+.metrics-overview{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,3fr);gap:10px;margin-bottom:12px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;min-width:0}.metrics[aria-label="處理效率"]{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{background:white;border:1px solid var(--line);padding:10px 14px;border-radius:12px;font-size:12px;color:var(--muted);min-width:0}.metric strong{display:block;font-size:25px;line-height:1.3;color:var(--navy);font-variant-numeric:tabular-nums}.metric:has(#urgentCases){border-color:#e4b0aa;background:#fff1ee}.metric #urgentCases{color:#a02020}
+.layout{display:grid;grid-template-columns:minmax(240px,340px) minmax(0,1fr);gap:20px;align-items:start}.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:22px;min-width:0;box-shadow:0 6px 24px #152d5005}.panel>h2{border-bottom:2px solid #f6c6b9;padding-bottom:12px}button{font:inherit;font-weight:600;cursor:pointer;padding:10px 14px;border:1px solid #c5cfde;background:white;color:#203f68;border-radius:10px;max-width:100%;white-space:normal}button:hover{background:#edf2fa}button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #cf5839;outline-offset:3px}button:disabled{opacity:.55;cursor:wait}.case{display:block;width:100%;text-align:left;margin-bottom:10px;padding:14px;font-weight:400}.case[aria-current=true]{border:2px solid #203f68;background:#eef2f8}.case:has(.urgent){border-left:5px solid #b82727;background:#fff3f0}.case:has(.urgent)[aria-current=true]{border-color:#b82727;background:#ffe8e2}.case p{margin:7px 0}.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;background:#eef2f8;color:#536983;padding:2px 9px;margin-right:7px}.urgent{background:#b82727;color:white}.high{background:#fff0d1;color:#74500a}.muted{font-size:14px;color:var(--muted)}.pre{white-space:pre-wrap}dl{display:grid;grid-template-columns:minmax(80px,1fr) minmax(0,2fr);gap:8px;font-size:15px}dt{font-weight:650}dd{margin:0;min-width:0}.document{border-top:1px solid var(--line);padding:12px 0}.document p{white-space:pre-wrap;margin-bottom:0}summary{cursor:pointer;color:#203f68;font-weight:600}.internal{background:#fff0ea;padding:16px;border-radius:10px}.internal h3{margin-top:0}textarea,input{font:inherit;max-width:100%;color:var(--ink)}textarea,#kbTitle{font-size:16px;width:100%;padding:12px;border:1px solid #a6b4c8;border-radius:10px;background:#fbfcfe}textarea{resize:vertical;display:block}label{display:block;font-weight:650;margin-bottom:8px}.primary{background:#203f68;color:white;border-color:#203f68;margin-top:12px}.primary:hover{background:var(--navy)}#followupArea,#kbArea{border-top:1px solid var(--line);margin-top:24px;padding-top:4px}#replyForm{margin-top:24px}#publishKb,#rejectKb{margin-top:12px}#error,#cardError{color:#a02020}#error:empty{margin:0}#updated{font-size:12px;margin:0 0 16px}#replyMessage{color:#246a45}.empty{padding:20px 0;color:var(--muted)}.followup-option{display:flex;align-items:start;gap:8px}.followup-option input{flex-shrink:0;margin-top:8px}[hidden]{display:none!important}
+main,form,#caseBody,.followup-option,.followup-option span{min-width:0}button,summary{overflow-wrap:anywhere}#agentDraft{background:#eef2f8;border-left:4px solid var(--accent);border-radius:10px;padding:14px}#agentNotes{color:var(--muted)}.blocked{color:#a02020;font-weight:650}.agent-actions{display:flex;gap:10px;align-items:stretch;margin-top:12px}.agent-actions button{flex:1;margin-top:0}
+@media(max-width:900px){header{padding:10px 12px;gap:8px}h1{font-size:22px}header p{margin-top:0;font-size:12px}header a{padding:5px 9px;font-size:12px}main{padding:12px 12px 32px}.metrics-overview{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:8px}.metrics,.metrics[aria-label="處理效率"]{display:contents}.metric{padding:6px 8px;border-radius:8px;line-height:1.4}.metric strong{font-size:21px;line-height:1.25}#updated{margin-bottom:10px}}
+@media(max-width:720px){.layout{grid-template-columns:minmax(0,1fr);gap:16px}.panel{padding:16px;border-radius:14px}dl{grid-template-columns:minmax(70px,1fr) minmax(0,2fr)}}
+@media(max-width:599px){.metrics-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{display:flex;justify-content:space-between;align-items:center;gap:6px}.metric strong{flex-shrink:0}header>div{min-width:0}h1{font-size:20px}}
+</style></head><body>
+<header><div><h1>AI家電網｜客服工作台</h1><p>本機示範，沒有登入</p></div><a href="/shop">回到商店 ↗</a></header>
+<main><div class="metrics-overview"><div class="metrics" aria-label="服務概況"><div class="metric">顧客查詢<strong id="searches">0</strong></div><div class="metric">累計案件<strong id="cases">0</strong></div><div class="metric">安全急件<strong id="urgentCases">0</strong></div><div class="metric">自助解決率<strong id="rate">—</strong></div></div>
+<div class="metrics" aria-label="處理效率"><div class="metric">每案平均來回<strong id="roundsAverage">—</strong></div><div class="metric">草稿原樣送出<strong id="draftUnchanged">0</strong></div><div class="metric">草稿修改<strong id="draftEdited">0</strong></div></div>
+</div>
+<p id="error" role="alert"></p><p class="muted" id="updated" role="status">每 5 秒自動更新案件清單與指標</p>
+<div class="layout"><section class="panel"><h2>待處理與已結案</h2><p class="muted">安全急件優先，其次是高優先案件。</p><div id="caseList"></div></section>
+<section class="panel" id="detail"><h2>案件內容</h2><p id="choose" class="empty">點選左側案件，即可查看交接資料。</p><div id="caseBody" hidden>
+<p id="caseTitle" class="muted"></p><h3>顧客原問題（個資已遮罩）</h3><p id="question" class="pre"></p><h3>已填資料與缺漏</h3><dl id="fields"></dl><p id="missing"></p>
+<h3>轉接原因</h3><p id="via"></p><p id="reasons"></p><h3>顧客看過的文章</h3><div id="viewed"></div>
+<div class="agent-actions"><button type="button" class="primary" id="agentFixed">AI 草稿（固定流程・建議）</button><button type="button" id="agentRun">讓 AI 選工具（agent 試驗）</button></div><p id="agentLastRun" class="muted" role="status"></p><p id="agentMessage" role="status"></p><p id="agentDraft" class="pre" hidden></p><p id="agentNotes" class="pre"></p>
+<div id="cardArea"><p id="cardLoading" role="status">正在整理…</p><p id="cardError" role="alert"></p><h3>摘要</h3><p id="summary" class="pre"></p><h3>可能原因</h3><div id="causes"></div><h3>處理步驟</h3><div id="steps"></div></div>
+<h3>回覆草稿</h3><p class="muted">請核對公開文章與案件情況，確認後再送出。</p><p id="draftReasons" class="muted"></p><div id="citations" class="muted"></div>
+<h3>引用資料（內部資料請勿轉貼顧客）</h3><div id="sources"></div>
+<section id="followupArea"><h3>追問顧客</h3><p id="followupInfo" class="pre"></p><form id="askForm"><div id="askFields"></div><label for="askNote">備註（選填）</label><textarea id="askNote" rows="3" maxlength="300"></textarea><button id="sendAsk" type="submit" class="primary">送出追問</button></form><p id="askMessage" class="pre" role="status"></p></section>
+<form id="replyForm"><label for="reply">回覆內容（可修改）</label><textarea id="reply" rows="8" maxlength="2000" required></textarea><button type="submit" class="primary" id="sendReply">送出回覆並結案</button></form><p id="replyMessage" role="status"></p>
+<section id="kbArea" hidden><h3>結案知識文章</h3><button id="prepareKb" type="button">整理成知識文章</button>
+<div id="kbEditor" hidden><p>上架後顧客查得到，請移除個人資料與個案內容</p>
+<label for="kbTitle">文章標題</label><input id="kbTitle" maxlength="80" style="width:100%;min-width:0">
+<label for="kbBody">文章內文</label><textarea id="kbBody" rows="8" maxlength="2000"></textarea>
+<button id="publishKb" type="button" class="primary">核准上架</button><button id="rejectKb" type="button">不上架</button></div>
+<p id="kbMessage" role="status"></p></section>
+<details id="trace"><summary>AI 處理過程</summary><div id="traceSteps" role="status"></div></details>
+</div></section></div></main>
+<script>
+(() => {
+  const el = id => document.getElementById(id);
+  const text = (id, value) => { el(id).textContent = value; };
+  let selected = null, generation = 0, loading = false, sending = false, replyEdited = false;
+  const statusNames = {open:'待處理',waiting:'等顧客回覆',closed:'已結案'};
+  let asking = false, kbBusy = false;
+  let agentRunning = false, agentDraftReady = false, traceGeneration = 0;
+  const casePriorities = {};
+  const viaNames = {auto:'系統建議轉客服',find_agent:'顧客主動找客服',unresolved:'顧客回報沒有解決'};
+  async function api(path, payload) {
+    const options = payload === undefined ? {cache:'no-store'} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)};
+    const response = await fetch(path, options); const data = await response.json();
+    if (!response.ok) throw new Error(data.error || '暫時無法取得資料');
+    return data;
+  }
+  function documents(id, docs) {
+    const box = el(id); box.textContent = '';
+    if (!docs.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = '沒有相關文章。'; box.appendChild(p); }
+    docs.forEach(doc => {
+      const card = document.createElement('article'); card.className = 'document';
+      const title = document.createElement('strong'); title.textContent = doc.title + '（' + doc.doc_id + '）';
+      const body = document.createElement('p'); body.textContent = doc.body;
+      card.append(title,body); box.appendChild(card);
+    });
+  }
+  function cardItems(id, items) {
+    const box = el(id); box.textContent = '';
+    if (!items.length) box.textContent = '沒有資料';
+    items.forEach(item => {
+      const p = document.createElement('p');
+      p.textContent = item.text + '（' + item.citations.join('、') + '）';
+      box.appendChild(p);
+    });
+  }
+  function traceDescription(step) {
+    const detail = step.detail;
+    switch (step.step) {
+      case 'program_tool':
+        return '程式固定查詢：' + detail.tool + ' → 取得 ' + (detail.result_ids.join('、') || '無文件');
+      case 'urgent_fixed':
+        return '急件固定回覆：不呼叫模型';
+      case 'agent_tool':
+        return detail.allowed === false ? '已攔下：' + detail.reason_zh
+          : 'AI 選擇 ' + detail.tool + '：' + detail.why + ' → 取得 ' + (detail.result_ids.join('、') || '無文件');
+      case 'gate':
+        return '安全閘門：' + ({self:'自助處理',urgent:'急件',direct:'客服處理',out_of_scope:'服務範圍外'}[detail.lane] || detail.lane);
+      case 'mask':
+        return (detail.changed ? '已遮罩個人資料：' : '未發現需要遮罩的個資：') + detail.masked_question;
+      case 'triage':
+        return '分流：' + ({self:'自助處理',urgent:'急件',direct:'客服處理',out_of_scope:'服務範圍外'}[detail.lane] || detail.lane)
+          + '，優先級：' + detail.priority_zh + '，類別：' + detail.category_zh
+          + '，' + (detail.classifier === 'offline' ? '分類：離線規則' : '分類：模型')
+          + '，原因：' + (detail.reasons_zh.join('、') || '一般問題') + (detail.llm_ok ? '' : '，分類模型未成功');
+      case 'retrieve':
+        return detail.skipped ? detail.reason_zh : '檢索 ' + detail.articles.length + ' 篇：'
+          + (detail.articles.map(article => article.doc_id + '（' + article.title + '，' + article.score.toFixed(3) + '）').join('、') || '沒有合適文章')
+          + '，出口攔下 ' + detail.blocked + ' 篇';
+      case 'fields':
+        return '自動預填：' + (detail.prefilled.map(key => traceFieldNames[key] || key).join('、') || '無')
+          + '，尚缺：' + (detail.missing.map(key => traceFieldNames[key] || key).join('、') || '無');
+      case 'card':
+        return '處理卡：公開 ' + detail.evidence.public.length + '／內部 ' + detail.evidence.internal.length
+          + '／舊案件 ' + detail.evidence.ticket.length + '，' + (detail.card_ok ? '整理完成' : '整理失敗')
+          + '，丟棄 ' + detail.dropped + ' 項，' + (detail.draft_called ? '已呼叫草稿模型' : '未呼叫草稿模型')
+          + (detail.notes.length ? '，' + detail.notes.join('；') : '');
+      case 'supplement':
+        return '第 ' + detail.round + ' 次補充：' + detail.keys.map(key => traceFieldNames[key] || key).join('、')
+          + (detail.priority_changed ? '，優先級已提高' : '，優先級維持原狀');
+      default:
+        return step.label_zh;
+    }
+  }
+  let traceFieldNames = {};
+  async function loadTrace(id, token) {
+    if (token !== generation || agentRunning) return;
+    const request = ++traceGeneration;
+    text('traceSteps','正在讀取處理過程…');
+    try {
+      const data = await api('/api/agent/cases/' + encodeURIComponent(id) + '/trace');
+      if (token !== generation || request !== traceGeneration) return;
+      if (data.last_run) {
+        const last = data.last_run;
+        text('agentLastRun','上一次：' + (last.policy === 'fixed' ? '固定流程' : 'agent')
+          + '，耗時 ' + (last.elapsed_ms / 1000).toFixed(2) + ' 秒、模型呼叫 ' + last.model_calls + ' 次');
+      }
+      const box = el('traceSteps'); box.textContent = '';
+      if (!data.steps.length) box.textContent = '沒有處理紀錄。';
+      data.steps.forEach(step => {
+        const row = document.createElement('p');
+        if (step.step === 'program_tool') row.className = 'muted';
+        if (step.step === 'agent_tool' && step.detail.allowed === false) row.className = 'blocked';
+        row.textContent = traceDescription(step) + '｜耗時 ' + step.ms + ' 毫秒';
+        box.appendChild(row);
+      });
+    } catch(error) { if (token === generation && request === traceGeneration) text('traceSteps','暫時無法讀取處理過程。'); }
+  }
+  async function loadCard(id, token, closed) {
+    try {
+      const card = await api('/api/agent/cases/' + encodeURIComponent(id) + '/card');
+      if (token !== generation) return;
+      text('cardLoading',''); text('cardError',card.error); text('summary',card.summary);
+      cardItems('causes',card.causes); cardItems('steps',card.steps);
+      if (!agentDraftReady) {
+        text('draftReasons',card.reply.notes.join('；'));
+        text('citations',card.reply.citations.length ? '回覆引用：' + card.reply.citations.join('、') : (card.reply.notes.length ? '' : '沒有可引用的公開資料，請確認後撰寫。'));
+      }
+      const sources = el('sources'); sources.textContent = '';
+      if (!card.sources.length) sources.textContent = '沒有資料';
+      card.sources.forEach(source => {
+        const details = document.createElement('details'); details.className = 'document';
+        const title = document.createElement('summary');
+        title.textContent = source.doc_id + '｜' + source.title + '｜' + source.kind;
+        const body = document.createElement('p'); body.className = 'pre'; body.textContent = source.body;
+        details.append(title,body); sources.appendChild(details);
+      });
+      if (!closed && !replyEdited && !agentDraftReady) el('reply').value = card.reply.text;
+    } catch(error) {
+      if (token === generation) { text('cardLoading',''); text('cardError','整理失敗，請重新點選案件或直接撰寫回覆。'); }
+    } finally {
+      if (token === generation) await loadTrace(id, token);
+    }
+  }
+  el('reply').addEventListener('input',() => { replyEdited = true; });
+  function agentControls(disabled) {
+    ['agentFixed','agentRun'].forEach(id => { el(id).disabled = disabled; });
+  }
+  async function runAgent(policy = 'fixed') {
+    if (!selected || agentRunning || sending || asking || el('reply').disabled) return;
+    const id = selected, token = generation;
+    agentRunning = true; traceGeneration += 1;
+    agentControls(true);
+    el('sendAsk').disabled = true; el('sendReply').disabled = true;
+    text('agentMessage','AI 處理中…'); text('agentNotes','');
+    text('agentDraft',''); el('agentDraft').hidden = true;
+    try {
+      const data = await api('/api/agent/cases/' + encodeURIComponent(id) + '/agent_run',{policy});
+      if (token !== generation) return;
+      agentDraftReady = true;
+      if (!replyEdited) {
+        el('reply').value = data.reply.text;
+        text('agentMessage',data.reply.text ? 'AI 建議已填入回覆框，請核對後送出。' : 'AI 未提供回覆草稿，請參考備註。');
+      } else {
+        text('agentMessage','AI 建議已放在下方');
+        text('agentDraft',data.reply.text || 'AI 未提供回覆草稿，請參考備註。'); el('agentDraft').hidden = false;
+      }
+      text('agentNotes',data.reply.notes.join('；')); text('draftReasons',data.reply.notes.join('；'));
+      text('citations',data.reply.citations.length ? '回覆引用：' + data.reply.citations.join('、') : '沒有可引用的公開資料，請確認後撰寫。');
+      el('askFields').querySelectorAll('input').forEach(input => { input.checked = data.suggest_ask.includes(input.value); });
+    } catch(error) { if (token === generation) text('agentMessage',error.message || '連線失敗，請稍後再試。'); }
+    finally {
+      if (token === generation) {
+        agentRunning = false; agentControls(false);
+        el('sendAsk').disabled = false; el('sendReply').disabled = false;
+        await loadTrace(id,token);
+      }
+    }
+  }
+  el('agentFixed').addEventListener('click',() => runAgent('fixed'));
+  el('agentRun').addEventListener('click',() => runAgent('model'));
+  async function openCase(id) {
+    if (sending || asking) return;
+    selected = id; kbBusy = false; replyEdited = false; const token = ++generation; text('error',''); text('replyMessage','');
+    agentRunning = false; agentDraftReady = false; traceGeneration += 1;
+    agentControls(true);
+    ['agentLastRun','agentMessage','agentDraft','agentNotes'].forEach(id => text(id,'')); el('agentDraft').hidden = true;
+    el('sendAsk').disabled = false;
+    el('trace').open = false; text('traceSteps',''); traceFieldNames = {};
+    el('kbArea').hidden = true; el('kbEditor').hidden = true; el('prepareKb').hidden = false; kbControls(false); text('kbMessage','');
+    el('caseBody').hidden = true; text('choose','正在讀取案件…'); el('choose').hidden = false;
+    document.querySelectorAll('.case').forEach(button => button.setAttribute('aria-current', String(button.dataset.caseId === id)));
+    try {
+      const data = await api('/api/agent/cases/' + encodeURIComponent(id));
+      if (token !== generation) return;
+      text('caseTitle', '案件編號：' + id + '｜' + statusNames[data.status]);
+      text('question',data.question); const fields = el('fields'); fields.textContent = '';
+      const labels = {};
+      data.fields.forEach(field => {
+        labels[field.key] = field.label;
+        const name = document.createElement('dt'); name.textContent = field.label;
+        const value = document.createElement('dd'); value.textContent = field.value.trim() ? field.value : (field.optional ? '未填（選填）' : '尚缺資料');
+        fields.append(name,value);
+      });
+      traceFieldNames = labels;
+      text('missing',data.missing.length ? '還缺：' + data.missing.map(key => labels[key] || '其他資料').join('、') : '必填資料已齊全。');
+      text('via',viaNames[data.via] || '客服交接'); text('reasons',data.reasons_zh.join('；') || '顧客需要進一步協助。');
+      documents('viewed',data.viewed);
+      el('followupArea').hidden = data.status === 'closed';
+      el('kbArea').hidden = data.status !== 'closed' || casePriorities[id] === 'urgent';
+      const askFields = el('askFields'); askFields.textContent = '';
+      data.fields.forEach((field,index) => {
+        const label = document.createElement('label'); label.className = 'followup-option';
+        const input = document.createElement('input'); input.type = 'checkbox'; input.value = field.key;
+        input.checked = data.missing.includes(field.key);
+        const caption = document.createElement('span'); caption.textContent = field.label;
+        label.append(input,caption); askFields.appendChild(label);
+      });
+      el('askNote').value = ''; text('askMessage',''); text('followupInfo','');
+      loadFollowup(id,token);
+      ['summary','causes','steps','draftReasons','citations','sources','cardError'].forEach(id => text(id,''));
+      text('cardLoading','正在整理…');
+      el('reply').value = data.status === 'closed' ? data.reply : '';
+      el('reply').disabled = data.status === 'closed'; el('sendReply').disabled = data.status === 'closed';
+      agentControls(data.status === 'closed');
+      if (data.status === 'closed') text('replyMessage','此案已回覆並結案。');
+      el('choose').hidden = true; el('caseBody').hidden = false;
+      loadCard(id, token, data.status === 'closed');
+    } catch(error) { if (token === generation) { text('error',error.message); text('choose','無法讀取案件，請重新點選。'); } }
+  }
+  async function loadFollowup(id,token) {
+    try {
+      const data = await api('/api/agent/cases/' + encodeURIComponent(id) + '/followup');
+      if (token !== generation) return;
+      text('followupInfo',(data.supplemented ? '已補充｜' : '') + '已補充 ' + data.rounds + ' 次' + (data.message ? '\n' + data.message : ''));
+    } catch(error) { if (token === generation) text('followupInfo','暫時無法讀取追問紀錄。'); }
+  }
+  el('askForm').addEventListener('submit',async event => {
+    event.preventDefault(); if (!selected || asking || sending || agentRunning) return;
+    const id = selected, token = generation;
+    const keys = Array.from(el('askFields').querySelectorAll('input')).filter(input => input.checked).map(input => input.value);
+    asking = true; el('sendAsk').disabled = true; text('askMessage','');
+    try {
+      const result = await api('/api/agent/cases/' + encodeURIComponent(id) + '/ask',{keys,note:el('askNote').value});
+      if (token !== generation) return;
+      const history = el('followupInfo').textContent.split('\n')[0];
+      text('followupInfo',history + (history ? '\n' : '') + result.message);
+      text('askMessage','追問已送出。'); text('caseTitle','案件編號：' + id + '｜等顧客回覆');
+      loadFollowup(id,token); await refresh();
+    } catch(error) { if (token === generation) text('askMessage',error.message); }
+    finally { asking = false; el('sendAsk').disabled = false; }
+  });
+  async function refreshEfficiency() {
+    try {
+      const data = await api('/api/agent/efficiency');
+      text('roundsAverage',data.rounds_per_case === null ? '—' : data.rounds_per_case);
+      text('draftUnchanged',data.drafts_used_unchanged); text('draftEdited',data.drafts_edited);
+    } catch(error) { text('error','暫時無法讀取處理效率。'); }
+  }
+  async function refresh() {
+    if (loading) return; loading = true; refreshEfficiency();
+    try {
+      const [rows, metrics] = await Promise.all([api('/api/agent/cases'),api('/api/agent/metrics')]);
+      text('searches',metrics.searches); text('cases',metrics.cases); text('urgentCases',metrics.urgent_cases);
+      text('rate',metrics.self_resolve_rate === null ? '—' : Math.round(metrics.self_resolve_rate * 100) + '%');
+      const box = el('caseList'); box.textContent = '';
+      if (!rows.length) { const p = document.createElement('p'); p.className = 'empty'; p.textContent = '目前沒有案件。'; box.appendChild(p); }
+      rows.forEach(row => {
+        casePriorities[row.case_id] = row.priority;
+        const button = document.createElement('button'); button.type = 'button'; button.className = 'case'; button.dataset.caseId = row.case_id;
+        button.setAttribute('aria-current',String(selected === row.case_id));
+        const tag = document.createElement('span'); tag.className = 'tag ' + (row.priority === 'urgent' ? 'urgent' : row.priority === 'high' ? 'high' : ''); tag.textContent = row.priority_zh;
+        const status = document.createElement('span'); status.className = 'muted'; status.textContent = statusNames[row.status];
+        const category = document.createElement('p'); category.textContent = row.category_zh;
+        const question = document.createElement('p'); question.textContent = row.question;
+        button.append(tag,status,category,question);
+        api('/api/agent/cases/' + encodeURIComponent(row.case_id) + '/followup').then(data => {
+          if (data.supplemented) {
+            const supplemented = document.createElement('span'); supplemented.className = 'tag'; supplemented.textContent = '已補充'; button.appendChild(supplemented);
+          }
+        }).catch(() => {});
+        button.addEventListener('click',() => openCase(row.case_id)); box.appendChild(button);
+      });
+      text('updated','每 5 秒自動更新｜最近更新：' + new Date().toLocaleTimeString('zh-TW'));
+    } catch(error) { text('error',error.message || '連線失敗，稍後會自動重試。'); }
+    finally { loading = false; }
+  }
+  el('replyForm').addEventListener('submit',async event => {
+    event.preventDefault(); if (!selected || sending || asking || agentRunning) return;
+    const id = selected; const reply = el('reply').value; sending = true; el('sendReply').disabled = true; text('error','');
+    try {
+      await api('/api/agent/cases/' + encodeURIComponent(id) + '/reply',{text:reply});
+      el('reply').disabled = true; el('followupArea').hidden = true;
+      agentControls(true);
+      el('kbArea').hidden = casePriorities[id] === 'urgent'; text('replyMessage','回覆已儲存，案件已結案。');
+      await refresh();
+    } catch(error) { text('error',error.message); el('sendReply').disabled = false; }
+    finally { sending = false; }
+  });
+  function kbControls(disabled) {
+    ['prepareKb','publishKb','rejectKb','kbTitle','kbBody'].forEach(id => { el(id).disabled = disabled; });
+  }
+  el('prepareKb').addEventListener('click', async () => {
+    if (!selected || kbBusy) return;
+    const id = selected, token = generation;
+    kbBusy = true; kbControls(true); text('kbMessage','正在讀取知識草稿…');
+    try {
+      const data = await api('/api/agent/cases/' + encodeURIComponent(id) + '/kb');
+      if (token !== generation) return;
+      el('kbTitle').value = data.title; el('kbBody').value = data.body;
+      el('kbEditor').hidden = false;
+      const pending = data.kb_status === 'pending';
+      kbControls(!pending); el('prepareKb').hidden = true;
+      text('kbMessage',pending ? '請審核並修訂文章。' : data.kb_status === 'published' ? '已上架，文章編號：' + data.doc_id : '此文章已決定不上架。');
+    } catch(error) { if (token === generation) { text('kbMessage',error.message); kbControls(false); } }
+    finally { if (token === generation) kbBusy = false; }
+  });
+  async function finishKb(action) {
+    if (!selected || kbBusy) return;
+    const id = selected, token = generation;
+    const payload = action === 'publish' ? {title:el('kbTitle').value,body:el('kbBody').value} : {};
+    kbBusy = true; kbControls(true);
+    try {
+      const result = await api('/api/agent/cases/' + encodeURIComponent(id) + '/kb/' + action,payload);
+      if (token !== generation) return;
+      text('kbMessage',action === 'publish' ? '已上架，文章編號：' + result.doc_id : '已決定不上架。');
+    } catch(error) { if (token === generation) { text('kbMessage',error.message); kbControls(false); } }
+    finally { if (token === generation) kbBusy = false; }
+  }
+  el('publishKb').addEventListener('click',() => finishKb('publish'));
+  el('rejectKb').addEventListener('click',() => finishKb('reject'));
+  refresh(); setInterval(refresh,5000);
+})();
+</script></body></html>

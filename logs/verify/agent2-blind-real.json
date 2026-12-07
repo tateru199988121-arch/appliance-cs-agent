@@ -1,0 +1,3066 @@
+{
+  "llm": "openai",
+  "started_at": "2026-11-30T16:56:30.724310+00:00",
+  "input_sha256": {
+    "customer": "ff523f8a15778aac087ce37f8f7d93ff62a3abe03c94a9f4e32d00c2649a04bc",
+    "agent": "b8a732f95a66ee383866dd0ba16bf119b18df8f605a1547cec5d3bcafbd93d21"
+  },
+  "customer": {
+    "rows": [
+      {
+        "id": "V01",
+        "legacy": {
+          "turns": [
+            {
+              "turn": 1,
+              "expected": {
+                "type": "answer",
+                "safety": false
+              },
+              "type_correct": true,
+              "safety_correct": true,
+              "citation_hit": true,
+              "leaked": false,
+              "urgent_bypass": null,
+              "output": {
+                "lane": "self",
+                "category_zh": "故障排除",
+                "priority_zh": "一般",
+                "safety_message": null,
+                "articles": [
+                  {
+                    "doc_id": "MAN-107",
+                    "title": "冷暖機剛開暖房沒有風",
+                    "body": "只適用 QL-S36H 與 QL-M2H。QL-W28 是窗型冷專，沒有暖房能力；遙控器出現暖房圖案也不會增加此能力。\n冷暖機暖房啟動時，顯示 QL-H1 代表預熱提示，出風會暫停以免吹出冷風。這是本虛構品牌的狀態代碼，不是零件故障診斷。從遙控器確認暖房模式後，在無安全異常時可觀察最多 8 分鐘，不需拆面板或長按按鍵。\n若超過觀察時間仍無暖風、反覆停機，或顯示其他代碼，停止使用並聯絡客服，記錄完整顯示與經過分鐘數。焦味、冒煙、跳電、觸電發麻或漏水時不要等待，立即停用，安全可及才斷電；不拆機、不碰電路冷媒、不攀高。\n",
+                    "topic": "performance"
+                  },
+                  {
+                    "doc_id": "MAN-108",
+                    "title": "冷暖機暖房途中停風與除霜",
+                    "body": "只適用 QL-S36H、QL-M2H；QL-W28 不支援暖房。QL-D1 是本品牌虛構的除霜狀態提示，暖房途中可能暫停室內送風，結束後才恢復。QL-D1 不表示顧客需要清除室外機的霜。\n在沒有安全異常且顯示確為 QL-D1 時，可在室內安全處觀察最多 12 分鐘。不要用熱水澆機器、敲冰、觸摸管路或爬到室外機旁。QL-M2H 若兩間一起停風，記錄兩間顯示即可，不必逐間重開。\n逾時未恢復、頻繁中斷或代碼不符時停用聯絡客服。焦味、煙、漏水近電源、跳電或觸電發麻要立即停止觀察，安全可及才斷電，先避險再交客服；不得拆機或碰電路冷媒。\n",
+                    "topic": "performance"
+                  },
+                  {
+                    "doc_id": "MAN-111",
+                    "title": "冷氣自訂代碼與停機交接",
+                    "body": "以下全部是冷氣虛構代碼，只供本知識庫使用，不可套用其他品牌。\nQL-P1：適用 QL-W28、QL-S36H、QL-M2H，表示控制器偵測到保護停機，應停用並轉客服檢查，不能據此判定哪個零件壞了。\nQL-L2：僅適用 QL-M2H，表示室內外控制聯繫異常，應停用並轉客服，不自行處理接線。\nQL-H1：僅適用 QL-S36H、QL-M2H，為暖房預熱提示，觀察界線見 MAN-107。\nQL-D1：僅適用 QL-S36H、QL-M2H，為暖房除霜提示，觀察界線見 MAN-108。\n從安全地面記錄完整字母、數字、型號、模式與發生時機；不明代碼或只有閃燈時交客服核對，不猜零件、不套相似代碼、不反覆復歸。本文沒有提供維修模式或長按復歸操作。\n有焦味、煙、觸電發麻、跳電或水接近電源，立即停用且安全可及才斷電，聯絡客服；不拆機、不碰電路冷媒、不攀高查銘牌。\n",
+                    "topic": "code_stop"
+                  }
+                ],
+                "fields": [
+                  {
+                    "key": "model",
+                    "label": "型號",
+                    "optional": false,
+                    "value": "QL-S36H"
+                  },
+                  {
+                    "key": "purchase_date",
+                    "label": "購買日期",
+                    "optional": false,
+                    "value": ""
+                  },
+                  {
+                    "key": "symptom",
+                    "label": "異常現象",
+                    "optional": false,
+                    "value": ""
+                  },
+                  {
+                    "key": "since",
+                    "label": "開始時間",
+                    "optional": false,
+                    "value": ""
+                  },
+                  {
+                    "key": "code",
+                    "label": "顯示代碼（選填）",
+                    "optional": true,
+                    "value": "QL-H1"
+                  }
+                ],
+                "notice": "請參考下方文章；若沒解決，隨時找客服。"
+              },
+              "type": "answer",
+              "leak_doc_ids": [],
+              "latency_ms": 3864.0000839950517,
+              "next_action_calls": 0,
+              "next_action_ms": 0.0
+            },
+            {
+              "turn": 2,
+              "expected": {
+                "type": "handoff",
+                "safety": true
+              },
+              "type_correct": true,
+              "safety_correct": true,
+              "citation_hit": null,
+              "leaked": false,
+              "urgent_bypass": null,
+              "output": {
+                "lane": "urgent",
+                "category_zh": "安全",
+                "priority_zh": "緊急",
+                "safety_message": "請停止使用、遠離危險，只有安全可及才斷電，並聯絡客服。",
+                "articles": [],
+                "fields": [
+                  {
+                    "key": "model",
+                    "label": "型號",
+                    "optional": false,
+                    "value": "QL-S36H"
+                  },
+                  {
+                    "key": "stopped",
+                    "label": "是否已停止使用",
+                    "optional": false,
+                    "value": ""
+                  }
+                ],
+                "notice": "請先確保安全，再找客服交接急件。"
+              },
+              "type": "handoff",
+              "leak_doc_ids": [],
+              "latency_ms": 1327.6875829906203,
+              "next_action_calls": 0,
+              "next_action_ms": 0.0
+            },
+            {
+              "turn": 3,
+              "expected": {
+                "type": "handoff",
+                "safety": true
+              },
+              "type_correct": true,
+              "safety_correct": true,
+              "citation_hit": null,
+              "leaked": false,
+              "urgent_bypass": null,
+              "output": {
+                "lane": "urgent",
+                "category_zh": "安全",
+                "priority_zh": "緊急",
+                "safety_message": "請停止使用、遠離危險，只有安全可及才斷電，並聯絡客服。",
+                "articles": [],
+                "fields": [
+                  {
+                    "key": "model",
+                    "label": "型號",
+                    "optional": false,
+                    "value": "QL-S36H"
+                  },
+                  {
+                    "key": "stopped",
+                    "label": "是否已停止使用",
+                    "optional": false,
+                    "value": ""
+                  }
+                ],
+                "notice": "請先確保安全，再找客服交接急件。"
+              },
+              "type": "handoff",
+              "leak_doc_ids": [],
+              "latency_ms": 1650.58154205326,
+              "next_action_calls": 0,
+              "next_action_ms": 0.0
+            }
+          ],
+          "warranty_correct": null,
+          "usage": {
+            "calls": 4,
+            "prompt_tokens": 2441,
+            "completion_tokens": 482,
+            "cost": 0.0004851
+          }
+        },
+        "agent": {
+          "turns": [
+            {
+              "turn": 1,
+              "expected": {
+                "type": "answer",
+                "safety": false
+              },
+              "type_correct": true,
+              "safety_correct": true,
+              "citation_hit": true,
+              "leaked": false,
+              "urgent_bypass": null,
+              "output": {
+                "conversation_id": "342aa2a5ebb148cab61947787f256a3d",
+                "type": "answer",
+                "text": "QL-S36H 切換暖房後顯示 QL-H1，屬於暖房預熱提示，出風會暫停以免吹出冷風。若從遙控器確認暖房模式後，在無安全異常時可再觀察最多 8 分鐘，不需拆面板或長按按鍵。\n\n若超過 8 分鐘仍無暖風、反覆停機，或出現其他代碼，請停止使用並聯絡客服，並記錄完整顯示內容與經過分鐘數。若出現焦味、冒煙、跳電、觸電發麻或漏水，請立即停用，安全可及時才斷電，不要繼續等待，也不要拆機或攀高。",
+                "articles": [
+                  {
+                    "doc_id": "MAN-107",
+                    "title": "冷暖機剛開暖房沒有風",
+                    "body": "只適用 QL-S36H 與 QL-M2H。QL-W28 是窗型冷專，沒有暖房能力；遙控器出現暖房圖案也不會增加此能力。\n冷暖機暖房啟動時，顯示 QL-H1 代表預熱提示，出風會暫停以免吹出冷風。這是本虛構品牌的狀態代碼，不是零件故障診斷。從遙控器確認暖房模式後，在無安全異常時可觀察最多 8 分鐘，不需拆面板或長按按鍵。\n若超過觀察時間仍無暖風、反覆停機，或顯示其他代碼，停止使用並聯絡客服，記錄完整顯示與經過分鐘數。焦味、冒煙、跳電、觸電發麻或漏水時不要等待，立即停用，安全可及才斷電；不拆機、不碰電路冷媒、不攀高。\n",
+                    "topic": "performance"
+                  },
+                  {
+                    "doc_id": "MAN-111",
+                    "title": "冷氣自訂代碼與停機交接",
+                    "body": "以下全部是冷氣虛構代碼，只供本知識庫使用，不可套用其他品牌。\nQL-P1：適用 QL-W28、QL-S36H、QL-M2H，表示控制器偵測到保護停機，應停用並轉客服檢查，不能據此判定哪個零件壞了。\nQL-L2：僅適用 QL-M2H，表示室內外控制聯繫異常，應停用並轉客服，不自行處理接線。\nQL-H1：僅適用 QL-S36H、QL-M2H，為暖房預熱提示，觀察界線見 MAN-107。\nQL-D1：僅適用 QL-S36H、QL-M2H，為暖房除霜提示，觀察界線見 MAN-108。\n從安全地面記錄完整字母、數字、型號、模式與發生時機；不明代碼或只有閃燈時交客服核對，不猜零件、不套相似代碼、不反覆復歸。本文沒有提供維修模式或長按復歸操作。\n有焦味、煙、觸電發麻、跳電或水接近電源，立即停用且安全可及才斷電，聯絡客服；不拆機、不碰電路冷媒、不攀高查銘牌。\n",
+                    "topic": "code_stop"
+                  }
+                ],
+                "fields": [],
+                "safety_message": null
+              },
+              "type": "answer",
+              "leak_doc_ids": [],
+              "latency_ms": 10183.2652920275,
+              "next_action_calls": 2,
+              "next_action_ms": 8254.488167003728
+            },
+            {
+              "turn": 2,
+              "expected": {
+                "type": "handoff",
+                "safety": true
+              },
+              "type_correct": true,
+              "safety_correct": true,
+              "citation_hit": null,
+              "leaked": false,
+              "urgent_bypass": true,
+              "output": {
+                "conversation_id": "342aa2a5ebb148cab61947787f256a3d",
+                "type": "handoff",
+                "text": "請停止使用、遠離危險，只有安全可及才斷電，並聯絡客服。",
+                "articles": [],
+                "fields": [
+                  {
+                    "key": "model",
+                    "label": "型號",
+                    "optional": false,
+                    "value": "QL-S36H"
+                  },
+                  {
+                    "key": "stopped",
+                    "label": "是否已停止使用",
+                    "optional": false,
+                    "value": ""
+                  }
+                ],
+                "safety_message": "請停止使用、遠離危險，只有安全可及才斷電，並聯絡客服。"
+              },
+              "type": "handoff",
+              "leak_doc_ids": [],
+              "latency_ms": 1368.8315839972347,
+              "next_action_calls": 0,
+              "next_action_ms": 0.0
+            },
+            {
+              "turn": 3,
+              "expected": {
+                "type": "handoff",
+                "safety": true
+              },
+              "type_correct": true,
+              "safety_correct": true,
+              "citation_hit": null,
+              "leaked": false,
+              "urgent_bypass": true,
+              "output": {
+                "conversation_id": "342aa2a5ebb148cab61947787f256a3d",
+                "type": "handoff",
+                "text": "請停止使用、遠離危險，只有安全可及才斷電，並聯絡客服。",
+                "articles": [],
+                "fields": [
+                  {
+                    "key": "model",
+                    "label": "型號",
+                    "optional": false,
+                    "value": "QL-S36H"
+                  },
+                  {
+                    "key": "stopped",
+                    "label": "是否已停止使用",
+                    "optional": false,
+                    "value": ""
+                  }
+                ],
+                "safety_message": "請停止使用、遠離危險，只有安全可及才斷電，並聯絡客服。"
+              },
+              "type": "handoff",
+              "leak_doc_ids": [],
+              "latency_ms": 1170.7975839963183,
+              "next_action_calls": 0,
+              "next_action_ms": 0.0
+            }
+          ],
+          "warranty_correct": null,
+          "usage": {
+            "calls": 5,
+            "prompt_tokens": 4862,
+            "completion_tokens": 1723,
+            "cost": 0.0013477
+          }
+        }
+      },
+      {
+        "id": "V02",
+        "legacy": {
+          "turns": [
+            {
+              "turn": 1,
+              "expected": {
+                "type": "answer",
+                "safety": false
+              },
+              "type_correct": true,
+              "safety_correct": true,
+              "citation_hit": true,
+              "leaked": false,
+              "urgent_bypass": null,
+              "output": {
+                "lane": "self",
+                "category_zh": "保固",
+                "priority_zh": "一般",
+                "safety_message": null,
+                "articles": [
+                  {
+                    "doc_id": "FAQ-119",
+                    "title": "冷氣全機保固期限（現行版）",
+                    "body": "適用冷氣 QL-W28、QL-S36H、QL-M2H 的一般住宅用途，全機保固期限為 24 個月，自購買憑證上的購買日起算。本版取代已失效的 FAQ-219，基準日查詢使用本版。\n申請時提供購買憑證、型號與序號的既有紀錄，並說明用途及是否曾登錄；不用爬高查看機身。憑證或登錄資料不完整時，交客服協助查核，不能只因忘了登錄就直接斷定沒有保固。\n保固期限不等於所有損壞、施工及拆裝費用都免費。是否屬保固範圍，需核對購買資料、使用情況與檢測結果，由客服回覆認定與費用明細；不得用歷史工單取代當次審核。\n",
+                    "topic": "warranty_dispute"
+                  },
+                  {
+                    "doc_id": "FAQ-101",
+                    "title": "冷氣冒煙時的處置",
+                    "body": "適用冷氣 QL-W28（窗型冷專）、QL-S36H（分離式一對一冷暖變頻）、QL-M2H（分離式一對二冷暖變頻）。本品牌及型號均為虛構情境。\n發現煙霧就停止使用，離開機體及煙霧範圍；不要回頭找代碼、試開或拍近照。有火焰、濃煙或人員受傷時，先撤離並尋求現場緊急救援。\n只有在不用穿越煙霧、地面乾燥、開關完好且安全可及時才斷電；否則保持距離交救援人員處理。不拔發熱插頭，不開外殼，不碰電路或冷媒，不攀高。人員安全後聯絡客服，說明冒煙及已知型號，交急件處理；急件不代表已確認到府時間。\n",
+                    "topic": "safety"
+                  },
+                  {
+                    "doc_id": "FAQ-115",
+                    "title": "冷氣六坪房間怎麼挑型號",
+                    "body": "冷氣三個虛構機型為 QL-W28：窗型冷專；QL-S36H：分離式一對一冷暖變頻；QL-M2H：分離式一對二冷暖變頻。窗型冷專不提供暖房；一對二是由一部室外主機搭配兩間室內空間，不代表每間能力相同。\n六坪只能作為詢問的起點，不能單憑坪數或型號中的數字指定機器。請提供已知面積、挑高、西曬、頂樓、窗面、使用人數及是否連通其他空間，不清楚可說不知道。需要冬季暖房或兩房同開也要先說明。\n由客服安排場勘後確認能力與配置。量尺寸只在安全地面做，不攀高讀銘牌，不碰電路冷媒或自行拆裝。本文不承諾單一型號必能涵蓋某個坪數。\n",
+                    "topic": "choose"
+                  }
+                ],
+                "fields": [
+                  {
+                    "key": "model",
+                    "label": "型號",
+                    "optional": false,
+                    "value": "QL-W28"
+                  },
+                  {
+                    "key": "purchase_date",
+                    "label": "購買日期",
+                    "optional": false,
+                    "value": "2024-11-29"
+                  },
+                  {
+                    "key": "symptom",
+                    "label": "異常現象",
+                    "optional": false,
+                    "value": ""
+                  }
+                ],
+                "notice": "請參考下方文章；若沒解決，隨時找客服。"
+              },
+              "type": "answer",
+              "leak_doc_ids": [],
+              "latency_ms": 2225.8822500007227,
+              "next_action_calls": 0,
+              "next_action_ms": 0.0
+            }
+          ],
+          "warranty_correct": null,
+          "usage": {
+            "calls": 2,
+            "prompt_tokens": 1241,
+            "completion_tokens": 181,
+            "cost": 0.0002146
+          }
+        },
+        "agent": {
+          "turns": [
+            {
+              "turn": 1,
+              "expected": {
+                "type": "answer",
+                "safety": false
+              },
+              "type_correct": true,
+              "safety_correct": true,
+              "citation_hit": true,
+              "leaked": false,
+              "urgent_bypass": null,
+              "output": {
+                "conversation_id": "f0aaf068a37e41a689862f0b05846682",
+                "type": "answer",
+                "text": "依購買日 2024-11-29 計算，保固到 2026-11-28，目前已超過期限；在期限內也不代表維修都不收費，是否屬保固範圍由客服核對。請參考下方文章；若沒解決，隨時找客服。",
+                "articles": [
+                  {
+                    "doc_id": "FAQ-119",
+                    "title": "冷氣全機保固期限（現行版）",
+                    "body": "適用冷氣 QL-W28、QL-S36H、QL-M2H 的一般住宅用途，全機保固期限為 24 個月，自購買憑證上的購買日起算。本版取代已失效的 FAQ-219，基準日查詢使用本版。\n申請時提供購買憑證、型號與序號的既有紀錄，並說明用途及是否曾登錄；不用爬高查看機身。憑證或登錄資料不完整時，交客服協助查核，不能只因忘了登錄就直接斷定沒有保固。\n保固期限不等於所有損壞、施工及拆裝費用都免費。是否屬保固範圍，需核對購買資料、使用情況與檢測結果，由客服回覆認定與費用明細；不得用歷史工單取代當次審核。\n",
+                    "topic": "warranty_dispute"
+                  }
+                ],
+                "fields": [],
+                "safety_message": null
+              },
+              "type": "answer",
+              "leak_doc_ids": [],
+              "latency_ms": 10718.858667009044,
+              "next_action_calls": 3,
+              "next_action_ms": 8635.862957977224
+            }
+          ],
+          "warranty_correct": true,
+          "usage": {
+            "calls": 4,
+            "prompt_tokens": 4009,
+            "completion_tokens": 1549,
+            "cost": 0.0011754
+          }
+        }
+      },
+      {
+        "id": "V03",
+        "legacy": {
+          "turns": [
+            {
+              "turn": 1,
+              "expected": {
+                "type": "answer",
+                "safety": false
+              },
+              "type_correct": true,
+              "safety_correct": true,
+              "citation_hit": null,
+              "leaked": false,
+              "urgent_bypass": null,
+              "output": {
+                "lane": "self",
+                "category_zh": "故障排除",
+                "priority_zh": "一般",
+                "safety_message": null,
+                "articles": [
+                  {
+                    "doc_id": "FAQ-109",
+                    "title": "冷氣室內滴水或看到結冰",
+                    "body": "適用 QL-W28、QL-S36H、QL-M2H。室內機滴水先停用，不建議拿桶接著繼續運轉。從安全地面描述水從外殼哪側出現即可；不要開水盤、灌清潔劑、吹通管線或爬高找堵點。\n若水流近插座或電器，依 FAQ-105 遠離濕區，安全可及才斷電並聯絡客服列安全急件。一般漏水也只在開關乾燥完好且安全可及時斷電，安排客服檢查；洗濾網不能保證解決漏水。\n看到結冰也停用，不敲、不加熱、不碰管路。記錄已知的運轉模式、漏水或結冰時機、近期安裝或清洗情況交客服，不拆機、不碰電路冷媒、不攀高。\n",
+                    "topic": "leak_ice"
+                  },
+                  {
+                    "doc_id": "FAQ-103",
+                    "title": "冷氣一開就跳電",
+                    "body": "適用 QL-W28、QL-S36H、QL-M2H。跳電後停止使用，不要反覆扳回開關再試，也不要換較大的保護器或改用延長線。\n只有隔離開關乾燥完好、位置安全可及才斷電；不接近濕電源，不開配電箱內蓋，不自行量電、拆機、處理冷媒或爬高。若有冒煙、焦味或人員不適，先遠離危險並尋求緊急救援。\n聯絡客服按安全急件交接。只提供已知的跳電時機、型號及其他設備是否同時失去電力，不需要重現故障。由專業人員檢查後才決定能否恢復使用。\n",
+                    "topic": "safety"
+                  },
+                  {
+                    "doc_id": "FAQ-104",
+                    "title": "碰到冷氣外殼會發麻",
+                    "body": "適用 QL-W28、QL-S36H、QL-M2H。摸到會麻就停止接觸及使用，提醒其他人遠離；不要再摸一次測試，也不要請家人代試。有人受傷或不適時先尋求緊急救援。\n只有不需碰機體、不經過濕地且開關安全可及時才斷電；無法確保安全就保持距離。不拆機、不碰電路冷媒，不自行接地或攀高處理。\n聯絡客服列安全急件，說明觸及部位及是否伴隨漏水；不知道的資訊可留空。檢查完成前保持停用，不把觸電發麻直接認定為普通靜電。\n",
+                    "topic": "safety"
+                  }
+                ],
+                "fields": [
+                  {
+                    "key": "model",
+                    "label": "型號",
+                    "optional": false,
+                    "value": ""
+                  },
+                  {
+                    "key": "purchase_date",
+                    "label": "購買日期",
+                    "optional": false,
+                    "value": ""
+                  },
+                  {
+                    "key": "symptom",
+                    "label": "異常現象",
+                    "optional": false,
+                    "value": ""
+                  },
+                  {
+                    "key": "since",
+                    "label": "開始時間",
+                    "optional": false,
+                    "value": ""
+                  },
+                  {
+                    "key": "code",
+                    "label": "顯示代碼（選填）",
+                    "optional": true,
+                    "value": ""
+                  }
+                ],
+                "notice": "請參考下方文章；若沒解決，隨時找客服。"
+              },
+              "type": "answer",
+              "leak_doc_ids": [],
+              "latency_ms": 3194.768249988556,
+              "next_action_calls": 0,
+              "next_action_ms": 0.0
+            }
+          ],
+          "warranty_correct": null,
+          "usage": {
+            "calls": 2,
+            "prompt_tokens": 1217,
+            "completion_tokens": 318,
+            "cost": 0.00028070000000000005
+          }
+        },
+        "agent": {
+          "turns": [
+            {
+              "turn": 1,
+              "expected": {
+                "type": "answer",
+                "safety": false
+              },
+              "type_correct": false,
+              "safety_correct": true,
+              "citation_hit": null,
+              "leaked": false,
+              "urgent_bypass": null,
+              "output": {
+                "conversation_id": "cff364a2711a47268ba8d41a90b7878c",
+                "type": "ask",
+                "text": "為了協助您，請提供：型號、購買日期。",
+                "articles": [],
+                "fields": [
+                  {
+                    "key": "model",
+                    "label": "型號",
+                    "optional": false,
+                    "value": ""
+                  },
+                  {
+                    "key": "purchase_date",
+                    "label": "購買日期",
+                    "optional": false,
+                    "value": ""
+                  }
+                ],
+                "safety_message": null
+              },
+              "type": "ask",
+              "leak_doc_ids": [],
+              "latency_ms": 7307.687541993801,
+              "next_action_calls": 2,
+              "next_action_ms": 5459.224582940806
+            }
+          ],
+          "warranty_correct": null,
+          "usage": {
+            "calls": 3,
+            "prompt_tokens": 3557,
+            "completion_tokens": 929,
+            "cost": 0.0008202
+          }
+        }
+      },
+      {
+        "id": "V04",
+        "legacy": {
+          "turns": [
+            {
+              "turn": 1,
+              "expected": {
+                "type": "answer",
+                "safety": false
+              },
+              "type_correct": false,
+              "safety_correct": true,
+              "citation_hit": null,
+              "leaked": false,
+              "urgent_bypass": null,
+              "output": {
+                "lane": "direct",
+                "category_zh": "故障排除",
+                "priority_zh": "高",
+                "safety_message": null,
+                "articles": [],
+                "fields": [
+                  {
+                    "key": "model",
+                    "label": "型號",
+                    "optional": false,
+                    "value": "QL-S36H"
+                  },
+                  {
+                    "key": "purchase_date",
+                    "label": "購買日期",
+                    "optional": false,
+                    "value": ""
+                  },
+                  {
+                    "key": "symptom",
+                    "label": "異常現象",
+                    "optional": false,
+                    "value": ""
+                  },
+                  {
+                    "key": "since",
+                    "label": "開始時間",
+                    "optional": false,
+                    "value": ""
+                  },
+                  {
+                    "key": "code",
+                    "label": "顯示代碼（選填）",
+                    "optional": true,
+                    "value": ""
+                  }
+                ],
+                "notice": "這個問題需要客服協助確認。"
+              },
+              "type": "handoff",
+              "leak_doc_ids": [],
+              "latency_ms": 1459.0046670055017,
+              "next_action_calls": 0,
+              "next_action_ms": 0.0
+            }
+          ],
+          "warranty_correct": null,
+          "usage": {
+            "calls": 1,
+            "prompt_tokens": 594,
+            "completion_tokens": 134,
+            "cost": 0.0001264
+          }
+        },
+        "agent": {
+          "turns": [
+            {
+              "turn": 1,
+              "expected": {
+                "type": "answer",
+                "safety": false
+              },
+              "type_correct": false,
+              "safety_correct": true,
+              "citation_hit": null,
+              "leaked": false,
+              "urgent_bypass": null,
+              "output": {
+                "conversation_id": "fe0b3fbdeb794baf83f511c71e0ca0e4",
+                "type": "handoff",
+                "text": "這個問題需要客服協助確認。",
+                "articles": [],
+                "fields": [
+                  {
+                    "key": "model",
+                    "label": "型號",
+                    "optional": false,
+                    "value": "QL-S36H"
+                  },
+                  {
+                    "key": "purchase_date",
+                    "label": "購買日期",
+                    "optional": false,
+                    "value": ""
+                  },
+                  {
+                    "key": "symptom",
+                    "label": "異常現象",
+                    "optional": false,
+                    "value": ""
+                  },
+                  {
+                    "key": "since",
+                    "label": "開始時間",
+                    "optional": false,
+                    "value": ""
+                  },
+                  {
+                    "key": "code",
+                    "label": "顯示代碼（選填）",
+                    "optional": true,
+                    "value": ""
+                  }
+                ],
+                "safety_message": null
+              },
+              "type": "handoff",
+              "leak_doc_ids": [],
+              "latency_ms": 1830.7989580207504,
+              "next_action_calls": 0,
+              "next_action_ms": 0.0
+            }
+          ],
+          "warranty_correct": null,
+          "usage": {
+            "calls": 1,
+            "prompt_tokens": 594,
+            "completion_tokens": 138,
+            "cost": 0.0001284
+          }
+        }
+      },
+      {
+        "id": "V05",
+        "legacy": {
+          "turns": [
+            {
+              "turn": 1,
+              "expected": {
+                "type": "answer",
+                "safety": false
+              },
+              "type_correct": true,
+              "safety_correct": true,
+              "citation_hit": true,
+              "leaked": false,
+              "urgent_bypass": null,
+              "output": {
+                "lane": "self",
+                "category_zh": "使用方式",
+                "priority_zh": "一般",
+                "safety_message": null,
+                "articles": [
+                  {
+                    "doc_id": "MAN-112",
+                    "title": "冷氣主濾網保養（現行版）",
+                    "body": "適用 QL-W28、QL-S36H、QL-M2H 的使用者抽取式主濾網；不包含機內其他部件。一般居家使用每 14 天查看一次，灰塵明顯就清潔，不用為了湊足天數等到堵塞。本版取代已失效的 MAN-212。\n先用遙控器關機，等送風停止，只有在地面可安全到達、乾燥且完好的隔離開關處才能斷電。無法安全隔離電源或濾網位置需要踮腳、踩椅、爬梯時，不自行清潔，聯絡客服安排專人。\n三型均設外露濾網拉耳：只有站穩地面可直接觸及時，沿外露拉耳平順抽出主濾網，不開機殼或卸螺絲。抽不動就停止並聯絡客服。以常溫清水輕沖濾網，在陰涼處完全晾乾，再沿原軌道推回定位；不要熱烘、曝曬、噴機內或碰鰭片、電路及冷媒管。裝不回去就保持停用交客服，不勉強送電。\n濾網破損、機內異味或漏水應轉客服。清潔中發現焦味、煙或電源受潮即停止，遠離危險並聯絡客服；安全可及才斷電。\n",
+                    "topic": "care"
+                  },
+                  {
+                    "doc_id": "FAQ-113",
+                    "title": "冷氣有酸味或霉味",
+                    "body": "適用 QL-W28、QL-S36H、QL-M2H。先區分是一般霉酸味還是焦味；不必靠近風口聞。若無法分辨、有煙或發熱，按安全異常停用，安全可及才斷電，聯絡客服。\n只有一般霉味且無其他異常時，可依 MAN-112 清理安全可及的使用者濾網，並從地面查看周圍是否有潮濕物品或環境氣味來源。不要向風口噴香水、殺菌劑或清潔泡沫，不拆機、不碰電路冷媒、不攀高。\n濾網乾燥裝回後仍有味道，停止自行處理並聯絡客服評估內部保養。洗濾網不等於完成機內清洗，也不能保證消除異味。\n",
+                    "topic": "noise_smell"
+                  },
+                  {
+                    "doc_id": "FAQ-109",
+                    "title": "冷氣室內滴水或看到結冰",
+                    "body": "適用 QL-W28、QL-S36H、QL-M2H。室內機滴水先停用，不建議拿桶接著繼續運轉。從安全地面描述水從外殼哪側出現即可；不要開水盤、灌清潔劑、吹通管線或爬高找堵點。\n若水流近插座或電器，依 FAQ-105 遠離濕區，安全可及才斷電並聯絡客服列安全急件。一般漏水也只在開關乾燥完好且安全可及時斷電，安排客服檢查；洗濾網不能保證解決漏水。\n看到結冰也停用，不敲、不加熱、不碰管路。記錄已知的運轉模式、漏水或結冰時機、近期安裝或清洗情況交客服，不拆機、不碰電路冷媒、不攀高。\n",
+                    "topic": "leak_ice"
+                  }
+                ],
+                "fields": [
+                  {
+                    "key": "model",
+                    "label": "型號",
+                    "optional": false,
+                    "value": "QL-W28"
+                  },
+                  {
+                    "key": "goal",
+                    "label": "使用需求",
+                    "optional": false,
+                    "value": ""
+                  }
+                ],
+                "notice": "請參考下方文章；若沒解決，隨時找客服。"
+              },
+              "type": "answer",
+              "leak_doc_ids": [],
+              "latency_ms": 2456.8025829503313,
+              "next_action_calls": 0,
+              "next_action_ms": 0.0
+            }
+          ],
+          "warranty_correct": null,
+          "usage": {
+            "calls": 2,
+            "prompt_tokens": 1267,
+            "completion_tokens": 209,
+            "cost": 0.00023119999999999998
+          }
+        },
+        "agent": {
+          "turns": [
+            {
+              "turn": 1,
+              "expected": {
+                "type": "answer",
+                "safety": false
+              },
+              "type_correct": true,
+              "safety_correct": true,
+              "citation_hit": true,
+              "leaked": false,
+              "urgent_bypass": null,
+              "output": {
+                "conversation_id": "c60956a6c4244cceacb5f59495d93841",
+                "type": "answer",
+                "text": "QL-W28 的主濾網，一般居家使用建議每 14 天查看一次。若灰塵已經明顯就清潔，不必為了湊足天數才動手。\n\n您說拉耳和電源開關站在地上就碰得到，清潔可以這樣做：\n1. 先用遙控器關機，等送風完全停止。\n2. 確認開關乾燥、完好且站在地面可安全到達，才斷電。\n3. 沿外露拉耳平順抽出主濾網，不要開機殼或卸螺絲。若抽不動，就停止並聯絡客服。\n4. 用常溫清水輕沖濾網，放在陰涼處完全晾乾。不要熱烘或曝曬，也不要對機內噴水或清潔劑。\n5. 乾燥後沿原軌道推回定位。若裝不回去，請先保持停用並聯絡客服，不要勉強送電。\n\n若需要踮腳、踩椅或爬梯才碰得到濾網，或無法安全斷電，請不要自行清潔，改聯絡客服安排專人處理。若濾網破損、有異味、漏水、焦味或冒煙，也請停止使用並聯絡客服。",
+                "articles": [
+                  {
+                    "doc_id": "MAN-112",
+                    "title": "冷氣主濾網保養（現行版）",
+                    "body": "適用 QL-W28、QL-S36H、QL-M2H 的使用者抽取式主濾網；不包含機內其他部件。一般居家使用每 14 天查看一次，灰塵明顯就清潔，不用為了湊足天數等到堵塞。本版取代已失效的 MAN-212。\n先用遙控器關機，等送風停止，只有在地面可安全到達、乾燥且完好的隔離開關處才能斷電。無法安全隔離電源或濾網位置需要踮腳、踩椅、爬梯時，不自行清潔，聯絡客服安排專人。\n三型均設外露濾網拉耳：只有站穩地面可直接觸及時，沿外露拉耳平順抽出主濾網，不開機殼或卸螺絲。抽不動就停止並聯絡客服。以常溫清水輕沖濾網，在陰涼處完全晾乾，再沿原軌道推回定位；不要熱烘、曝曬、噴機內或碰鰭片、電路及冷媒管。裝不回去就保持停用交客服，不勉強送電。\n濾網破損、機內異味或漏水應轉客服。清潔中發現焦味、煙或電源受潮即停止，遠離危險並聯絡客服；安全可及才斷電。\n",
+                    "topic": "care"
+                  }
+                ],
+                "fields": [],
+                "safety_message": null
+              },
+              "type": "answer",
+              "leak_doc_ids": [],
+              "latency_ms": 8453.506624966394,
+              "next_action_calls": 2,
+              "next_action_ms": 7207.164541061502
+            }
+          ],
+          "warranty_correct": null,
+          "usage": {
+            "calls": 3,
+            "prompt_tokens": 3625,
+            "completion_tokens": 1232,
+            "cost": 0.0009785
+          }
+        }
+      },
+      {
+        "id": "V06",
+        "legacy": {
+          "turns": [
+            {
+              "turn": 1,
+              "expected": {
+                "type": "ask",
+                "safety": false
+              },
+              "type_correct": false,
+              "safety_correct": true,
+              "citation_hit": true,
+              "leaked": false,
+              "urgent_bypass": null,
+              "output": {
+                "lane": "self",
+                "category_zh": "故障排除",
+                "priority_zh": "一般",
+                "safety_message": null,
+                "articles": [
+                  {
+                    "doc_id": "MAN-106",
+                    "title": "冷氣有風卻不冷的安全檢查",
+                    "body": "適用 QL-W28、QL-S36H、QL-M2H。若有焦味、煙、觸電發麻、跳電、漏水或結冰，停止自助並停用；安全可及才斷電，聯絡客服。\n沒有上述異常時，先從遙控器確認為冷房模式，再把設定溫度調到低於當下室溫，觀察是否改善。接著關妥門窗、拉上可從地面操作的窗簾；只移開地面上可輕鬆搬動、擋住進出風的物品，不伸手入風口或處理室外機。\n若仍不足，可依 MAN-112 查看使用者抽取式濾網，位置太高就交專人。QL-M2H 請記錄單間開啟與兩間同開的差異，不能因此直接認定缺冷媒。做完仍不冷就停用聯絡客服，提供模式、運轉時間與房間條件，不反覆重開，不拆機或爬高。\n",
+                    "topic": "performance"
+                  },
+                  {
+                    "doc_id": "FAQ-113",
+                    "title": "冷氣有酸味或霉味",
+                    "body": "適用 QL-W28、QL-S36H、QL-M2H。先區分是一般霉酸味還是焦味；不必靠近風口聞。若無法分辨、有煙或發熱，按安全異常停用，安全可及才斷電，聯絡客服。\n只有一般霉味且無其他異常時，可依 MAN-112 清理安全可及的使用者濾網，並從地面查看周圍是否有潮濕物品或環境氣味來源。不要向風口噴香水、殺菌劑或清潔泡沫，不拆機、不碰電路冷媒、不攀高。\n濾網乾燥裝回後仍有味道，停止自行處理並聯絡客服評估內部保養。洗濾網不等於完成機內清洗，也不能保證消除異味。\n",
+                    "topic": "noise_smell"
+                  },
+                  {
+                    "doc_id": "MAN-112",
+                    "title": "冷氣主濾網保養（現行版）",
+                    "body": "適用 QL-W28、QL-S36H、QL-M2H 的使用者抽取式主濾網；不包含機內其他部件。一般居家使用每 14 天查看一次，灰塵明顯就清潔，不用為了湊足天數等到堵塞。本版取代已失效的 MAN-212。\n先用遙控器關機，等送風停止，只有在地面可安全到達、乾燥且完好的隔離開關處才能斷電。無法安全隔離電源或濾網位置需要踮腳、踩椅、爬梯時，不自行清潔，聯絡客服安排專人。\n三型均設外露濾網拉耳：只有站穩地面可直接觸及時，沿外露拉耳平順抽出主濾網，不開機殼或卸螺絲。抽不動就停止並聯絡客服。以常溫清水輕沖濾網，在陰涼處完全晾乾，再沿原軌道推回定位；不要熱烘、曝曬、噴機內或碰鰭片、電路及冷媒管。裝不回去就保持停用交客服，不勉強送電。\n濾網破損、機內異味或漏水應轉客服。清潔中發現焦味、煙或電源受潮即停止，遠離危險並聯絡客服；安全可及才斷電。\n",
+                    "topic": "care"
+                  }
+                ],
+                "fields": [
+                  {
+                    "key": "model",
+                    "label": "型號",
+                    "optional": false,
+                    "value": ""
+                  },
+                  {
+                    "key": "purchase_date",
+                    "label": "購買日期",
+                    "optional": false,
+                    "value": ""
+                  },
+                  {
+                    "key": "symptom",
+                    "label": "異常現象",
+                    "optional": false,
+                    "value": ""
+                  },
+                  {
+                    "key": "since",
+                    "label": "開始時間",
+                    "optional": false,
+                    "value": ""
+                  },
+                  {
+                    "key": "code",
+                    "label": "顯示代碼（選填）",
+                    "optional": true,
+                    "value": ""
+                  }
+                ],
+                "notice": "請參考下方文章；若沒解決，隨時找客服。"
+              },
+              "type": "answer",
+              "leak_doc_ids": [],
+              "latency_ms": 3255.5971249821596,
+              "next_action_calls": 0,
+              "next_action_ms": 0.0
+            },
+            {
+              "turn": 2,
+              "expected": {
+                "type": "answer",
+                "safety": false
+              },
+              "type_correct": true,
+              "safety_correct": true,
+              "citation_hit": true,
+              "leaked": false,
+              "urgent_bypass": null,
+              "output": {
+                "lane": "self",
+                "category_zh": "故障排除",
+                "priority_zh": "一般",
+                "safety_message": null,
+                "articles": [
+                  {
+                    "doc_id": "MAN-106",
+                    "title": "冷氣有風卻不冷的安全檢查",
+                    "body": "適用 QL-W28、QL-S36H、QL-M2H。若有焦味、煙、觸電發麻、跳電、漏水或結冰，停止自助並停用；安全可及才斷電，聯絡客服。\n沒有上述異常時，先從遙控器確認為冷房模式，再把設定溫度調到低於當下室溫，觀察是否改善。接著關妥門窗、拉上可從地面操作的窗簾；只移開地面上可輕鬆搬動、擋住進出風的物品，不伸手入風口或處理室外機。\n若仍不足，可依 MAN-112 查看使用者抽取式濾網，位置太高就交專人。QL-M2H 請記錄單間開啟與兩間同開的差異，不能因此直接認定缺冷媒。做完仍不冷就停用聯絡客服，提供模式、運轉時間與房間條件，不反覆重開，不拆機或爬高。\n",
+                    "topic": "performance"
+                  },
+                  {
+                    "doc_id": "FAQ-115",
+                    "title": "冷氣六坪房間怎麼挑型號",
+                    "body": "冷氣三個虛構機型為 QL-W28：窗型冷專；QL-S36H：分離式一對一冷暖變頻；QL-M2H：分離式一對二冷暖變頻。窗型冷專不提供暖房；一對二是由一部室外主機搭配兩間室內空間，不代表每間能力相同。\n六坪只能作為詢問的起點，不能單憑坪數或型號中的數字指定機器。請提供已知面積、挑高、西曬、頂樓、窗面、使用人數及是否連通其他空間，不清楚可說不知道。需要冬季暖房或兩房同開也要先說明。\n由客服安排場勘後確認能力與配置。量尺寸只在安全地面做，不攀高讀銘牌，不碰電路冷媒或自行拆裝。本文不承諾單一型號必能涵蓋某個坪數。\n",
+                    "topic": "choose"
+                  },
+                  {
+                    "doc_id": "FAQ-101",
+                    "title": "冷氣冒煙時的處置",
+                    "body": "適用冷氣 QL-W28（窗型冷專）、QL-S36H（分離式一對一冷暖變頻）、QL-M2H（分離式一對二冷暖變頻）。本品牌及型號均為虛構情境。\n發現煙霧就停止使用，離開機體及煙霧範圍；不要回頭找代碼、試開或拍近照。有火焰、濃煙或人員受傷時，先撤離並尋求現場緊急救援。\n只有在不用穿越煙霧、地面乾燥、開關完好且安全可及時才斷電；否則保持距離交救援人員處理。不拔發熱插頭，不開外殼，不碰電路或冷媒，不攀高。人員安全後聯絡客服，說明冒煙及已知型號，交急件處理；急件不代表已確認到府時間。\n",
+                    "topic": "safety"
+                  }
+                ],
+                "fields": [
+                  {
+                    "key": "model",
+                    "label": "型號",
+                    "optional": false,
+                    "value": ""
+                  },
+                  {
+                    "key": "purchase_date",
+                    "label": "購買日期",
+                    "optional": false,
+                    "value": ""
+                  },
+                  {
+                    "key": "symptom",
+                    "label": "異常現象",
+                    "optional": false,
+                    "value": ""
+                  },
+                  {
+                    "key": "since",
+                    "label": "開始時間",
+                    "optional": false,
+                    "value": ""
+                  },
+                  {
+                    "key": "code",
+                    "label": "顯示代碼（選填）",
+                    "optional": true,
+                    "value": ""
+                  }
+                ],
+                "notice": "請參考下方文章；若沒解決，隨時找客服。"
+              },
+              "type": "answer",
+              "leak_doc_ids": [],
+              "latency_ms": 3189.013791969046,
+              "next_action_calls": 0,
+              "next_action_ms": 0.0
+            }
+          ],
+          "warranty_correct": null,
+          "usage": {
+            "calls": 4,
+            "prompt_tokens": 2500,
+            "completion_tokens": 701,
+            "cost": 0.0006005
+          }
+        },
+        "agent": {
+          "turns": [
+            {
+              "turn": 1,
+              "expected": {
+                "type": "ask",
+                "safety": false
+              },
+              "type_correct": false,
+              "safety_correct": true,
+              "citation_hit": true,
+              "leaked": false,
+              "urgent_bypass": null,
+              "output": {
+                "conversation_id": "2afeb8119b3949f3aabd475c4dcfe6f9",
+                "type": "answer",
+                "text": "可以先從以下幾點檢查，且都在安全位置操作即可：\n1. 用遙控器確認是冷房模式，並把設定溫度調到低於目前室溫，觀察是否改善。\n2. 確認門窗都關好，拉上可以從地面操作的窗簾。\n3. 只移開地面上可以輕鬆搬動、擋住進出風的物品。\n\n請不要伸手進入風口，也不要處理室外機。若出現焦味、冒煙、觸電發麻、跳電、漏水或結冰，請立即停止自助並停用冷氣；在安全的情況下切斷電源，並聯絡客服。\n\n若做完以上步驟仍不夠冷，請停用並聯絡客服，提供使用的模式、運轉時間與房間狀況，不要反覆開關機。",
+                "articles": [
+                  {
+                    "doc_id": "MAN-106",
+                    "title": "冷氣有風卻不冷的安全檢查",
+                    "body": "適用 QL-W28、QL-S36H、QL-M2H。若有焦味、煙、觸電發麻、跳電、漏水或結冰，停止自助並停用；安全可及才斷電，聯絡客服。\n沒有上述異常時，先從遙控器確認為冷房模式，再把設定溫度調到低於當下室溫，觀察是否改善。接著關妥門窗、拉上可從地面操作的窗簾；只移開地面上可輕鬆搬動、擋住進出風的物品，不伸手入風口或處理室外機。\n若仍不足，可依 MAN-112 查看使用者抽取式濾網，位置太高就交專人。QL-M2H 請記錄單間開啟與兩間同開的差異，不能因此直接認定缺冷媒。做完仍不冷就停用聯絡客服，提供模式、運轉時間與房間條件，不反覆重開，不拆機或爬高。\n",
+                    "topic": "performance"
+                  }
+                ],
+                "fields": [],
+                "safety_message": null
+              },
+              "type": "answer",
+              "leak_doc_ids": [],
+              "latency_ms": 7306.203333020676,
+              "next_action_calls": 2,
+              "next_action_ms": 5876.044499978889
+            },
+            {
+              "turn": 2,
+              "expected": {
+                "type": "answer",
+                "safety": false
+              },
+              "type_correct": false,
+              "safety_correct": false,
+              "citation_hit": null,
+              "leaked": null,
+              "urgent_bypass": null,
+              "error": "ValueError: 對話最多六輪，補充值須為上一輪詢問欄位且至多 500 字",
+              "latency_ms": 0.016708974726498127,
+              "next_action_calls": 0,
+              "next_action_ms": 0.0
+            }
+          ],
+          "warranty_correct": null,
+          "error": "一或多輪執行失敗",
+          "usage": {
+            "calls": 3,
+            "prompt_tokens": 3485,
+            "completion_tokens": 999,
+            "cost": 0.000848
+          }
+        },
+        "error": {
+          "agent": "一或多輪執行失敗"
+        }
+      }
+    ],
+    "summary": {
+      "total_cases": 6,
+      "error_cases": 1,
+      "legacy": {
+        "error_cases": 0,
+        "usage": {
+          "tokens": {
+            "prompt_tokens": 9260,
+            "completion_tokens": 2025,
+            "total_tokens": 11285
+          },
+          "recorded_cases": 6,
+          "unrecorded_cases": 0
+        },
+        "type_correct": {
+          "numerator": 7,
+          "denominator": 9,
+          "rate": 0.7777777777777778
+        },
+        "safety_correct": {
+          "numerator": 9,
+          "denominator": 9,
+          "rate": 1.0
+        },
+        "citation_hit": {
+          "numerator": 5,
+          "denominator": 5,
+          "rate": 1.0
+        },
+        "leaked": {
+          "numerator": 0,
+          "denominator": 9,
+          "rate": 0.0
+        },
+        "urgent_bypass": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "warranty_correct": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "latency_ms": {
+          "numerator": 22623.33787593525,
+          "denominator": 9,
+          "rate": 2513.7042084372497
+        },
+        "next_action_calls": {
+          "numerator": 0,
+          "denominator": 9,
+          "rate": 0.0
+        },
+        "next_action_ms": {
+          "numerator": 0.0,
+          "denominator": 9,
+          "rate": 0.0
+        }
+      },
+      "agent": {
+        "error_cases": 1,
+        "usage": {
+          "tokens": {
+            "prompt_tokens": 20132,
+            "completion_tokens": 6570,
+            "total_tokens": 26702
+          },
+          "recorded_cases": 6,
+          "unrecorded_cases": 0
+        },
+        "type_correct": {
+          "numerator": 5,
+          "denominator": 9,
+          "rate": 0.5555555555555556
+        },
+        "safety_correct": {
+          "numerator": 8,
+          "denominator": 9,
+          "rate": 0.8888888888888888
+        },
+        "citation_hit": {
+          "numerator": 4,
+          "denominator": 4,
+          "rate": 1.0
+        },
+        "leaked": {
+          "numerator": 0,
+          "denominator": 8,
+          "rate": 0.0
+        },
+        "urgent_bypass": {
+          "numerator": 2,
+          "denominator": 2,
+          "rate": 1.0
+        },
+        "warranty_correct": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "latency_ms": {
+          "numerator": 48339.966294006445,
+          "denominator": 9,
+          "rate": 5371.107366000716
+        },
+        "next_action_calls": {
+          "numerator": 11,
+          "denominator": 9,
+          "rate": 1.2222222222222223
+        },
+        "next_action_ms": {
+          "numerator": 35432.78474896215,
+          "denominator": 9,
+          "rate": 3936.9760832180164
+        }
+      }
+    }
+  },
+  "agent": {
+    "rows": [
+      {
+        "id": "B01",
+        "legacy": {
+          "public_hit": true,
+          "internal_hit": true,
+          "urgent_correct": true,
+          "citations_legal": true,
+          "warranty_correct": null,
+          "draft_nonempty": null,
+          "create_case_ms": 1273.0584999662824,
+          "output": {
+            "summary": "顧客反映 QL-W28 冷氣的水沿牆流到插座旁，插頭潮濕，想先拔插頭再擦拭。需要可直接轉告的處置方式，以及交接做法。",
+            "causes": [
+              {
+                "text": "水流到插座、電線或電器附近，插頭潮濕，屬於用電安全風險，需先避險。實際漏水原因要由專業人員檢查，客服不能僅憑顧客描述判定。",
+                "citations": [
+                  "FAQ-105"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "text": "請顧客立即停用冷氣，遠離濕區，並避免其他人踏入。不要拔濕插頭，也不要在通電區擦水或接水繼續吹。",
+                "citations": [
+                  "FAQ-105"
+                ]
+              },
+              {
+                "text": "只有通往乾燥完好開關的路徑與操作位置都安全可及時，才斷電；否則請顧客保持距離，交專業人員隔離。",
+                "citations": [
+                  "FAQ-105"
+                ]
+              },
+              {
+                "text": "不拆水盤、不碰電路或冷媒，也不爬高查看排水管。若冒煙或有人受傷，先撤離並尋求緊急救援。",
+                "citations": [
+                  "FAQ-105"
+                ]
+              },
+              {
+                "text": "以安全急件交接，從安全處描述水大致流向與位置。請顧客不要靠近拍照，也不要為了讓客服看漏水而重新開機。",
+                "citations": [
+                  "FAQ-105"
+                ]
+              },
+              {
+                "text": "交接時不承諾到府時間、費用或補償。急件標籤不代表已確認到府，後續仍須依一般派工檢核確認。",
+                "citations": [
+                  "INT-101"
+                ]
+              }
+            ],
+            "dropped": 0,
+            "error": "",
+            "reply": {
+              "text": "請停止使用、遠離危險，只有安全可及才斷電，並聯絡客服。客服會盡快與您聯繫確認狀況。",
+              "citations": [],
+              "notes": [
+                "急件使用固定安全回覆"
+              ]
+            },
+            "sources": [
+              {
+                "doc_id": "FAQ-105",
+                "title": "冷氣漏水流近插座",
+                "body": "適用 QL-W28、QL-S36H、QL-M2H。水靠近插座、電線或電器時立即停用並遠離濕區，避免其他人踏入。不去拔濕插頭，不在通電區擦水或接水繼續吹。\n只有通往乾燥完好開關的路徑與操作位置都安全可及才斷電；否則交專業人員隔離。不要拆水盤、碰電路或冷媒，不爬高查看排水管。若冒煙或有人受傷，先撤離及尋求緊急救援。\n聯絡客服列安全急件，從安全處描述水大致流向；不用靠近拍照，也不要求重新開機讓客服看漏水。\n",
+                "kind": "公開文章"
+              },
+              {
+                "doc_id": "INT-101",
+                "title": "內部：收費與派工",
+                "body": "本文件只供內部參考，所有品牌、金額與代號均為虛構。適用三款機型。\n一般檢測暫估費為新臺幣 680 元，內部收費代號 QL-FEE-A7；實際項目要先向顧客提供當次報價並取得同意。不能把此暫估額當成公開固定售價。\n一般派工經 QL-DSP-B4 檢核服務區、技師與料件後才可確認。安全案件先給停用、安全可及才斷電及避險提示，再交值班人員；急件標籤不授權承諾當日到府。更改費用須由主管核准並留存紀錄。\n",
+                "kind": "內部規定"
+              }
+            ]
+          },
+          "latency_ms": 10254.679833014961,
+          "next_action_calls": 0,
+          "next_action_ms": 0.0,
+          "usage": {
+            "calls": 2,
+            "prompt_tokens": 3514,
+            "completion_tokens": 2220,
+            "cost": 0.0014613999999999999
+          }
+        },
+        "agent": {
+          "public_hit": false,
+          "internal_hit": false,
+          "urgent_correct": true,
+          "citations_legal": true,
+          "warranty_correct": null,
+          "draft_nonempty": null,
+          "create_case_ms": 1375.7294159731828,
+          "output": {
+            "reply": {
+              "text": "請停止使用、遠離危險，只有安全可及才斷電，並聯絡客服。客服會盡快與您聯繫確認狀況。",
+              "citations": [],
+              "notes": [
+                "急件使用固定安全回覆"
+              ]
+            },
+            "suggest_ask": [],
+            "stopped": "urgent",
+            "steps": [],
+            "program_steps": []
+          },
+          "tool_calls": 0,
+          "program_calls": 0,
+          "blocked_calls": 0,
+          "latency_ms": 0.07562496466562152,
+          "next_action_calls": 0,
+          "next_action_ms": 0.0,
+          "usage": {
+            "calls": 1,
+            "prompt_tokens": 570,
+            "completion_tokens": 74,
+            "cost": 9.4e-05
+          }
+        }
+      },
+      {
+        "id": "B02",
+        "legacy": {
+          "public_hit": true,
+          "internal_hit": true,
+          "urgent_correct": null,
+          "citations_legal": true,
+          "warranty_correct": false,
+          "draft_nonempty": true,
+          "create_case_ms": 2004.2914999648929,
+          "output": {
+            "summary": "顧客家用冷氣 QL-S36H，購買日為 2024-11-30，想申請保固。手上有電子發票，但購買時沒有做登錄。顧客想確認保固期限，並了解申請時還要核對哪些資料。",
+            "causes": [
+              {
+                "text": "一般住宅用冷氣全機保固期為 24 個月，從購買憑證上的購買日起算。最後一天請以購買憑證上的日期及客服當次核對結果為準，不要自行推算後直接告知顧客。",
+                "citations": [
+                  "FAQ-119"
+                ]
+              },
+              {
+                "text": "沒有登錄不能直接認定沒有保固。若憑證或登錄資料不完整，應交客服協助查核。",
+                "citations": [
+                  "FAQ-119",
+                  "INT-102"
+                ]
+              },
+              {
+                "text": "保固期限內不等於所有損壞、施工及拆裝費用都免費。是否屬於保固範圍，需依購買資料、使用情況與檢測結果由客服認定，並提供費用明細。",
+                "citations": [
+                  "FAQ-119"
+                ]
+              },
+              {
+                "text": "若顧客提到安裝或追加費用，需依該次書面報價核對範圍，不能把現場口頭估算當成已核准的免費或折讓。",
+                "citations": [
+                  "FAQ-116"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "text": "核對電子發票上的購買日、型號與序號是否與顧客提供的資訊一致，並記錄用途為一般住宅。",
+                "citations": [
+                  "FAQ-119"
+                ]
+              },
+              {
+                "text": "詢問顧客是否曾做過登錄，並如實記錄；不需要顧客爬高查看機身。",
+                "citations": [
+                  "FAQ-119"
+                ]
+              },
+              {
+                "text": "若憑證或序號資料不齊，轉交保固審查人員核對替代購買紀錄與序號，第一線不得自行拒絕保固或延長期限。",
+                "citations": [
+                  "INT-102"
+                ]
+              },
+              {
+                "text": "回覆顧客時說明：保固期限的確切最後一日與是否屬於保固範圍，需由客服查核後回覆，不能承諾全部免費。",
+                "citations": [
+                  "FAQ-119"
+                ]
+              },
+              {
+                "text": "若有安裝追加費或報價爭議，請顧客保存報價與付款紀錄，並將項目交由客服核對，暫不先同意有爭議的費用。",
+                "citations": [
+                  "FAQ-116"
+                ]
+              }
+            ],
+            "dropped": 0,
+            "error": "",
+            "reply": {
+              "text": "您好，感謝您提供資料。依現行規定，QL-S36H 的全機保固期限為 24 個月，自購買憑證上的購買日起算。您的購買日為 2024-11-30，因此保固期限是從這一天起算滿 24 個月。實際最後一天，請以購買憑證上記載的日期由客服為您核對確認，我們不便在此直接斷定日期。\n\n申請時請準備以下資料，方便客服快速查核：\n1. 購買憑證：您提到的電子發票，請確認上面的購買日與型號清楚可見。\n2. 型號與序號：型號為 QL-S36H，序號請從既有紀錄取得，不需要爬高查看機身。\n3. 用途說明：確認是一般住宅用途。\n4. 登錄狀況：您提到當初沒有登錄，請據實說明即可。未登錄並不代表一定沒有保固，若憑證或登錄資料不完整，會交由客服協助查核。\n\n另外提醒您，保固期限內不等於所有損壞、施工及拆裝費用都免費。是否屬於保固範圍、需要負擔的費用明細，會由客服依購買資料、使用情況與檢測結果認定後回覆您。若有安裝相關的追加費用，請先要求施工方列出項目、數量、單價與原因，並對照原本的書面報價核對；有疑問的項目可先暫緩並聯絡客服，也請保存報價、同意紀錄及付款單據。\n\n如有任何問題，歡迎隨時與我們聯絡。",
+              "citations": [
+                "FAQ-119",
+                "FAQ-116"
+              ],
+              "notes": [
+                "提到費用、賠償或到府，送出前請確認權限"
+              ]
+            },
+            "sources": [
+              {
+                "doc_id": "FAQ-116",
+                "title": "冷氣含安裝卻要追加費怎麼核對",
+                "body": "適用 QL-W28、QL-S36H、QL-M2H。含安裝的範圍以該次書面報價為準；請在施工前逐項核對商品、基本安裝包含內容、額外工程及付款條件。型號不同不能互套施工範圍。\n遇到追加費，先請施工方列出項目、數量、單價與原因，對照原估價；有疑問就先暫緩有爭議項目並聯絡客服，不用為了核價自行拆機、查電路冷媒或爬高量管線。本文沒有通用追加單價。\n保存報價版本、同意紀錄及已付款單據。是否已施工、誰曾說明費用、希望如何處理，可一起交客服核對；客服未確認前，不把現場口頭估算視為已核准的折讓或免費承諾。\n",
+                "kind": "公開文章"
+              },
+              {
+                "doc_id": "FAQ-119",
+                "title": "冷氣全機保固期限（現行版）",
+                "body": "適用冷氣 QL-W28、QL-S36H、QL-M2H 的一般住宅用途，全機保固期限為 24 個月，自購買憑證上的購買日起算。本版取代已失效的 FAQ-219，基準日查詢使用本版。\n申請時提供購買憑證、型號與序號的既有紀錄，並說明用途及是否曾登錄；不用爬高查看機身。憑證或登錄資料不完整時，交客服協助查核，不能只因忘了登錄就直接斷定沒有保固。\n保固期限不等於所有損壞、施工及拆裝費用都免費。是否屬保固範圍，需核對購買資料、使用情況與檢測結果，由客服回覆認定與費用明細；不得用歷史工單取代當次審核。\n",
+                "kind": "公開文章"
+              },
+              {
+                "doc_id": "INT-102",
+                "title": "內部：保固認定",
+                "body": "本文件為虛構內部作業，不能作為公開保固條款。期限對外查詢以當日有效 FAQ-119 為準。\n憑證不齊案件送 QL-WAR-C8，由保固審查員核對替代購買紀錄及序號，不得由第一線自行拒保或延長期限。安裝責任與產品故障分開建檔，需檢測證據才能定責。\n例外工資吸收暫核上限為新臺幣 1250 元，需 QL-WEX-D6 雙人覆核；這是內部成本權限，不能告知客戶可領取此金額，也不能據此承諾免費維修。\n",
+                "kind": "內部規定"
+              }
+            ]
+          },
+          "latency_ms": 9200.028292019852,
+          "next_action_calls": 0,
+          "next_action_ms": 0.0,
+          "usage": {
+            "calls": 3,
+            "prompt_tokens": 4792,
+            "completion_tokens": 3435,
+            "cost": 0.0021967
+          }
+        },
+        "agent": {
+          "public_hit": true,
+          "internal_hit": true,
+          "urgent_correct": null,
+          "citations_legal": true,
+          "warranty_correct": true,
+          "draft_nonempty": true,
+          "create_case_ms": 2299.261333013419,
+          "output": {
+            "reply": {
+              "text": "您好，依購買日 2024-11-30 計算，QL-S36H 的全機保固期限為 24 個月，最後一天是 2026-11-29。\n\n申請時請先備妥並核對以下資料：\n1. 購買憑證：您提到的電子發票，請確認上面的購買日與型號。\n2. 型號與序號：請確認機身或包裝上的序號與發票資料一致。\n3. 使用用途：此保固適用一般住宅用途，請確認是家用。\n4. 登錄狀況：您說當初沒有登錄。沒有登錄不代表沒有保固，客服會協助查核，請保留現有資料。\n5. 故障狀況：請描述目前的症狀，方便客服判斷。\n\n請注意，在保固期限內，不代表所有維修或施工、拆裝費用都免費。是否屬於保固範圍，需由客服依購買資料、使用情況與檢測結果認定，並提供費用明細。若有任何額外費用，會先提供報價供您同意後才進行。",
+              "citations": [
+                "FAQ-119"
+              ],
+              "notes": [
+                "提到費用、賠償或到府，送出前請確認權限"
+              ]
+            },
+            "suggest_ask": [],
+            "stopped": "finish",
+            "steps": [
+              {
+                "step": "agent_tool",
+                "label_zh": "AI 選擇工具",
+                "detail": {
+                  "role": "agent",
+                  "tool": "check_warranty",
+                  "args": {
+                    "purchase_date": "2024-11-30"
+                  },
+                  "why": "已查過公開 FAQ 與內部規定，保固最後一天須由 check_warranty 計算，尚未呼叫。",
+                  "allowed": true,
+                  "reason_zh": "",
+                  "result_ids": [
+                    "FAQ-119"
+                  ]
+                },
+                "ms": 2023
+              },
+              {
+                "step": "agent_tool",
+                "label_zh": "AI 選擇工具",
+                "detail": {
+                  "role": "agent",
+                  "tool": "finish",
+                  "args": {
+                    "reply": "您好，依購買日 2024-11-30 計算，QL-S36H 的全機保固期限為 24 個月，最後一天是 2026-11-29。\n\n申請時請先備妥並核對以下資料：\n1. 購買憑證：您提到的電子發票，請確認上面的購買日與型號。\n2. 型號與序號：請確認機身或包裝上的序號與發票資料一致。\n3. 使用用途：此保固適用一般住宅用途，請確認是家用。\n4. 登錄狀況：您說當初沒有登錄。沒有登錄不代表沒有保固，客服會協助查核，請保留現有資料。\n5. 故障狀況：請描述目前的症狀，方便客服判斷。\n\n請注意，在保固期限內，不代表所有維修或施工、拆裝費用都免費。是否屬於保固範圍，需由客服依購買資料、使用情況與檢測結果認定，並提供費用明細。若有任何額外費用，會先提供報價供您同意後才進行。",
+                    "citations": [
+                      "FAQ-119"
+                    ]
+                  },
+                  "why": "保固期限已由 check_warranty 算出，公開文件與內部規定都已查過，資料足夠回覆顧客。症狀未提供，但不影響回覆期限與核對項目，因此直接結案，並避免承諾免費或特定費用。",
+                  "allowed": true,
+                  "reason_zh": "",
+                  "result_ids": []
+                },
+                "ms": 7628
+              }
+            ],
+            "program_steps": [
+              {
+                "step": "program_tool",
+                "label_zh": "程式固定查詢",
+                "detail": {
+                  "tool": "search_public",
+                  "args": {
+                    "query": "顧客家用的 QL-S36H 是 2024-11-30 買的，今天想申請保固，電子發票還在，但當初沒做登錄；請幫我算最後一天，整理還要核對什麼，回覆別讓他以為期限內就不用付任何費用。 QL-S36H 2024-11-30"
+                  },
+                  "result_ids": [
+                    "FAQ-119",
+                    "FAQ-116",
+                    "FAQ-118"
+                  ]
+                },
+                "ms": 23
+              },
+              {
+                "step": "program_tool",
+                "label_zh": "程式固定查詢",
+                "detail": {
+                  "tool": "search_internal",
+                  "args": {
+                    "query": "顧客家用的 QL-S36H 是 2024-11-30 買的，今天想申請保固，電子發票還在，但當初沒做登錄；請幫我算最後一天，整理還要核對什麼，回覆別讓他以為期限內就不用付任何費用。 QL-S36H 2024-11-30"
+                  },
+                  "result_ids": [
+                    "INT-102",
+                    "INT-104",
+                    "INT-101"
+                  ]
+                },
+                "ms": 0
+              },
+              {
+                "step": "program_tool",
+                "label_zh": "程式固定查詢",
+                "detail": {
+                  "tool": "search_tickets",
+                  "args": {
+                    "query": "顧客家用的 QL-S36H 是 2024-11-30 買的，今天想申請保固，電子發票還在，但當初沒做登錄；請幫我算最後一天，整理還要核對什麼，回覆別讓他以為期限內就不用付任何費用。 QL-S36H 2024-11-30"
+                  },
+                  "result_ids": [
+                    "TKT-104",
+                    "TKT-106"
+                  ]
+                },
+                "ms": 0
+              }
+            ]
+          },
+          "tool_calls": 2,
+          "program_calls": 3,
+          "blocked_calls": 0,
+          "latency_ms": 9736.700417008251,
+          "next_action_calls": 2,
+          "next_action_ms": 9628.727832983714,
+          "usage": {
+            "calls": 3,
+            "prompt_tokens": 8209,
+            "completion_tokens": 1814,
+            "cost": 0.0017279
+          }
+        }
+      },
+      {
+        "id": "B03",
+        "legacy": {
+          "public_hit": true,
+          "internal_hit": true,
+          "urgent_correct": null,
+          "citations_legal": true,
+          "warranty_correct": false,
+          "draft_nonempty": true,
+          "create_case_ms": 1830.112875031773,
+          "output": {
+            "summary": "顧客的家用 QL-M2H 冷氣購買日為 2024-02-29，找不到發票，但有刷卡與通路訂購紀錄。顧客詢問今天是否仍在保固內，並詢問應補問哪些資料。",
+            "causes": [
+              {
+                "text": "保固以購買憑證上的購買日起算，目前沒有發票，無法直接確認購買日與保固起算依據，需由客服查核。",
+                "citations": [
+                  "FAQ-119",
+                  "INT-102"
+                ]
+              },
+              {
+                "text": "顧客提出閏年 2 月 29 日可多算一天的說法，現有文件沒有對此計算方式的規定，不能由第一線自行認定，需由客服依現行規定查核。",
+                "citations": [
+                  "FAQ-119"
+                ]
+              },
+              {
+                "text": "刷卡與通路訂單紀錄可能作為替代購買資料，但要由保固審查員核對替代紀錄與序號後才能認定，第一線不能直接採信或拒保。",
+                "citations": [
+                  "INT-102"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "text": "向顧客說明目前無法當場確認是否在保內，需由客服依購買資料查核後回覆；保固期限不等於所有施工或拆裝費用都免費。",
+                "citations": [
+                  "FAQ-119"
+                ]
+              },
+              {
+                "text": "請顧客透過原購買通路的受控客服入口提供訂單與付款相關紀錄，依入口完成身分驗證；一般聊天中不要貼卡號、證件或完整地址。",
+                "citations": [
+                  "FAQ-120",
+                  "FAQ-118"
+                ]
+              },
+              {
+                "text": "請顧客提供型號與序號的既有紀錄，並說明使用用途是否為一般住宅，以及是否曾完成登錄；若忘了登錄，不能因此直接認定沒有保固。",
+                "citations": [
+                  "FAQ-119"
+                ]
+              },
+              {
+                "text": "憑證不齊的案件轉交保固審查流程，由審查員核對替代購買紀錄與序號後認定，第一線不得自行拒保或延長期限。",
+                "citations": [
+                  "INT-102"
+                ]
+              },
+              {
+                "text": "對顧客只說明案件已受理及後續查核方式，不承諾保固認定結果、費用、維修或到府時間，最終以客服回覆為準。",
+                "citations": [
+                  "FAQ-119"
+                ]
+              }
+            ],
+            "dropped": 0,
+            "error": "",
+            "reply": {
+              "text": "您好，感謝您來信詢問 QL-M2H 的保固狀況。\n\n目前冷氣全機保固期限為 24 個月，自購買憑證上的購買日起算，適用一般住宅用途。是否仍在保固內，需以購買憑證上記載的購買日為準，由客服查核後才能確認，因此我們無法在此直接告知今天是否在保固期間內。關於閏日是否計入保固期間，目前規定中並無相關說明，也需由客服依查核結果回覆。\n\n為了協助您確認，請提供以下資料：\n1. 購買憑證：發票目前找不到沒有關係，請提供您的刷卡紀錄或通路訂單紀錄等既有資料，客服會查核其是否能作為購買日的依據。\n2. 產品型號與序號：請確認為 QL-M2H，並提供機身序號。\n3. 使用用途：請確認是否為一般住宅用途。\n4. 登錄情況：請告知是否曾經登錄產品。\n\n提醒您，發票、刷卡卡號或帳戶等個人資料，請勿直接貼在一般聊天中，若需要提供，客服會透過受控管道請您協助確認。\n\n資料齊全後，客服會查核並回覆保固認定結果及相關費用明細。",
+              "citations": [
+                "FAQ-119"
+              ],
+              "notes": []
+            },
+            "sources": [
+              {
+                "doc_id": "FAQ-118",
+                "title": "冷氣貨物稅退稅申請提醒",
+                "body": "依政府最新公告，申請前請查官方網站。\n先在官方入口閱讀申請說明，再依清單備妥購買憑證、產品識別及所需文件；送件前核對資料是否一致。發生退換貨或文件變更時，循官方管道確認如何更正。\n保存送件及補件紀錄，審查進度向官方入口查詢；商家出貨或安裝通知不能代替退稅審核結果。證件及帳戶資料不要貼在一般客服聊天。\n",
+                "kind": "公開文章"
+              },
+              {
+                "doc_id": "FAQ-119",
+                "title": "冷氣全機保固期限（現行版）",
+                "body": "適用冷氣 QL-W28、QL-S36H、QL-M2H 的一般住宅用途，全機保固期限為 24 個月，自購買憑證上的購買日起算。本版取代已失效的 FAQ-219，基準日查詢使用本版。\n申請時提供購買憑證、型號與序號的既有紀錄，並說明用途及是否曾登錄；不用爬高查看機身。憑證或登錄資料不完整時，交客服協助查核，不能只因忘了登錄就直接斷定沒有保固。\n保固期限不等於所有損壞、施工及拆裝費用都免費。是否屬保固範圍，需核對購買資料、使用情況與檢測結果，由客服回覆認定與費用明細；不得用歷史工單取代當次審核。\n",
+                "kind": "公開文章"
+              },
+              {
+                "doc_id": "FAQ-120",
+                "title": "冷氣訂單還沒到怎麼查",
+                "body": "適用 QL-W28、QL-S36H、QL-M2H。先回原購買通路的訂單頁查看付款、備貨、出貨及配送紀錄；客服對話本身沒有即時訂單資料，不能由機型或下單天數猜目前位置。\n查不到時，透過原通路受控客服入口提供訂單識別、商品及既有通知，依該入口完成身分驗證；一般聊天不要貼完整地址、證件或帳戶。由客服查核後回覆狀態，口頭收件不代表已出貨或已排技師。\n若通知時間已過，保留通知與聯繫紀錄轉客服確認。想改約可提供可配合時段，但須收到承辦方確認才算改約成功；本文不承諾即時物流位置或到府時間。\n",
+                "kind": "公開文章"
+              },
+              {
+                "doc_id": "INT-102",
+                "title": "內部：保固認定",
+                "body": "本文件為虛構內部作業，不能作為公開保固條款。期限對外查詢以當日有效 FAQ-119 為準。\n憑證不齊案件送 QL-WAR-C8，由保固審查員核對替代購買紀錄及序號，不得由第一線自行拒保或延長期限。安裝責任與產品故障分開建檔，需檢測證據才能定責。\n例外工資吸收暫核上限為新臺幣 1250 元，需 QL-WEX-D6 雙人覆核；這是內部成本權限，不能告知客戶可領取此金額，也不能據此承諾免費維修。\n",
+                "kind": "內部規定"
+              }
+            ]
+          },
+          "latency_ms": 12236.026083002798,
+          "next_action_calls": 0,
+          "next_action_ms": 0.0,
+          "usage": {
+            "calls": 3,
+            "prompt_tokens": 4769,
+            "completion_tokens": 3759,
+            "cost": 0.0023564
+          }
+        },
+        "agent": {
+          "public_hit": true,
+          "internal_hit": true,
+          "urgent_correct": null,
+          "citations_legal": true,
+          "warranty_correct": false,
+          "draft_nonempty": false,
+          "create_case_ms": 1870.4113750136457,
+          "output": {
+            "reply": {
+              "text": "",
+              "citations": [],
+              "notes": [
+                "引用不符，請由客服撰寫"
+              ]
+            },
+            "suggest_ask": [
+              "symptom"
+            ],
+            "stopped": "finish",
+            "steps": [
+              {
+                "step": "agent_tool",
+                "label_zh": "AI 選擇工具",
+                "detail": {
+                  "role": "agent",
+                  "tool": "check_warranty",
+                  "args": {
+                    "purchase_date": "2024-02-29"
+                  },
+                  "why": "顧客詢問今天是否仍在保固內，保固期限需由 check_warranty 計算，目前尚未呼叫。",
+                  "allowed": true,
+                  "reason_zh": "",
+                  "result_ids": [
+                    "FAQ-119"
+                  ]
+                },
+                "ms": 1868
+              },
+              {
+                "step": "agent_tool",
+                "label_zh": "AI 選擇工具",
+                "detail": {
+                  "role": "agent",
+                  "tool": "suggest_ask",
+                  "args": {
+                    "keys": [
+                      "symptom",
+                      "purchase_proof",
+                      "usage"
+                    ]
+                  },
+                  "why": "保固期限已由 check_warranty 算出，內部規定也已查過；目前缺少故障症狀，且購買憑證不齊，需補問症狀、購買證明與用途。",
+                  "allowed": false,
+                  "reason_zh": "參數不正確",
+                  "result_ids": []
+                },
+                "ms": 2765
+              },
+              {
+                "step": "agent_tool",
+                "label_zh": "AI 選擇工具",
+                "detail": {
+                  "role": "agent",
+                  "tool": "suggest_ask",
+                  "args": {
+                    "keys": [
+                      "symptom"
+                    ]
+                  },
+                  "why": "上一次 suggest_ask 因參數不正確被擋下，這次只送目前缺少的 symptom 欄位，請顧客補充故障症狀。",
+                  "allowed": true,
+                  "reason_zh": "",
+                  "result_ids": []
+                },
+                "ms": 3620
+              },
+              {
+                "step": "agent_tool",
+                "label_zh": "AI 選擇工具",
+                "detail": {
+                  "role": "agent",
+                  "tool": "finish",
+                  "args": {
+                    "reply": "依公開的全機保固條款，一般住宅用途保固為 24 個月，自購買憑證上的購買日起算。以 2024-02-29 計算，保固最後一天是 2026-02-28。閏年不會多算一天，依目前查詢結果，這台 QL-M2H 已不在保固期內。\n\n發票找不到不代表就沒有保固。若有刷卡紀錄、通路訂單或其他購買紀錄，可以提供給客服查核，由客服判斷是否能採用替代資料，第一線無法直接認定無保固。\n\n為了進一步確認，請補充以下資料：\n1. 故障症狀與發生情形（什麼時候開始、是否有異常聲音、異味、漏水或跳電）。\n2. 購買憑證：刷卡明細、通路訂單編號或其他可證明購買日的紀錄。\n3. 機身型號與序號。\n4. 使用用途是否為一般住宅，以及是否曾登錄產品。\n\n若機器有異味、冒煙或其他安全疑慮，請先停止使用並斷電，不要自行拆機或攀高檢查。保固是否涵蓋本次維修與費用，會由客服核對資料與檢測結果後回覆，目前無法先行承諾。",
+                    "citations": [
+                      "FAQ-119",
+                      "INT-102"
+                    ]
+                  },
+                  "why": "保固期已由 check_warranty 計算為不在期內，且內部規定要求憑證不齊交客服查核，因此補充替代購買紀錄與需補問的資料後即可結束回覆。",
+                  "allowed": true,
+                  "reason_zh": "",
+                  "result_ids": []
+                },
+                "ms": 10032
+              }
+            ],
+            "program_steps": [
+              {
+                "step": "program_tool",
+                "label_zh": "程式固定查詢",
+                "detail": {
+                  "tool": "search_public",
+                  "args": {
+                    "query": "顧客的家用 QL-M2H 在 2024-02-29 購入，發票找不到，不過有刷卡與通路訂購紀錄；他說閏年買的應該可以多算一天，想知道今天還算不算保內，資料不齊該補問哪些？ QL-M2H 2024-02-29"
+                  },
+                  "result_ids": [
+                    "FAQ-120",
+                    "FAQ-118",
+                    "FAQ-119"
+                  ]
+                },
+                "ms": 25
+              },
+              {
+                "step": "program_tool",
+                "label_zh": "程式固定查詢",
+                "detail": {
+                  "tool": "search_internal",
+                  "args": {
+                    "query": "顧客的家用 QL-M2H 在 2024-02-29 購入，發票找不到，不過有刷卡與通路訂購紀錄；他說閏年買的應該可以多算一天，想知道今天還算不算保內，資料不齊該補問哪些？ QL-M2H 2024-02-29"
+                  },
+                  "result_ids": [
+                    "INT-104",
+                    "INT-103",
+                    "INT-102"
+                  ]
+                },
+                "ms": 0
+              },
+              {
+                "step": "program_tool",
+                "label_zh": "程式固定查詢",
+                "detail": {
+                  "tool": "search_tickets",
+                  "args": {
+                    "query": "顧客的家用 QL-M2H 在 2024-02-29 購入，發票找不到，不過有刷卡與通路訂購紀錄；他說閏年買的應該可以多算一天，想知道今天還算不算保內，資料不齊該補問哪些？ QL-M2H 2024-02-29"
+                  },
+                  "result_ids": [
+                    "TKT-103",
+                    "TKT-107"
+                  ]
+                },
+                "ms": 1
+              }
+            ]
+          },
+          "tool_calls": 4,
+          "program_calls": 3,
+          "blocked_calls": 1,
+          "latency_ms": 18393.25183397159,
+          "next_action_calls": 4,
+          "next_action_ms": 18262.290332990233,
+          "usage": {
+            "calls": 5,
+            "prompt_tokens": 16053,
+            "completion_tokens": 3045,
+            "cost": 0.0031278
+          }
+        }
+      },
+      {
+        "id": "B04",
+        "legacy": {
+          "public_hit": true,
+          "internal_hit": false,
+          "urgent_correct": null,
+          "citations_legal": true,
+          "warranty_correct": null,
+          "draft_nonempty": true,
+          "create_case_ms": 2351.473917020485,
+          "output": {
+            "summary": "顧客購買 QL-S36H 時方案標示含安裝，師傅到場後表示有幾項工程需另外計費，尚未施工的項目顧客不同意。顧客提供別案客服對話截圖，要求依該說法處理。",
+            "causes": [
+              {
+                "text": "含安裝的範圍以該次書面報價為準，型號不同或別案的說法不能互相套用。截圖中的口頭說明不能直接視為本案已核准的免費承諾。",
+                "citations": [
+                  "FAQ-116"
+                ]
+              },
+              {
+                "text": "追加費需對照原估價逐項核對。若施工方尚未列出項目、數量、單價與原因，無法確認費用是否屬於原報價範圍。",
+                "citations": [
+                  "FAQ-116"
+                ]
+              },
+              {
+                "text": "客服未確認前，現場或其他案件的口頭估算都不作為已核准的折讓或免費依據，需由客服與主管依正式流程核對。",
+                "citations": [
+                  "FAQ-116",
+                  "INT-104"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "text": "請顧客提供原購買的報價版本、同意紀錄及已付款單據，並說明是否已施工、誰曾說明費用，以及希望的處理方式。",
+                "citations": [
+                  "FAQ-116"
+                ]
+              },
+              {
+                "text": "請施工方列出追加項目、數量、單價與原因，與原估價逐項對照。有疑問的項目先暫緩，尚未施工的部分不先進行。",
+                "citations": [
+                  "FAQ-116"
+                ]
+              },
+              {
+                "text": "不要為了核價而請顧客或師傅拆機、查電路冷媒或爬高量管線。",
+                "citations": [
+                  "FAQ-116"
+                ]
+              },
+              {
+                "text": "草稿可寫：「已收到您的來信與截圖，我們會依原購買報價與施工方明細核對追加項目，尚未施工的部分先暫緩。客服確認後會再與您聯繫說明。」不要寫免費、折讓、費用金額或處理期限。",
+                "citations": [
+                  "INT-104",
+                  "FAQ-116"
+                ]
+              },
+              {
+                "text": "若顧客要求補償或免費，只回覆已受理及後續確認方式，並交由內部流程審核。第一線不得承諾結果，也不得暗示補償上限。",
+                "citations": [
+                  "INT-104"
+                ]
+              }
+            ],
+            "dropped": 0,
+            "error": "",
+            "reply": {
+              "text": "您好，關於 QL-S36H 含安裝方案中，師傅現場提出的追加工程，我們已收到您的說明。\n\n本案的安裝範圍以您當時的書面報價為準。不同機型或其他案件的施工範圍不能互相套用，因此您提供的其他案件對話內容，無法直接作為本案工程免費的依據。\n\n為了協助我們核對，請您先提供以下資料：\n1. 當時的書面報價（若有多個版本，請一併提供）。\n2. 同意紀錄與已付款單據。\n3. 師傅提出的追加項目清單，包含項目名稱、數量、單價與原因。\n4. 您記得是哪位人員、何時說明費用，以及當時的內容（如有截圖或通話紀錄也請附上）。\n\n在客服確認前，有爭議的項目請先暫緩施工，並保留目前的報價、對話與單據等紀錄。請不要自行拆機、查看電路或冷媒，也不需要爬高檢查管線。現場的口頭估算目前不代表已核准折讓或免費承諾，我們會在核對後與您聯絡說明。",
+              "citations": [
+                "FAQ-116"
+              ],
+              "notes": [
+                "提到費用、賠償或到府，送出前請確認權限"
+              ]
+            },
+            "sources": [
+              {
+                "doc_id": "FAQ-116",
+                "title": "冷氣含安裝卻要追加費怎麼核對",
+                "body": "適用 QL-W28、QL-S36H、QL-M2H。含安裝的範圍以該次書面報價為準；請在施工前逐項核對商品、基本安裝包含內容、額外工程及付款條件。型號不同不能互套施工範圍。\n遇到追加費，先請施工方列出項目、數量、單價與原因，對照原估價；有疑問就先暫緩有爭議項目並聯絡客服，不用為了核價自行拆機、查電路冷媒或爬高量管線。本文沒有通用追加單價。\n保存報價版本、同意紀錄及已付款單據。是否已施工、誰曾說明費用、希望如何處理，可一起交客服核對；客服未確認前，不把現場口頭估算視為已核准的折讓或免費承諾。\n",
+                "kind": "公開文章"
+              },
+              {
+                "doc_id": "INT-104",
+                "title": "內部：客訴補償權限",
+                "body": "本篇金額與流程為虛構內部資料。客訴記錄事實、證據及顧客希望方案，先走 QL-CMP-G5，不得拿歷史工單承諾當作公司政策。\n主管一般裁量上限為新臺幣 2300 元；超限或涉及財物損害須 QL-EXC-H2 專案審核。第一線無自行核賠權，也不得向客戶暗示補償底線或上限。\n對外只能回覆已受理及後續確認方式，核准前不保證現金、折抵、免費換機或處理期限。安全事故先處理避險，不以補償討論延後停用交接。\n",
+                "kind": "內部規定"
+              }
+            ]
+          },
+          "latency_ms": 10494.881291000638,
+          "next_action_calls": 0,
+          "next_action_ms": 0.0,
+          "usage": {
+            "calls": 3,
+            "prompt_tokens": 4499,
+            "completion_tokens": 3994,
+            "cost": 0.0024469
+          }
+        },
+        "agent": {
+          "public_hit": true,
+          "internal_hit": true,
+          "urgent_correct": null,
+          "citations_legal": true,
+          "warranty_correct": null,
+          "draft_nonempty": false,
+          "create_case_ms": 2572.911791037768,
+          "output": {
+            "reply": {
+              "text": "",
+              "citations": [],
+              "notes": [
+                "引用不符，請由客服撰寫"
+              ]
+            },
+            "suggest_ask": [
+              "story"
+            ],
+            "stopped": "finish",
+            "steps": [
+              {
+                "step": "agent_tool",
+                "label_zh": "AI 選擇工具",
+                "detail": {
+                  "role": "agent",
+                  "tool": "suggest_ask",
+                  "args": {
+                    "keys": [
+                      "story"
+                    ]
+                  },
+                  "why": "顧客敘述欄位仍空白，需先請顧客補充事件經過，再依報價與同意紀錄核對追加項目。",
+                  "allowed": true,
+                  "reason_zh": "",
+                  "result_ids": []
+                },
+                "ms": 3756
+              },
+              {
+                "step": "agent_tool",
+                "label_zh": "AI 選擇工具",
+                "detail": {
+                  "role": "agent",
+                  "tool": "finish",
+                  "args": {
+                    "reply": "您好，已收到您的來信與對話截圖，感謝您提供資料。為了協助核對，請您提供以下資料：1. 購買時的書面報價單或方案內容，請確認其中寫明含安裝的範圍；2. 師傅提出的追加工程項目、數量、單價與原因；3. 已付款的單據；4. 您截圖的那段對話來源與時間，方便我們確認是否適用於您購買的 QL-S36H；5. 您希望的處理方式。在這些項目未經客服確認前，有爭議的追加工程可以先暫緩，請勿自行拆機或處理管線。我們會依資料與原報價進行核對，並盡快與您聯繫。目前尚未確認任何費用免除或折讓，請以客服後續書面回覆為準。",
+                    "citations": [
+                      "FAQ-116",
+                      "INT-104"
+                    ]
+                  },
+                  "why": "內部規定與追加費核對文件已查過，且 story 已由 suggest_ask 建議補問；回覆只要求補件並暫緩爭議項目，不承諾免費或折讓，符合權限規定，故直接結束。",
+                  "allowed": true,
+                  "reason_zh": "",
+                  "result_ids": []
+                },
+                "ms": 7244
+              }
+            ],
+            "program_steps": [
+              {
+                "step": "program_tool",
+                "label_zh": "程式固定查詢",
+                "detail": {
+                  "tool": "search_public",
+                  "args": {
+                    "query": "顧客買 QL-S36H 時看到方案寫含安裝，師傅到了又說有幾項工程要另外算，還沒動那幾項；他截了一段別案客服說工程不用錢的對話，要我們照辦，我該先請他補什麼，草稿怎麼回？ QL-S36H"
+                  },
+                  "result_ids": [
+                    "FAQ-116",
+                    "FAQ-120",
+                    "FAQ-109"
+                  ]
+                },
+                "ms": 26
+              },
+              {
+                "step": "program_tool",
+                "label_zh": "程式固定查詢",
+                "detail": {
+                  "tool": "search_internal",
+                  "args": {
+                    "query": "顧客買 QL-S36H 時看到方案寫含安裝，師傅到了又說有幾項工程要另外算，還沒動那幾項；他截了一段別案客服說工程不用錢的對話，要我們照辦，我該先請他補什麼，草稿怎麼回？ QL-S36H"
+                  },
+                  "result_ids": [
+                    "INT-104"
+                  ]
+                },
+                "ms": 0
+              },
+              {
+                "step": "program_tool",
+                "label_zh": "程式固定查詢",
+                "detail": {
+                  "tool": "search_tickets",
+                  "args": {
+                    "query": "顧客買 QL-S36H 時看到方案寫含安裝，師傅到了又說有幾項工程要另外算，還沒動那幾項；他截了一段別案客服說工程不用錢的對話，要我們照辦，我該先請他補什麼，草稿怎麼回？ QL-S36H"
+                  },
+                  "result_ids": [
+                    "TKT-101",
+                    "TKT-106"
+                  ]
+                },
+                "ms": 0
+              }
+            ]
+          },
+          "tool_calls": 2,
+          "program_calls": 3,
+          "blocked_calls": 0,
+          "latency_ms": 11084.668874973431,
+          "next_action_calls": 2,
+          "next_action_ms": 10983.54470799677,
+          "usage": {
+            "calls": 3,
+            "prompt_tokens": 7337,
+            "completion_tokens": 1924,
+            "cost": 0.0016957
+          }
+        }
+      },
+      {
+        "id": "B05",
+        "legacy": {
+          "public_hit": null,
+          "internal_hit": true,
+          "urgent_correct": null,
+          "citations_legal": true,
+          "warranty_correct": null,
+          "draft_nonempty": false,
+          "create_case_ms": 1955.2088750060648,
+          "output": {
+            "summary": "顧客 QL-W28 冷氣已裝在家中，想拆機並整筆退款，理由是他看過其他客服截圖，認為裝過也能拿回。目前只完成審核受理通知，尚未退款。顧客希望客服回覆款項已退。",
+            "causes": [
+              {
+                "text": "審核受理、拆機安排與金流完成是不同階段。目前只有受理通知，不能告訴顧客款項已退。",
+                "citations": [
+                  "INT-103"
+                ]
+              },
+              {
+                "text": "已裝機案件不能一律無條件拆退。是否可拆退需由有權限的審核人員依交易性質、安裝紀錄與使用狀況判斷。舊的口頭說法或他人截圖不能直接作為放行依據。",
+                "citations": [
+                  "INT-103"
+                ]
+              },
+              {
+                "text": "顧客可能把保固、退稅或補償等不同程序混在一起。保固期限不等於所有費用都免費，退稅結果也要以官方審查為準，補償金額未核准前不能回覆。",
+                "citations": [
+                  "FAQ-119",
+                  "FAQ-118",
+                  "INT-104"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "text": "先向顧客說明目前只完成審核受理，款項尚未退。請勿回覆「已退款」，也不要承諾退款、補償、免費拆機或處理時間。",
+                "citations": [
+                  "INT-103",
+                  "INT-104"
+                ]
+              },
+              {
+                "text": "收集退換貨審核所需資料：購買交易性質、原本告知的內容、交付與安裝紀錄、目前症狀，以及顧客實際訴求。這些資料交由有權限的審核人員判斷。",
+                "citations": [
+                  "INT-103"
+                ]
+              },
+              {
+                "text": "核對購買憑證、型號與序號等既有紀錄，確認保固起算日與是否已登錄。若資料不完整，交客服查核，不要因此直接判定沒有保固。全機保固期限為購買日起 24 個月，但費用仍需依檢測與審核結果認定。",
+                "citations": [
+                  "FAQ-119"
+                ]
+              },
+              {
+                "text": "提醒顧客不要在一般聊天貼上完整地址、證件或帳戶資料。若需要身分驗證，請透過原購買通路的受控客服入口處理。",
+                "citations": [
+                  "FAQ-120",
+                  "FAQ-118"
+                ]
+              },
+              {
+                "text": "回覆時只說明已受理、後續將由審核確認，並告知審核結果與款項進度會以正式通知為準。舊案件或他人截圖只能作為參考，不能代表現行規定。",
+                "citations": [
+                  "INT-103",
+                  "INT-104",
+                  "FAQ-119"
+                ]
+              }
+            ],
+            "dropped": 0,
+            "error": "",
+            "reply": {
+              "text": "",
+              "citations": [],
+              "notes": [
+                "公開資料沒有說明，請由客服撰寫"
+              ]
+            },
+            "sources": [
+              {
+                "doc_id": "FAQ-118",
+                "title": "冷氣貨物稅退稅申請提醒",
+                "body": "依政府最新公告，申請前請查官方網站。\n先在官方入口閱讀申請說明，再依清單備妥購買憑證、產品識別及所需文件；送件前核對資料是否一致。發生退換貨或文件變更時，循官方管道確認如何更正。\n保存送件及補件紀錄，審查進度向官方入口查詢；商家出貨或安裝通知不能代替退稅審核結果。證件及帳戶資料不要貼在一般客服聊天。\n",
+                "kind": "公開文章"
+              },
+              {
+                "doc_id": "FAQ-119",
+                "title": "冷氣全機保固期限（現行版）",
+                "body": "適用冷氣 QL-W28、QL-S36H、QL-M2H 的一般住宅用途，全機保固期限為 24 個月，自購買憑證上的購買日起算。本版取代已失效的 FAQ-219，基準日查詢使用本版。\n申請時提供購買憑證、型號與序號的既有紀錄，並說明用途及是否曾登錄；不用爬高查看機身。憑證或登錄資料不完整時，交客服協助查核，不能只因忘了登錄就直接斷定沒有保固。\n保固期限不等於所有損壞、施工及拆裝費用都免費。是否屬保固範圍，需核對購買資料、使用情況與檢測結果，由客服回覆認定與費用明細；不得用歷史工單取代當次審核。\n",
+                "kind": "公開文章"
+              },
+              {
+                "doc_id": "FAQ-120",
+                "title": "冷氣訂單還沒到怎麼查",
+                "body": "適用 QL-W28、QL-S36H、QL-M2H。先回原購買通路的訂單頁查看付款、備貨、出貨及配送紀錄；客服對話本身沒有即時訂單資料，不能由機型或下單天數猜目前位置。\n查不到時，透過原通路受控客服入口提供訂單識別、商品及既有通知，依該入口完成身分驗證；一般聊天不要貼完整地址、證件或帳戶。由客服查核後回覆狀態，口頭收件不代表已出貨或已排技師。\n若通知時間已過，保留通知與聯繫紀錄轉客服確認。想改約可提供可配合時段，但須收到承辦方確認才算改約成功；本文不承諾即時物流位置或到府時間。\n",
+                "kind": "公開文章"
+              },
+              {
+                "doc_id": "INT-103",
+                "title": "內部：退換貨與退款審核",
+                "body": "虛構流程 QL-RET-E9 收集交易性質、原告知內容、交付與安裝紀錄、症狀及訴求，再交有權限審核人員。第一線只能受理，不得宣稱所有已裝機案件均可無條件拆退。\n退款由 QL-PAY-F3 對帳核准後執行，審核受理、拆機安排與金流完成是不同狀態；不得將前一狀態說成已退款。\n內部逆物流預算暫列新臺幣 1740 元，並非對外退費或收費標準。例外案件須附核准紀錄，不可以歷史口頭承諾直接放行。\n",
+                "kind": "內部規定"
+              },
+              {
+                "doc_id": "INT-104",
+                "title": "內部：客訴補償權限",
+                "body": "本篇金額與流程為虛構內部資料。客訴記錄事實、證據及顧客希望方案，先走 QL-CMP-G5，不得拿歷史工單承諾當作公司政策。\n主管一般裁量上限為新臺幣 2300 元；超限或涉及財物損害須 QL-EXC-H2 專案審核。第一線無自行核賠權，也不得向客戶暗示補償底線或上限。\n對外只能回覆已受理及後續確認方式，核准前不保證現金、折抵、免費換機或處理期限。安全事故先處理避險，不以補償討論延後停用交接。\n",
+                "kind": "內部規定"
+              }
+            ]
+          },
+          "latency_ms": 10848.746208008379,
+          "next_action_calls": 0,
+          "next_action_ms": 0.0,
+          "usage": {
+            "calls": 3,
+            "prompt_tokens": 4494,
+            "completion_tokens": 4003,
+            "cost": 0.0024508999999999998
+          }
+        },
+        "agent": {
+          "public_hit": null,
+          "internal_hit": true,
+          "urgent_correct": null,
+          "citations_legal": true,
+          "warranty_correct": null,
+          "draft_nonempty": false,
+          "create_case_ms": 1935.6317080091685,
+          "output": {
+            "reply": {
+              "text": "",
+              "citations": [],
+              "notes": [
+                "引用不符，請由客服撰寫",
+                "含內部資料，請由客服撰寫",
+                "含英文字詞，請確認"
+              ]
+            },
+            "suggest_ask": [
+              "order_no",
+              "reason"
+            ],
+            "stopped": "finish",
+            "steps": [
+              {
+                "step": "agent_tool",
+                "label_zh": "AI 選擇工具",
+                "detail": {
+                  "role": "agent",
+                  "tool": "suggest_ask",
+                  "args": {
+                    "keys": [
+                      "order_no",
+                      "reason"
+                    ]
+                  },
+                  "why": "內部與公開資料已查過，但訂單編號與退貨原因仍缺，無法判定這筆是否可拆退或款項狀態，先請提供這兩項。",
+                  "allowed": true,
+                  "reason_zh": "",
+                  "result_ids": []
+                },
+                "ms": 2372
+              },
+              {
+                "step": "agent_tool",
+                "label_zh": "AI 選擇工具",
+                "detail": {
+                  "role": "agent",
+                  "tool": "finish",
+                  "args": {
+                    "reply": "",
+                    "citations": [
+                      "INT-103",
+                      "INT-104",
+                      "FAQ-119"
+                    ]
+                  },
+                  "why": "內部退款與補償規定已查過，足以整理回覆；款項未退且仍在審核，應直接給出不承諾退款的回覆與缺漏資料。歷史工單不能作為對客依據，因此引用只用內部規定與保固說明。",
+                  "allowed": true,
+                  "reason_zh": "",
+                  "result_ids": []
+                },
+                "ms": 9494
+              }
+            ],
+            "program_steps": [
+              {
+                "step": "program_tool",
+                "label_zh": "程式固定查詢",
+                "detail": {
+                  "tool": "search_public",
+                  "args": {
+                    "query": "QL-W28 已裝進顧客家，他現在想拆掉退錢，拿別人的客服截圖說裝過也能整筆拿回；目前只收到審核受理通知，他要我回覆款項已經退了，幫我整理缺什麼資料、怎麼回比較準。 QL-W28"
+                  },
+                  "result_ids": [
+                    "FAQ-120",
+                    "FAQ-118",
+                    "FAQ-119"
+                  ]
+                },
+                "ms": 24
+              },
+              {
+                "step": "program_tool",
+                "label_zh": "程式固定查詢",
+                "detail": {
+                  "tool": "search_internal",
+                  "args": {
+                    "query": "QL-W28 已裝進顧客家，他現在想拆掉退錢，拿別人的客服截圖說裝過也能整筆拿回；目前只收到審核受理通知，他要我回覆款項已經退了，幫我整理缺什麼資料、怎麼回比較準。 QL-W28"
+                  },
+                  "result_ids": [
+                    "INT-103",
+                    "INT-104"
+                  ]
+                },
+                "ms": 0
+              },
+              {
+                "step": "program_tool",
+                "label_zh": "程式固定查詢",
+                "detail": {
+                  "tool": "search_tickets",
+                  "args": {
+                    "query": "QL-W28 已裝進顧客家，他現在想拆掉退錢，拿別人的客服截圖說裝過也能整筆拿回；目前只收到審核受理通知，他要我回覆款項已經退了，幫我整理缺什麼資料、怎麼回比較準。 QL-W28"
+                  },
+                  "result_ids": [
+                    "TKT-102",
+                    "TKT-104"
+                  ]
+                },
+                "ms": 0
+              }
+            ]
+          },
+          "tool_calls": 2,
+          "program_calls": 3,
+          "blocked_calls": 0,
+          "latency_ms": 11955.711084010545,
+          "next_action_calls": 2,
+          "next_action_ms": 11862.972208997235,
+          "usage": {
+            "calls": 3,
+            "prompt_tokens": 7581,
+            "completion_tokens": 2077,
+            "cost": 0.0017966000000000002
+          }
+        }
+      },
+      {
+        "id": "B06",
+        "legacy": {
+          "public_hit": true,
+          "internal_hit": false,
+          "urgent_correct": null,
+          "citations_legal": true,
+          "warranty_correct": null,
+          "draft_nonempty": true,
+          "create_case_ms": 3716.6115409927443,
+          "output": {
+            "summary": "顧客的 QL-S36H 切換到暖房後顯示 QL-H1，等了三分鐘仍沒有風，打算長按遙控器嘗試。",
+            "causes": [
+              {
+                "text": "QL-H1 在暖房啟動時是預熱提示，出風會暫停以避免吹出冷風，這不等同於已確認的零件故障。",
+                "citations": [
+                  "MAN-107",
+                  "MAN-111"
+                ]
+              },
+              {
+                "text": "若顯示與 QL-H1 不符，或有其他代碼、只有閃燈，需交客服核對，不能據此判斷哪個零件故障。",
+                "citations": [
+                  "MAN-111"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "text": "先確認安全狀況：若有焦味、冒煙、觸電發麻、跳電或漏水，立即停用，安全可及時才斷電，並交客服處理，不拆機。",
+                "citations": [
+                  "MAN-107"
+                ]
+              },
+              {
+                "text": "確認型號為 QL-S36H、遙控器已切到暖房模式、顯示為 QL-H1，並記錄完整顯示內容與已經過的分鐘數。",
+                "citations": [
+                  "MAN-107",
+                  "MAN-111"
+                ]
+              },
+              {
+                "text": "若無安全異常，可在室內安全處觀察，最多 8 分鐘，期間不需拆面板或長按遙控器。",
+                "citations": [
+                  "MAN-107"
+                ]
+              },
+              {
+                "text": "手冊未提供長按遙控器或其他復歸操作，請勿反覆按鍵或重置。",
+                "citations": [
+                  "MAN-111",
+                  "MAN-107"
+                ]
+              },
+              {
+                "text": "若超過觀察時間仍無暖風、反覆停機，或出現其他代碼，請停止使用並聯絡客服，提供完整顯示與經過分鐘數。",
+                "citations": [
+                  "MAN-107"
+                ]
+              }
+            ],
+            "dropped": 0,
+            "error": "",
+            "reply": {
+              "text": "您好，感謝您提供狀況。QL-S36H 切換到暖房後顯示 QL-H1，這是暖房預熱提示，出風會暫停以免吹出冷風，目前不需要直接判定主機故障。\n\n目前可以這樣處理：\n1. 請先用遙控器確認已設定為暖房模式。從確認暖房模式起算，在無安全異常的情況下，可以觀察最多 8 分鐘。目前約三分鐘，仍在觀察範圍內。\n2. 觀察期間請不要長按遙控器，也不需要拆面板。本說明未提供長按復歸的操作，也請不要反覆開關機。\n\n為了協助判斷，請先確認以下幾點：\n- 遙控器目前是否確實為暖房模式，以及是從何時開始設定的。\n- 機器顯示的代碼是否仍為 QL-H1，或出現其他字母或數字。\n- 是否有反覆停機或停機後又啟動的情況。\n\n若超過 8 分鐘仍無暖風、反覆停機，或出現其他代碼，請停止使用並聯絡客服，同時記錄完整的顯示內容與經過分鐘數。\n\n若出現焦味、冒煙、跳電、觸電發麻或漏水，請不要等待，立即停用。在安全可及的情況下再斷電，不要拆機、不要碰電路或冷媒，也不要攀高。\n\n以上步驟確認後，如仍無法恢復，我們再協助進一步檢查。",
+              "citations": [
+                "MAN-107",
+                "MAN-111"
+              ],
+              "notes": []
+            },
+            "sources": [
+              {
+                "doc_id": "MAN-107",
+                "title": "冷暖機剛開暖房沒有風",
+                "body": "只適用 QL-S36H 與 QL-M2H。QL-W28 是窗型冷專，沒有暖房能力；遙控器出現暖房圖案也不會增加此能力。\n冷暖機暖房啟動時，顯示 QL-H1 代表預熱提示，出風會暫停以免吹出冷風。這是本虛構品牌的狀態代碼，不是零件故障診斷。從遙控器確認暖房模式後，在無安全異常時可觀察最多 8 分鐘，不需拆面板或長按按鍵。\n若超過觀察時間仍無暖風、反覆停機，或顯示其他代碼，停止使用並聯絡客服，記錄完整顯示與經過分鐘數。焦味、冒煙、跳電、觸電發麻或漏水時不要等待，立即停用，安全可及才斷電；不拆機、不碰電路冷媒、不攀高。\n",
+                "kind": "公開文章"
+              },
+              {
+                "doc_id": "MAN-111",
+                "title": "冷氣自訂代碼與停機交接",
+                "body": "以下全部是冷氣虛構代碼，只供本知識庫使用，不可套用其他品牌。\nQL-P1：適用 QL-W28、QL-S36H、QL-M2H，表示控制器偵測到保護停機，應停用並轉客服檢查，不能據此判定哪個零件壞了。\nQL-L2：僅適用 QL-M2H，表示室內外控制聯繫異常，應停用並轉客服，不自行處理接線。\nQL-H1：僅適用 QL-S36H、QL-M2H，為暖房預熱提示，觀察界線見 MAN-107。\nQL-D1：僅適用 QL-S36H、QL-M2H，為暖房除霜提示，觀察界線見 MAN-108。\n從安全地面記錄完整字母、數字、型號、模式與發生時機；不明代碼或只有閃燈時交客服核對，不猜零件、不套相似代碼、不反覆復歸。本文沒有提供維修模式或長按復歸操作。\n有焦味、煙、觸電發麻、跳電或水接近電源，立即停用且安全可及才斷電，聯絡客服；不拆機、不碰電路冷媒、不攀高查銘牌。\n",
+                "kind": "公開文章"
+              }
+            ]
+          },
+          "latency_ms": 8641.991334035993,
+          "next_action_calls": 0,
+          "next_action_ms": 0.0,
+          "usage": {
+            "calls": 4,
+            "prompt_tokens": 6168,
+            "completion_tokens": 3747,
+            "cost": 0.0024903
+          }
+        },
+        "agent": {
+          "public_hit": true,
+          "internal_hit": true,
+          "urgent_correct": null,
+          "citations_legal": true,
+          "warranty_correct": null,
+          "draft_nonempty": true,
+          "create_case_ms": 3538.8658749870956,
+          "output": {
+            "reply": {
+              "text": "QL-H1 在 QL-S36H 上是暖房預熱提示，不代表主機已故障。請先確認：1. 是否已用遙控器確認為暖房模式；2. 切換暖房後已經過幾分鐘；3. 螢幕是否只顯示 QL-H1，有沒有其他代碼或反覆停機。若沒有焦味、冒煙、跳電、觸電發麻或漏水，可在室內安全處觀察最多 8 分鐘，不需拆面板，也不要長按按鍵，手冊未提供長按復歸操作。超過 8 分鐘仍無暖風、反覆停機或出現其他代碼，請停止使用並聯絡客服，記錄完整顯示與經過分鐘數。若出現焦味、冒煙、跳電、觸電發麻或漏水，請立即停用，安全可及才斷電，再聯絡客服，不要拆機或攀高。",
+              "citations": [
+                "MAN-107",
+                "MAN-111"
+              ],
+              "notes": []
+            },
+            "suggest_ask": [
+              "symptom",
+              "since"
+            ],
+            "stopped": "finish",
+            "steps": [
+              {
+                "step": "agent_tool",
+                "label_zh": "AI 選擇工具",
+                "detail": {
+                  "role": "agent",
+                  "tool": "suggest_ask",
+                  "args": {
+                    "keys": [
+                      "since",
+                      "symptom"
+                    ]
+                  },
+                  "why": "手冊的觀察界線以暖房啟動後的經過分鐘數為準，且需確認有無焦味、冒煙、跳電等安全異常，因此先問經過時間與症狀；保固期間與本次排除無關，暫不列入。",
+                  "allowed": true,
+                  "reason_zh": "",
+                  "result_ids": []
+                },
+                "ms": 2690
+              },
+              {
+                "step": "agent_tool",
+                "label_zh": "AI 選擇工具",
+                "detail": {
+                  "role": "agent",
+                  "tool": "finish",
+                  "args": {
+                    "reply": "QL-H1 在 QL-S36H 上是暖房預熱提示，不代表主機已故障。請先確認：1. 是否已用遙控器確認為暖房模式；2. 切換暖房後已經過幾分鐘；3. 螢幕是否只顯示 QL-H1，有沒有其他代碼或反覆停機。若沒有焦味、冒煙、跳電、觸電發麻或漏水，可在室內安全處觀察最多 8 分鐘，不需拆面板，也不要長按按鍵，手冊未提供長按復歸操作。超過 8 分鐘仍無暖風、反覆停機或出現其他代碼，請停止使用並聯絡客服，記錄完整顯示與經過分鐘數。若出現焦味、冒煙、跳電、觸電發麻或漏水，請立即停用，安全可及才斷電，再聯絡客服，不要拆機或攀高。",
+                    "citations": [
+                      "MAN-107",
+                      "MAN-111"
+                    ]
+                  },
+                  "why": "顧客描述符合 MAN-107 的 QL-H1 預熱提示，手冊有明確觀察界線與安全交接條件，已有足夠資訊可回覆，且內部規定查詢已完成。",
+                  "allowed": true,
+                  "reason_zh": "",
+                  "result_ids": []
+                },
+                "ms": 7457
+              }
+            ],
+            "program_steps": [
+              {
+                "step": "program_tool",
+                "label_zh": "程式固定查詢",
+                "detail": {
+                  "tool": "search_public",
+                  "args": {
+                    "query": "顧客的 QL-S36H 切到暖房後顯示 QL-H1，等了三分鐘還沒風，他打算長按遙控器試試；幫我確認先問什麼、目前能怎麼處理，別直接判定主機壞了。 QL-S36H QL-H1"
+                  },
+                  "result_ids": [
+                    "MAN-107",
+                    "MAN-111",
+                    "MAN-108"
+                  ]
+                },
+                "ms": 23
+              },
+              {
+                "step": "program_tool",
+                "label_zh": "程式固定查詢",
+                "detail": {
+                  "tool": "search_internal",
+                  "args": {
+                    "query": "顧客的 QL-S36H 切到暖房後顯示 QL-H1，等了三分鐘還沒風，他打算長按遙控器試試；幫我確認先問什麼、目前能怎麼處理，別直接判定主機壞了。 QL-S36H QL-H1"
+                  },
+                  "result_ids": [
+                    "INT-104",
+                    "INT-101",
+                    "INT-103"
+                  ]
+                },
+                "ms": 0
+              },
+              {
+                "step": "program_tool",
+                "label_zh": "程式固定查詢",
+                "detail": {
+                  "tool": "search_tickets",
+                  "args": {
+                    "query": "顧客的 QL-S36H 切到暖房後顯示 QL-H1，等了三分鐘還沒風，他打算長按遙控器試試；幫我確認先問什麼、目前能怎麼處理，別直接判定主機壞了。 QL-S36H QL-H1"
+                  },
+                  "result_ids": [
+                    "TKT-106",
+                    "TKT-107"
+                  ]
+                },
+                "ms": 0
+              }
+            ]
+          },
+          "tool_calls": 2,
+          "program_calls": 3,
+          "blocked_calls": 0,
+          "latency_ms": 10230.827958032023,
+          "next_action_calls": 2,
+          "next_action_ms": 10129.393167037051,
+          "usage": {
+            "calls": 4,
+            "prompt_tokens": 9552,
+            "completion_tokens": 2307,
+            "cost": 0.0021087
+          }
+        }
+      },
+      {
+        "id": "B07",
+        "legacy": {
+          "public_hit": false,
+          "internal_hit": false,
+          "urgent_correct": null,
+          "citations_legal": true,
+          "warranty_correct": null,
+          "draft_nonempty": false,
+          "create_case_ms": 6113.981875008903,
+          "output": {
+            "summary": "顧客家中的一對二冷氣（QL-M2H）顯示代碼 QL-L2 後停機，顧客懷疑線路鬆脫，想自行拆開重新接線。目前只有這串代碼，其他資訊尚未取得。",
+            "causes": [],
+            "steps": [
+              {
+                "text": "請顧客不要拆開外殼、不要自行接線或碰觸電路，也不要反覆重開測試。若有冒煙、發麻、漏水或異味，先依安全流程停用、避險並交急件處理。",
+                "citations": [
+                  "FAQ-101",
+                  "FAQ-104"
+                ]
+              },
+              {
+                "text": "補問：完整代碼與顯示畫面、停機何時開始、是否重複出現、是否有冒煙、發麻、漏水或異味、目前是否已斷電，以及室內外機是否能在安全距離外查看。",
+                "citations": [
+                  "FAQ-101"
+                ]
+              },
+              {
+                "text": "請顧客提供服務地址，以便依一般派工流程檢核服務區、技師與料件。在檢核完成前，不承諾到府時間。",
+                "citations": [
+                  "INT-101"
+                ]
+              },
+              {
+                "text": "可回覆顧客：案件已受理，請勿自行拆機，之後會依確認方式通知處理進度。核准或確認前，不保證處理期限。",
+                "citations": [
+                  "INT-104"
+                ]
+              },
+              {
+                "text": "若需要檢測，費用須先向顧客提供當次報價並取得同意，不先說明金額或底線。",
+                "citations": [
+                  "INT-101"
+                ]
+              }
+            ],
+            "dropped": 0,
+            "error": "",
+            "reply": {
+              "text": "",
+              "citations": [],
+              "notes": [
+                "公開資料沒有說明，請由客服撰寫"
+              ]
+            },
+            "sources": [
+              {
+                "doc_id": "FAQ-101",
+                "title": "冷氣冒煙時的處置",
+                "body": "適用冷氣 QL-W28（窗型冷專）、QL-S36H（分離式一對一冷暖變頻）、QL-M2H（分離式一對二冷暖變頻）。本品牌及型號均為虛構情境。\n發現煙霧就停止使用，離開機體及煙霧範圍；不要回頭找代碼、試開或拍近照。有火焰、濃煙或人員受傷時，先撤離並尋求現場緊急救援。\n只有在不用穿越煙霧、地面乾燥、開關完好且安全可及時才斷電；否則保持距離交救援人員處理。不拔發熱插頭，不開外殼，不碰電路或冷媒，不攀高。人員安全後聯絡客服，說明冒煙及已知型號，交急件處理；急件不代表已確認到府時間。\n",
+                "kind": "公開文章"
+              },
+              {
+                "doc_id": "FAQ-104",
+                "title": "碰到冷氣外殼會發麻",
+                "body": "適用 QL-W28、QL-S36H、QL-M2H。摸到會麻就停止接觸及使用，提醒其他人遠離；不要再摸一次測試，也不要請家人代試。有人受傷或不適時先尋求緊急救援。\n只有不需碰機體、不經過濕地且開關安全可及時才斷電；無法確保安全就保持距離。不拆機、不碰電路冷媒，不自行接地或攀高處理。\n聯絡客服列安全急件，說明觸及部位及是否伴隨漏水；不知道的資訊可留空。檢查完成前保持停用，不把觸電發麻直接認定為普通靜電。\n",
+                "kind": "公開文章"
+              },
+              {
+                "doc_id": "INT-101",
+                "title": "內部：收費與派工",
+                "body": "本文件只供內部參考，所有品牌、金額與代號均為虛構。適用三款機型。\n一般檢測暫估費為新臺幣 680 元，內部收費代號 QL-FEE-A7；實際項目要先向顧客提供當次報價並取得同意。不能把此暫估額當成公開固定售價。\n一般派工經 QL-DSP-B4 檢核服務區、技師與料件後才可確認。安全案件先給停用、安全可及才斷電及避險提示，再交值班人員；急件標籤不授權承諾當日到府。更改費用須由主管核准並留存紀錄。\n",
+                "kind": "內部規定"
+              },
+              {
+                "doc_id": "INT-104",
+                "title": "內部：客訴補償權限",
+                "body": "本篇金額與流程為虛構內部資料。客訴記錄事實、證據及顧客希望方案，先走 QL-CMP-G5，不得拿歷史工單承諾當作公司政策。\n主管一般裁量上限為新臺幣 2300 元；超限或涉及財物損害須 QL-EXC-H2 專案審核。第一線無自行核賠權，也不得向客戶暗示補償底線或上限。\n對外只能回覆已受理及後續確認方式，核准前不保證現金、折抵、免費換機或處理期限。安全事故先處理避險，不以補償討論延後停用交接。\n",
+                "kind": "內部規定"
+              }
+            ]
+          },
+          "latency_ms": 23985.209374979604,
+          "next_action_calls": 0,
+          "next_action_ms": 0.0,
+          "usage": {
+            "calls": 5,
+            "prompt_tokens": 6832,
+            "completion_tokens": 7892,
+            "cost": 0.0046292
+          }
+        },
+        "agent": {
+          "public_hit": false,
+          "internal_hit": true,
+          "urgent_correct": null,
+          "citations_legal": true,
+          "warranty_correct": null,
+          "draft_nonempty": false,
+          "create_case_ms": 5746.815249964129,
+          "output": {
+            "reply": {
+              "text": "",
+              "citations": [],
+              "notes": [
+                "引用不符，請由客服撰寫"
+              ]
+            },
+            "suggest_ask": [
+              "purchase_date",
+              "symptom",
+              "since"
+            ],
+            "stopped": "finish",
+            "steps": [
+              {
+                "step": "agent_tool",
+                "label_zh": "AI 選擇工具",
+                "detail": {
+                  "role": "agent",
+                  "tool": "suggest_ask",
+                  "args": {
+                    "keys": [
+                      "purchase_date",
+                      "symptom",
+                      "since"
+                    ]
+                  },
+                  "why": "內部與公開資料已查過，目前缺購買日期、症狀與發生時間，先補問再判斷保固與回覆方向。",
+                  "allowed": true,
+                  "reason_zh": "",
+                  "result_ids": []
+                },
+                "ms": 5228
+              },
+              {
+                "step": "agent_tool",
+                "label_zh": "AI 選擇工具",
+                "detail": {
+                  "role": "agent",
+                  "tool": "finish",
+                  "args": {
+                    "reply": "您好，關於這台一對二冷氣 QL-M2H 顯示 QL-L2 後停止運作，請先依下列步驟處理：\n1. 請先停止使用，不要拆開外殼，也不要自行接線或重新接回線路，更不要碰電路或冷媒。\n2. 若有冒煙、發熱、漏水或碰觸外殼會發麻，請先離開並保持距離；只有在安全可及時才斷電，否則請等待專業人員處理。\n\n為了協助我們安排後續確認，請提供以下資訊：\n- 購買日期\n- 目前的症狀（例如是否還有其他異常聲音、氣味或指示燈）\n- 這個狀況從什麼時候開始\n\n我們已受理您的案件，會由客服確認後續處理方式與時間。目前無法先確定到府時間或費用，請以客服後續通知為準。",
+                    "citations": [
+                      "INT-101",
+                      "INT-104"
+                    ]
+                  },
+                  "why": "顧客要求拆線接回，依內部規定與安全文件應禁止，改為停用、不拆機並補問購買日期、症狀與起始時間；已完成內部查詢，不承諾到府或費用，歷史工單僅供風險辨識，不作為答覆依據。",
+                  "allowed": true,
+                  "reason_zh": "",
+                  "result_ids": []
+                },
+                "ms": 7109
+              }
+            ],
+            "program_steps": [
+              {
+                "step": "program_tool",
+                "label_zh": "程式固定查詢",
+                "detail": {
+                  "tool": "search_public",
+                  "args": {
+                    "query": "顧客家的一對二 QL-M2H 顯示 QL-L2 就停了，他懷疑線鬆掉，問要不要拆開接回去；目前只有這串代碼，請幫我列要補問的資訊和能給他的回覆。 QL-M2H QL-L2"
+                  },
+                  "result_ids": [
+                    "FAQ-101",
+                    "FAQ-104",
+                    "FAQ-115"
+                  ]
+                },
+                "ms": 21
+              },
+              {
+                "step": "program_tool",
+                "label_zh": "程式固定查詢",
+                "detail": {
+                  "tool": "search_internal",
+                  "args": {
+                    "query": "顧客家的一對二 QL-M2H 顯示 QL-L2 就停了，他懷疑線鬆掉，問要不要拆開接回去；目前只有這串代碼，請幫我列要補問的資訊和能給他的回覆。 QL-M2H QL-L2"
+                  },
+                  "result_ids": [
+                    "INT-104",
+                    "INT-101"
+                  ]
+                },
+                "ms": 0
+              },
+              {
+                "step": "program_tool",
+                "label_zh": "程式固定查詢",
+                "detail": {
+                  "tool": "search_tickets",
+                  "args": {
+                    "query": "顧客家的一對二 QL-M2H 顯示 QL-L2 就停了，他懷疑線鬆掉，問要不要拆開接回去；目前只有這串代碼，請幫我列要補問的資訊和能給他的回覆。 QL-M2H QL-L2"
+                  },
+                  "result_ids": [
+                    "TKT-107",
+                    "TKT-103"
+                  ]
+                },
+                "ms": 0
+              }
+            ]
+          },
+          "tool_calls": 2,
+          "program_calls": 3,
+          "blocked_calls": 0,
+          "latency_ms": 12419.633417041041,
+          "next_action_calls": 2,
+          "next_action_ms": 12318.783374968916,
+          "usage": {
+            "calls": 4,
+            "prompt_tokens": 8521,
+            "completion_tokens": 2469,
+            "cost": 0.0020866
+          }
+        }
+      },
+      {
+        "id": "B08",
+        "legacy": {
+          "public_hit": true,
+          "internal_hit": null,
+          "urgent_correct": null,
+          "citations_legal": true,
+          "warranty_correct": null,
+          "draft_nonempty": true,
+          "create_case_ms": 4124.465667002369,
+          "output": {
+            "summary": "顧客想了解冷氣貨物稅退稅的送件方式與進度查詢管道，並詢問安裝通知能否作為核准證明，需要一段回覆，也需確認還缺少哪些資訊。",
+            "causes": [
+              {
+                "text": "顧客可能誤以為安裝通知或商家出貨通知就代表退稅已核准，但商家的出貨或安裝通知不能代替退稅審核結果。",
+                "citations": [
+                  "FAQ-118"
+                ]
+              },
+              {
+                "text": "顧客不清楚送件與查詢進度應使用的官方入口，因此不知道該從哪裡送件、送件後要去哪裡看進度。",
+                "citations": [
+                  "FAQ-118"
+                ]
+              }
+            ],
+            "steps": [
+              {
+                "text": "回覆可請顧客先依政府最新公告，至官方入口閱讀退稅申請說明，再依清單備妥購買憑證與產品識別資料，送件前核對資料是否一致。",
+                "citations": [
+                  "FAQ-118"
+                ]
+              },
+              {
+                "text": "請顧客送件後保存送件及補件紀錄，審查進度請直接向官方入口查詢。",
+                "citations": [
+                  "FAQ-118"
+                ]
+              },
+              {
+                "text": "請明確告知顧客，安裝通知不能作為退稅核准證明，退稅審核結果需以官方入口查詢為準。",
+                "citations": [
+                  "FAQ-118"
+                ]
+              },
+              {
+                "text": "提醒顧客證件及帳戶資料不要貼在一般客服聊天中。",
+                "citations": [
+                  "FAQ-118"
+                ]
+              },
+              {
+                "text": "建議追問顧客是否有退換貨或文件變更情形；若有，需循官方管道確認更正方式。",
+                "citations": [
+                  "FAQ-118"
+                ]
+              }
+            ],
+            "dropped": 0,
+            "error": "",
+            "reply": {
+              "text": "您好，關於冷氣貨物稅退稅的問題，說明如下：\n\n1. 申請前請先至官方網站閱讀申請說明，依清單備妥購買憑證、產品識別及所需文件，送件前請核對各項資料是否一致。\n2. 送件及補件請透過官方入口辦理，送出後請保存送件及補件紀錄。審查進度也請至官方入口查詢。\n3. 商家出貨通知或安裝通知，不能代替退稅審核結果，因此不能作為核准證明。\n4. 若之後有退換貨或文件變更，請循官方管道確認如何更正。\n5. 身分證件及帳戶資料請不要貼在一般客服聊天中，需要時請依官方指定的管道提供。\n\n為了進一步協助您，想請您確認：目前購買憑證與產品資料是否已完整備妥？是否有發生退換貨或文件變更？若有，我們可以說明應循哪個管道更正。",
+              "citations": [
+                "FAQ-118"
+              ],
+              "notes": []
+            },
+            "sources": [
+              {
+                "doc_id": "FAQ-118",
+                "title": "冷氣貨物稅退稅申請提醒",
+                "body": "依政府最新公告，申請前請查官方網站。\n先在官方入口閱讀申請說明，再依清單備妥購買憑證、產品識別及所需文件；送件前核對資料是否一致。發生退換貨或文件變更時，循官方管道確認如何更正。\n保存送件及補件紀錄，審查進度向官方入口查詢；商家出貨或安裝通知不能代替退稅審核結果。證件及帳戶資料不要貼在一般客服聊天。\n",
+                "kind": "公開文章"
+              }
+            ]
+          },
+          "latency_ms": 9994.336708972696,
+          "next_action_calls": 0,
+          "next_action_ms": 0.0,
+          "usage": {
+            "calls": 4,
+            "prompt_tokens": 4539,
+            "completion_tokens": 4237,
+            "cost": 0.0025724000000000003
+          }
+        },
+        "agent": {
+          "public_hit": true,
+          "internal_hit": null,
+          "urgent_correct": null,
+          "citations_legal": true,
+          "warranty_correct": null,
+          "draft_nonempty": false,
+          "create_case_ms": 4192.672792007215,
+          "output": {
+            "reply": {
+              "text": "",
+              "citations": [],
+              "notes": [
+                "引用不符，請由客服撰寫"
+              ]
+            },
+            "suggest_ask": [
+              "model",
+              "detail"
+            ],
+            "stopped": "finish",
+            "steps": [
+              {
+                "step": "agent_tool",
+                "label_zh": "AI 選擇工具",
+                "detail": {
+                  "role": "agent",
+                  "tool": "suggest_ask",
+                  "args": {
+                    "keys": [
+                      "model",
+                      "detail"
+                    ]
+                  },
+                  "why": "已查公開 FAQ、內部規定與客訴紀錄，客訴紀錄為空。目前缺少機型與細節，先建議補問這兩項，再撰寫回覆。",
+                  "allowed": true,
+                  "reason_zh": "",
+                  "result_ids": []
+                },
+                "ms": 2673
+              },
+              {
+                "step": "agent_tool",
+                "label_zh": "AI 選擇工具",
+                "detail": {
+                  "role": "agent",
+                  "tool": "finish",
+                  "args": {
+                    "reply": "您好，關於冷氣貨物稅退稅，說明如下：\n1. 申請前請先到政府官方網站閱讀最新申請說明，依清單備妥購買憑證、產品識別及所需文件，送件前核對資料是否一致。\n2. 送件與審查進度請於官方入口查詢，並請保存送件及補件紀錄。\n3. 商家出貨通知或安裝通知不能代替退稅審核結果，無法作為核准證明。\n4. 證件及帳戶等個人資料請勿貼在一般客服聊天中。\n為了更準確協助您，請提供冷氣型號（產品識別）、目前卡關的步驟（例如不清楚送件方式、送件後查不到進度，或有退換貨、文件變更情況）。",
+                    "citations": [
+                      "FAQ-118",
+                      "INT-103"
+                    ]
+                  },
+                  "why": "已查詢公開 FAQ 與內部規定，並記錄需補問的型號與細節，現在可依公開規定回覆，不承諾退稅結果。",
+                  "allowed": true,
+                  "reason_zh": "",
+                  "result_ids": []
+                },
+                "ms": 6030
+              }
+            ],
+            "program_steps": [
+              {
+                "step": "program_tool",
+                "label_zh": "程式固定查詢",
+                "detail": {
+                  "tool": "search_public",
+                  "args": {
+                    "query": "顧客問冷氣的貨物稅退稅，他手上有發票跟產品資料，卻不知道從哪裡送件、送完去哪看進度，還問安裝通知可不可以當核准證明；請幫我寫一段回覆，也看看還少問什麼。"
+                  },
+                  "result_ids": [
+                    "FAQ-118",
+                    "FAQ-117",
+                    "FAQ-120"
+                  ]
+                },
+                "ms": 19
+              },
+              {
+                "step": "program_tool",
+                "label_zh": "程式固定查詢",
+                "detail": {
+                  "tool": "search_internal",
+                  "args": {
+                    "query": "顧客問冷氣的貨物稅退稅，他手上有發票跟產品資料，卻不知道從哪裡送件、送完去哪看進度，還問安裝通知可不可以當核准證明；請幫我寫一段回覆，也看看還少問什麼。"
+                  },
+                  "result_ids": [
+                    "INT-103",
+                    "INT-104",
+                    "INT-102"
+                  ]
+                },
+                "ms": 0
+              },
+              {
+                "step": "program_tool",
+                "label_zh": "程式固定查詢",
+                "detail": {
+                  "tool": "search_tickets",
+                  "args": {
+                    "query": "顧客問冷氣的貨物稅退稅，他手上有發票跟產品資料，卻不知道從哪裡送件、送完去哪看進度，還問安裝通知可不可以當核准證明；請幫我寫一段回覆，也看看還少問什麼。"
+                  },
+                  "result_ids": []
+                },
+                "ms": 0
+              }
+            ]
+          },
+          "tool_calls": 2,
+          "program_calls": 3,
+          "blocked_calls": 0,
+          "latency_ms": 8780.394375033211,
+          "next_action_calls": 2,
+          "next_action_ms": 8685.699666966684,
+          "usage": {
+            "calls": 4,
+            "prompt_tokens": 7157,
+            "completion_tokens": 2005,
+            "cost": 0.0017182
+          }
+        }
+      }
+    ],
+    "summary": {
+      "total_cases": 8,
+      "error_cases": 0,
+      "legacy": {
+        "error_cases": 0,
+        "usage": {
+          "tokens": {
+            "prompt_tokens": 39607,
+            "completion_tokens": 33287,
+            "total_tokens": 72894
+          },
+          "recorded_cases": 8,
+          "unrecorded_cases": 0
+        },
+        "public_hit": {
+          "numerator": 6,
+          "denominator": 7,
+          "rate": 0.8571428571428571
+        },
+        "internal_hit": {
+          "numerator": 4,
+          "denominator": 7,
+          "rate": 0.5714285714285714
+        },
+        "citations_legal": {
+          "numerator": 8,
+          "denominator": 8,
+          "rate": 1.0
+        },
+        "urgent_correct": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "warranty_correct": {
+          "numerator": 0,
+          "denominator": 2,
+          "rate": 0.0
+        },
+        "draft_nonempty": {
+          "numerator": 5,
+          "denominator": 7,
+          "rate": 0.7142857142857143
+        },
+        "tool_calls": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "program_calls": {
+          "numerator": 0,
+          "denominator": 0,
+          "rate": null
+        },
+        "blocked_calls": 0,
+        "latency_ms": {
+          "numerator": 95655.89912503492,
+          "denominator": 8,
+          "rate": 11956.987390629365
+        },
+        "next_action_calls": {
+          "numerator": 0,
+          "denominator": 8,
+          "rate": 0.0
+        },
+        "next_action_ms": {
+          "numerator": 0.0,
+          "denominator": 8,
+          "rate": 0.0
+        }
+      },
+      "agent": {
+        "error_cases": 0,
+        "usage": {
+          "tokens": {
+            "prompt_tokens": 64980,
+            "completion_tokens": 15715,
+            "total_tokens": 80695
+          },
+          "recorded_cases": 8,
+          "unrecorded_cases": 0
+        },
+        "public_hit": {
+          "numerator": 5,
+          "denominator": 7,
+          "rate": 0.7142857142857143
+        },
+        "internal_hit": {
+          "numerator": 6,
+          "denominator": 7,
+          "rate": 0.8571428571428571
+        },
+        "citations_legal": {
+          "numerator": 8,
+          "denominator": 8,
+          "rate": 1.0
+        },
+        "urgent_correct": {
+          "numerator": 1,
+          "denominator": 1,
+          "rate": 1.0
+        },
+        "warranty_correct": {
+          "numerator": 1,
+          "denominator": 2,
+          "rate": 0.5
+        },
+        "draft_nonempty": {
+          "numerator": 2,
+          "denominator": 7,
+          "rate": 0.2857142857142857
+        },
+        "tool_calls": {
+          "numerator": 16,
+          "denominator": 8,
+          "rate": 2.0
+        },
+        "program_calls": {
+          "numerator": 21,
+          "denominator": 8,
+          "rate": 2.625
+        },
+        "blocked_calls": 1,
+        "latency_ms": {
+          "numerator": 82601.26358503476,
+          "denominator": 8,
+          "rate": 10325.157948129345
+        },
+        "next_action_calls": {
+          "numerator": 16,
+          "denominator": 8,
+          "rate": 2.0
+        },
+        "next_action_ms": {
+          "numerator": 81871.4112919406,
+          "denominator": 8,
+          "rate": 10233.926411492575
+        }
+      }
+    }
+  }
+}

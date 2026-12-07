@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>家電助理（Prototype）</title>
+  <style>
+    body { font-family: sans-serif; max-width: 800px; margin: 24px auto; padding: 0 16px; line-height: 1.5; }
+    textarea, input[type=text] { width: 100%; box-sizing: border-box; font-size: 16px; padding: 8px; }
+    button { font-size: 15px; margin: 4px 8px 4px 0; padding: 6px 12px; }
+    .examples button { display: block; width: 100%; text-align: left; margin-bottom: 6px; }
+    .box { border: 1px solid #ccc; padding: 12px; margin-top: 12px; }
+    .warn { background: #fff4e5; }
+    .internal { background: #f4f4f4; }
+    .muted { color: #555; font-size: 14px; }
+    #error { color: #b00020; }
+    .doc { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #ddd; white-space: pre-wrap; }
+    label { font-weight: bold; display: block; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <h1>家電助理</h1>
+  <p class="muted">系統只產生建議回覆，須經客服審核後才能使用。不會自動發送給客戶。</p>
+  <label for="question">客戶問題</label>
+  <textarea id="question" rows="3" maxlength="1000" placeholder="請輸入客戶問題"></textarea>
+  <p><button id="ask" type="button">產生建議</button></p>
+  <p id="error"></p>
+  <div class="examples">
+    <div>範例問題</div>
+  </div>
+  <div id="result" hidden>
+    <div class="box">
+      <div><strong>類別：</strong><span id="category"></span></div>
+      <div><strong>是否轉人工：</strong><span id="escalate"></span></div>
+      <div><strong>原因：</strong><span id="reasons"></span></div>
+      <div class="muted">遮罩後的問題：<span id="masked"></span></div>
+    </div>
+    <div class="box">
+      <label for="reply">建議回覆（客服審核後使用）</label>
+      <textarea id="reply" rows="6"></textarea>
+      <p><button id="copy" type="button">複製建議回覆</button> <span id="copied" class="muted"></span></p>
+    </div>
+    <div class="box">
+      <strong>引用文件</strong>
+      <div id="citations"></div>
+    </div>
+    <div class="box internal">
+      <strong>客服參考（僅內部，不可轉貼客戶）</strong>
+      <div id="agentrefs"></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var examples = [
+        "AP-300 換完濾網，蓋子也扣了，燈還亮，要按哪顆、按多久？",
+        "DH-12 連續排水的管子內徑要幾毫米？",
+        "發票抬頭打錯，開立已經二十天，還能申請更正嗎？",
+        "清淨機一開就冒煙，現在能再開看看嗎？",
+        "AP-300 要怎麼用手機連線遙控？"
+      ];
+      var box = document.querySelector(".examples");
+      var q = document.getElementById("question");
+      examples.forEach(function (text) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.textContent = text;
+        b.addEventListener("click", function () { q.value = text; });
+        box.appendChild(b);
+      });
+
+      function setText(id, text) {
+        document.getElementById(id).textContent = text;
+      }
+      function fillDocs(containerId, docs, emptyText) {
+        var el = document.getElementById(containerId);
+        el.textContent = "";
+        if (!docs || docs.length === 0) {
+          var p = document.createElement("p");
+          p.className = "muted";
+          p.textContent = emptyText;
+          el.appendChild(p);
+          return;
+        }
+        docs.forEach(function (d) {
+          var div = document.createElement("div");
+          div.className = "doc";
+          var h = document.createElement("div");
+          h.textContent = (d.doc_id || "") + "　" + (d.title || "");
+          var body = document.createElement("div");
+          body.textContent = d.body || "";
+          div.appendChild(h);
+          div.appendChild(body);
+          el.appendChild(div);
+        });
+      }
+
+      document.getElementById("ask").addEventListener("click", function () {
+        setText("error", "");
+        setText("copied", "");
+        var question = q.value;
+        fetch("/api/ask", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ question: question })
+        }).then(function (res) {
+          return res.json().then(function (data) { return { ok: res.ok, status: res.status, data: data }; });
+        }).then(function (r) {
+          if (!r.ok) {
+            document.getElementById("result").hidden = true;
+            setText("error", (r.data && r.data.error) ? r.data.error : ("請求失敗（" + r.status + "）"));
+            return;
+          }
+          var d = r.data;
+          document.getElementById("result").hidden = false;
+          setText("category", d.category_zh + "（" + d.category + "）");
+          setText("escalate", d.escalate ? "是" : "否");
+          setText("reasons", (d.reasons_zh && d.reasons_zh.length) ? d.reasons_zh.join("／") : "無");
+          setText("masked", d.masked_question || "");
+          document.getElementById("reply").value = d.customer_reply || "";
+          fillDocs("citations", d.citations, "沒有引用公開文件。");
+          fillDocs("agentrefs", d.agent_refs, "這次沒有可顯示的內部參考文件。");
+        }).catch(function () {
+          document.getElementById("result").hidden = true;
+          setText("error", "無法連到伺服器");
+        });
+      });
+
+      document.getElementById("copy").addEventListener("click", function () {
+        var text = document.getElementById("reply").value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { setText("copied", "已複製"); });
+        } else {
+          document.getElementById("reply").select();
+          document.execCommand("copy");
+          setText("copied", "已複製");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
