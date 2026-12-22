@@ -7,16 +7,23 @@
 
 ## 啟動與頁面
 
-已有專案虛擬環境及依賴時，在專案根目錄執行。真實模型讀取專案 `.env` 中已由設定持有人配置的設定：
+在專案根目錄操作。測試另需 Node.js。已有符合 `requirements.txt` 的虛擬環境可直接啟動，首次執行請先安裝：
 
 ```sh
-.venv/bin/python -m app.ac_server --port 8001 --llm openai
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
 ```
 
 離線決策表，不需網路：
 
 ```sh
 .venv/bin/python -m app.ac_server --port 8001 --llm offline
+```
+
+真實模型為選用模式，讀取專案 `.env` 中已由設定持有人配置的設定：
+
+```sh
+.venv/bin/python -m app.ac_server --port 8001 --llm openai
 ```
 
 - <http://127.0.0.1:8001/shop>：商店，右下角開啟 AI 客服。
@@ -27,23 +34,29 @@
 
 ## 架構與主要檔案
 
-```text
-顧客訊息 → 安全閘門（程式）
-             ├─ 急件／需人工 → 安全提醒／轉人工
-             └─ 可自助 → agent 迴圈（模型選工具 → 程式驗證 → 執行）
-                         → 出口把關（程式）→ 回覆／轉人工
-客服案件 → 急件分流（程式）
-             ├─ 急件 → 固定安全回覆，人工接手
-             └─ 其他 → 程式固定查公開／內部／有效舊案件
-                         ├─ fixed（預設）→ 固定工具流程 → 草稿
-                         └─ model（試驗）→ agent 迴圈
-                         → 出口把關（程式）→ 客服審核草稿
-各步驟 → 客服端 AI 處理過程面板
+```mermaid
+flowchart TD
+    C["顧客訊息"] --> CG["程式：core/ac_triage.py 與 app/ac_service.py 安全分流"]
+    CG -->|急件或需人工| CS["安全提醒／轉人工"]
+    CG -->|可自助且啟用真實模型| LOOP["程式：core/agent_loop.py 驗證並執行工具"]
+    CG -->|可自助且離線| OFF["程式：app/ac_llm.py 離線決策表"]
+    A["客服案件"] --> AG["程式：app/ac_service.py 急件分流"]
+    AG -->|急件| AS["固定安全回覆，由人工接手"]
+    AG -->|其他| K["程式：app/ac_service.py 查公開、內部與有效舊案件"]
+    K -->|fixed：固定工具流程| FIX["產生草稿：真實模式呼叫 LLM，離線模式用決策表"]
+    K -->|model：模型選工具| LOOP
+    LOOP -->|真實模式請求下一步| Model["LLM：經 llm/openai_client.py 選工具或提出回覆"]
+    Model --> LOOP
+    LOOP --> G["程式：app/ac_service.py 回覆出口把關"]
+    OFF --> G
+    FIX --> G
+    G --> CR["顧客回覆／轉人工，或交客服審核草稿"]
+    G --> T["app/ac_agent.html 顯示客服端處理過程"]
 ```
 
 安全閘門由程式控制優先級與路徑，分流模型可加嚴；「不進 agent」指不呼叫 `next_action`，不代表整輪完全沒有模型呼叫。保固日期由程式計算；內部規定可供客服 agent 參考，但對外草稿只准引用取得過的公開證據。依據：[規格 D、E 節](docs/ac/規格.md)。
 
-`agent_run` 與 `POST /api/agent/cases/{id}/agent_run` 都預設 fixed；JSON 可指定 `{"policy":"fixed"}` 或 `{"policy":"model"}`，其他值回 400。fixed 使用同樣工具，由程式固定安排檢索與保固計算，再呼叫一次模型產草稿，也沿用於消融對照。兩種 policy 的急件都直接使用固定安全回覆，面板記「急件固定回覆：不呼叫模型」；分類步驟另標示離線規則或模型。上次執行的模型呼叫數只計本次草稿／選工具，不含建案分類與處理卡，離線模式為 0。實作來源：[app/ac_service.py](app/ac_service.py) 的 `agent_run`。
+`POST /api/agent/cases/{id}/agent_run` 預設 fixed。JSON 可指定 `{"policy":"fixed"}` 或 `{"policy":"model"}`，其他值回 400。直接呼叫 Python 的 `agent_run` 時，預設參數為 `model`。fixed 使用同樣工具，由程式固定安排檢索與保固計算，再由模型或離線決策表產生草稿，也沿用於消融對照。兩種 policy 的急件都直接使用固定安全回覆，面板記「急件固定回覆：不呼叫模型」；分類步驟另標示離線規則或模型。上次執行的模型呼叫數只計本次草稿／選工具，不含建案分類與處理卡，離線模式為 0。實作來源：[app/ac_server.py](app/ac_server.py)、[app/ac_service.py](app/ac_service.py)。
 
 | 檔案 | 責任 |
 |---|---|
@@ -199,13 +212,19 @@
 .venv/bin/python -m pytest -q
 ```
 
-任務 66 實跑 `.venv/bin/python -m pytest -q` 共 1761 項（原有 1742 項＋新增 19 項），終端輸出如下（測試來源：`tests/`；執行要求：[task-66.md](ai-workflow/)），沒有呼叫真實模型：
+2026-12-22 在公開版實跑，**1792 項通過**，未呼叫真實模型。
+
+### 任務 66 歷史紀錄（2026-12-07 公開版已收錄，測試結果已被取代）
+
+任務 66 實跑 `.venv/bin/python -m pytest -q` 共 1761 項（原有 1742 項＋新增 19 項），以下保留當時的終端輸出（測試來源：`tests/`；執行要求：[task-66.md](ai-workflow/)），沒有呼叫真實模型：
 
 ```text
 46 failed, 1715 passed in 6.01s
 ```
 
 新增 `tests/test_ac_agent_policy_ui.py` 的 19 項全數通過。46 項既有測試失敗涉及預設 model 改為 fixed、路由轉送 policy、急件追加 trace 與雙按鈕／面板文案；依任務要求保留既有測試，未修改其判斷邏輯。另有評測測試顯示 `scripts/eval_agent.py` 的 agent 流程仍省略 policy，需後續明確指定 `policy="model"`，才能維持 agent／fixed 對照。
+
+### 評測指令
 
 評測題目檔在專案外，不附；以下路徑是替換用的範例，不是倉庫內附題庫：
 
@@ -300,7 +319,7 @@ python3 -m venv .venv
 .venv/bin/python -m pytest -q
 ```
 
-涵蓋流程、逐詞風險、遮罩、文件權限、最多三篇公開證據與第 2、3 篇的使用、檢索、模型假 client、HTTP handler、JS 語法與資料夾邊界。預設排除標記為 `real` 的測試；不需真實 API 或讀取專案 `.env`。Node.js 若不存在，前端語法測試會失敗，不會跳過。目前 v3.1 為 **685 項通過**；歷史 v3 為 449 項，版本與重播證據見 [評測明細](docs/評測明細.md)。
+涵蓋流程、逐詞風險、遮罩、文件權限、最多三篇公開證據與第 2、3 篇的使用、檢索、模型假 client、HTTP handler、JS 語法與資料夾邊界。預設排除標記為 `real` 的測試；不需真實 API 或讀取專案 `.env`。Node.js 若不存在，前端語法測試會失敗，不會跳過。2026-11-29 的歷史紀錄為 v3.1 **685 項通過**、v3 **449 項通過**，兩筆數字皆已被取代。版本與重播證據見 [糾正紀錄](docs/糾正紀錄.md) 與 [評測明細](docs/評測明細.md)。目前全庫結果見「測試與對照評測」。
 
 ### 離線評測
 
