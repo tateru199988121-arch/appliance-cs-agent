@@ -76,7 +76,7 @@ def run(llm: AgentLLM, role: str, state: dict, tools: list[dict], max_calls: int
     by_name = {tool["name"]: tool for tool in tools}
     descriptions = [{"name": tool["name"], "parameters": tool["parameters"]} for tool in tools]
     state.setdefault("observations", [])
-    steps = []
+    steps: list[dict] = []
     invalid = 0
     for _ in range(max_calls):
         started = perf_counter()
@@ -119,6 +119,6 @@ def run(llm: AgentLLM, role: str, state: dict, tools: list[dict], max_calls: int
                 return AgentRun("invalid", None, steps)
             continue
         state["observations"].append({"tool": name, "args": _masked(args), "result": _masked(result)})
-        if tool["terminal"]:
+        if tool is not None and tool["terminal"]:
             return AgentRun("finish", deepcopy(args), steps)
     return AgentRun("max_calls", None, steps)

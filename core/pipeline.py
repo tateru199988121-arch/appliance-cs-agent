@@ -1,6 +1,6 @@
 from datetime import date
 
-from core.models import CATEGORIES, Doc, Result
+from core.models import CATEGORIES, Doc, Hit, Result
 from core.permission import active, leaked, public_only, stale_value
 from core.pii import mask
 from core.ports import LLM, Retriever
@@ -21,7 +21,7 @@ def retrieve_public(question: str, evidence_pool: list[Doc], retriever: Retrieve
             rewritten = rewrite(question, [d.title for d in evidence_pool])
             if isinstance(rewritten, str) and rewritten.strip():
                 extra_hits = retriever.search(mask(rewritten), evidence_pool, k=3)
-                by_id = {}
+                by_id: dict[str, Hit] = {}
                 for hit in [*hits, *extra_hits]:
                     previous = by_id.get(hit.doc.doc_id)
                     if previous is None or hit.score > previous.score:

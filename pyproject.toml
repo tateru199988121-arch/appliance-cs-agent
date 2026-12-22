@@ -1,0 +1,24 @@
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+exclude = ["ai-workflow", "logs", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E402", "E501", "E701"]
+
+[tool.ruff.lint.per-file-ignores]
+"scripts/replay_checks.py" = ["E401", "E702"]
+"tests/conftest.py" = ["E401"]
+"tests/test_ac_service.py" = ["F401"]
+"tests/test_ac_task35.py" = ["F401", "F811"]
+"tests/test_ac_triage.py" = ["E731"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_untyped_defs = false
+check_untyped_defs = false
+exclude = ["^ai-workflow/", "^logs/", "^tests/"]

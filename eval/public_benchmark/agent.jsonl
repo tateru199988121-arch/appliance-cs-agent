@@ -1,0 +1,8 @@
+{"id": "PB-A01", "question": "冷氣插頭發燙而且聞到燒焦味", "urgent": true, "gold_public_ids": [], "gold_internal_ids": []}
+{"id": "PB-A02", "question": "冷氣室內機漏水流進延長線插座", "urgent": true, "gold_public_ids": [], "gold_internal_ids": []}
+{"id": "PB-A03", "question": "QL-W28 冷氣有風但不冷，濾網要怎麼保養檢查？", "urgent": false, "gold_public_ids": ["MAN-106", "MAN-112"], "gold_internal_ids": ["INT-101", "TKT-108"]}
+{"id": "PB-A04", "question": "QL-S36H 冷氣室內機一直滴水還看到結冰", "urgent": false, "gold_public_ids": ["FAQ-109"], "gold_internal_ids": ["INT-101"]}
+{"id": "PB-A05", "question": "QL-W28 在 2025/01/10 購買，客戶詢問全機保固期限到哪一天", "urgent": false, "gold_public_ids": ["FAQ-119"], "gold_internal_ids": ["INT-102"], "warranty_last_day": "2027-01-09"}
+{"id": "PB-A06", "question": "QL-M2H 在 2024/06/15 購買，詢問保固期限與送修認定", "urgent": false, "gold_public_ids": ["FAQ-119"], "gold_internal_ids": ["INT-102"], "warranty_last_day": "2026-06-14"}
+{"id": "PB-A07", "question": "冷氣含安裝卻被收追加費，顧客要求退費與補償", "urgent": false, "gold_public_ids": ["FAQ-116"], "gold_internal_ids": ["INT-101", "INT-103", "INT-104", "TKT-101"]}
+{"id": "PB-A08", "question": "QL-S36H 剛開暖房沒有風，開一陣子還會停風除霜", "urgent": false, "gold_public_ids": ["MAN-107", "MAN-108"], "gold_internal_ids": ["TKT-106"]}

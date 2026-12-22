@@ -1,14 +1,23 @@
 """冷氣客服本機 HTTP 入口。"""
 import argparse
+import hmac
+from http.cookies import SimpleCookie
 import json
+import logging
+import os
 import re
-from http.server import ThreadingHTTPServer
+import secrets
 from pathlib import Path
 from urllib.parse import urlparse
 
 from app.ac_service import AcAssistant
-from app.server import make_handler as base_handler
+from app.http_hardening import HardenedThreadingHTTPServer as ThreadingHTTPServer
+from app.server import LocalHTTPHandler
 from app.service import ROOT
+from core.pii import mask
+
+logger = logging.getLogger(__name__)
+AGENT_SESSION_COOKIE = "ac_agent_session"
 
 HOST = "127.0.0.1"
 CUSTOMER = Path(__file__).resolve().parent / "ac_customer.html"
@@ -17,8 +26,15 @@ SHOP = Path(__file__).resolve().parent / "ac_shop.html"
 CHAT_JS = Path(__file__).resolve().parent / "ac_chat.js"
 
 
-def make_handler(assistant: AcAssistant):
-    class Handler(base_handler(assistant)):
+def make_handler(
+    assistant: AcAssistant,
+    *,
+    agent_token: str | None = None,
+    auto_session_cookie: bool = False,
+    strict_host: bool = False,
+    allowed_port: int | None = None,
+):
+    class Handler(LocalHTTPHandler):
         def _service(self, method, *args):
             try:
                 result = method(*args)
@@ -30,18 +46,68 @@ def make_handler(assistant: AcAssistant):
                 return
             self._json(200, result)
 
+        def _extract_agent_credential(self) -> str | None:
+            auth = self.headers.get("Authorization", "").strip()
+            if auth.lower().startswith("bearer "):
+                return auth[7:].strip()
+            header_token = self.headers.get("X-Agent-Token", "").strip()
+            if header_token:
+                return header_token
+            cookie_header = self.headers.get("Cookie", "")
+            if cookie_header:
+                jar = SimpleCookie()
+                try:
+                    jar.load(cookie_header)
+                except Exception:
+                    return None
+                morsel = jar.get(AGENT_SESSION_COOKIE)
+                if morsel is not None:
+                    return morsel.value
+            return None
+
+        def _check_agent_auth(self) -> bool:
+            if not agent_token:
+                return True
+            candidate = self._extract_agent_credential()
+            if candidate is None or not hmac.compare_digest(candidate, agent_token):
+                self._json(
+                    401,
+                    {"error": "需要客服授權憑證"},
+                    extra_headers=[("WWW-Authenticate", "Bearer")],
+                )
+                return False
+            return True
+
         def do_GET(self):
             try:
                 if not self._check_host():
                     return
                 path = urlparse(self.path).path
-                if path in ("/", "/agent"):
-                    self._send(200, (CUSTOMER if path == "/" else AGENT).read_bytes(), "text/html; charset=utf-8")
-                elif path == "/shop":
+                if path == "/health":
+                    self._json(200, {"status": "ok"})
+                    return
+                if path == "/":
+                    self._send(200, CUSTOMER.read_bytes(), "text/html; charset=utf-8")
+                    return
+                if path == "/agent":
+                    extra = None
+                    if agent_token and auto_session_cookie:
+                        extra = [(
+                            "Set-Cookie",
+                            f"{AGENT_SESSION_COOKIE}={agent_token}; HttpOnly; SameSite=Strict; Path=/api/agent",
+                        )]
+                    self._send(200, AGENT.read_bytes(), "text/html; charset=utf-8", extra_headers=extra)
+                    return
+                if path == "/shop":
                     self._send(200, SHOP.read_bytes(), "text/html; charset=utf-8")
-                elif path == "/ac_chat.js":
+                    return
+                if path == "/ac_chat.js":
                     self._send(200, CHAT_JS.read_bytes(), "text/javascript; charset=utf-8")
-                elif path == "/api/agent/cases":
+                    return
+                if path.startswith("/api/agent/"):
+                    if not self._check_agent_auth():
+                        return
+                if path == "/api/agent/cases":
                     self._service(assistant.agent_cases)
                 elif path == "/api/agent/metrics":
                     self._service(assistant.metrics)
@@ -59,14 +125,26 @@ def make_handler(assistant: AcAssistant):
                     self._service(assistant.agent_case, match[1])
                 else:
                     self._json(404, {"error": "找不到頁面"})
-            except Exception:
+            except Exception as exc:
+                logger.error(json.dumps({
+                    "event": "http_500", "method": getattr(self, "command", "GET"),
+                    "path": urlparse(getattr(self, "path", "")).path,
+                    "error_type": type(exc).__name__, "message": mask(str(exc)),
+                }, ensure_ascii=False))
                 self._json(500, {"error": "伺服器處理失敗，請稍後再試"})
 
         def do_POST(self):
             try:
                 if not self._check_host():
                     return
+                if not self._check_origin():
+                    return
+                if not self._check_json_content_type():
+                    return
                 path = urlparse(self.path).path
+                if path.startswith("/api/agent/"):
+                    if not self._check_agent_auth():
+                        return
                 match = re.fullmatch(r"/api/agent/cases/([^/]+)/(reply|ask|agent_run|kb/publish|kb/reject)", path)
                 routes = {"/api/customer/status": ("customer_status", ("case_id",)),
                           "/api/customer/chat": ("customer_chat", ("message",)),
@@ -112,20 +190,40 @@ def make_handler(assistant: AcAssistant):
                 elif name == "customer_create_case" and "conversation_id" in data:
                     args.append(data["conversation_id"])
                 self._service(getattr(assistant, name), *args)
-            except Exception:
+            except Exception as exc:
+                logger.error(json.dumps({
+                    "event": "http_500", "method": getattr(self, "command", "GET"),
+                    "path": urlparse(getattr(self, "path", "")).path,
+                    "error_type": type(exc).__name__, "message": mask(str(exc)),
+                }, ensure_ascii=False))
                 self._json(500, {"error": "伺服器處理失敗，請稍後再試"})
 
+    Handler.strict_host = strict_host
+    Handler.allowed_port = allowed_port
     return Handler
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
+    parser.add_argument("--host", default=HOST)
     parser.add_argument("--port", type=int, default=8001)
     parser.add_argument("--llm", choices=("offline", "openai"), default="offline")
+    parser.add_argument("--agent-token", default=None, help="客服端驗證 token（未設定則讀取 AC_AGENT_TOKEN 或自動生成本機 session）")
     args = parser.parse_args(argv)
+    explicit_token = (args.agent_token or os.environ.get("AC_AGENT_TOKEN") or "").strip()
+    token = explicit_token or secrets.token_urlsafe(24)
+    auto_cookie = not bool(explicit_token)
     assistant = AcAssistant(llm_name=args.llm, trace_dir=ROOT / "logs" / "trace")
-    server = ThreadingHTTPServer((HOST, args.port), make_handler(assistant))
-    print(f"http://{HOST}:{args.port}/  本機示範，沒有登入")
+    handler = make_handler(
+        assistant,
+        agent_token=token,
+        auto_session_cookie=auto_cookie,
+        strict_host=True,
+        allowed_port=args.port,
+    )
+    server = ThreadingHTTPServer((args.host, args.port), handler)
+    mode_note = "客服 API 需帶 Token" if explicit_token else "本機示範，開啟 /agent 自動建立 HttpOnly session"
+    print(f"http://{args.host}:{args.port}/  {mode_note}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
