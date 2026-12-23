@@ -14,3 +14,4 @@ logs/verify
 tests
 ai-workflow
 dist
+.coverage
