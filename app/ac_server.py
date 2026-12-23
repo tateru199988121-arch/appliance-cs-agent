@@ -1,12 +1,14 @@
 """冷氣客服本機 HTTP 入口。"""
 import argparse
 import hmac
+import ipaddress
 from http.cookies import SimpleCookie
 import json
 import logging
 import os
 import re
 import secrets
+import sys
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -24,6 +26,21 @@ CUSTOMER = Path(__file__).resolve().parent / "ac_customer.html"
 AGENT = Path(__file__).resolve().parent / "ac_agent.html"
 SHOP = Path(__file__).resolve().parent / "ac_shop.html"
 CHAT_JS = Path(__file__).resolve().parent / "ac_chat.js"
+
+
+def _token_matches(candidate, expected: str) -> bool:
+    if not isinstance(candidate, str):
+        return False
+    return hmac.compare_digest(candidate.encode("utf-8"), expected.encode("utf-8"))
+
+
+def _is_loopback(host: str) -> bool:
+    if host == "localhost":
+        return True
+    try:
+        return ipaddress.ip_address(host).is_loopback
+    except ValueError:
+        return False
 
 
 def make_handler(
@@ -69,7 +86,7 @@ def make_handler(
             if not agent_token:
                 return True
             candidate = self._extract_agent_credential()
-            if candidate is None or not hmac.compare_digest(candidate, agent_token):
+            if candidate is None or not _token_matches(candidate, agent_token):
                 self._json(
                     401,
                     {"error": "需要客服授權憑證"},
@@ -77,6 +94,23 @@ def make_handler(
                 )
                 return False
             return True
+
+        def _login(self):
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 0 < length <= 1000:
+                    raise ValueError
+                data = json.loads(self.rfile.read(length).decode("utf-8"))
+                candidate = data["token"] if isinstance(data, dict) else None
+            except (ValueError, KeyError, UnicodeDecodeError):
+                candidate = None
+            if not agent_token or not _token_matches(candidate, agent_token):
+                self._json(401, {"error": "授權憑證錯誤"})
+                return
+            self._json(200, {"ok": True}, extra_headers=[(
+                "Set-Cookie",
+                f"{AGENT_SESSION_COOKIE}={agent_token}; HttpOnly; SameSite=Strict; Path=/api/agent",
+            )])
 
         def do_GET(self):
             try:
@@ -142,6 +176,9 @@ def make_handler(
                 if not self._check_json_content_type():
                     return
                 path = urlparse(self.path).path
+                if path == "/api/agent/login":
+                    self._login()
+                    return
                 if path.startswith("/api/agent/"):
                     if not self._check_agent_auth():
                         return
@@ -213,6 +250,13 @@ def main(argv=None) -> int:
     explicit_token = (args.agent_token or os.environ.get("AC_AGENT_TOKEN") or "").strip()
     token = explicit_token or secrets.token_urlsafe(24)
     auto_cookie = not bool(explicit_token)
+    if not explicit_token and not _is_loopback(args.host):
+        print(
+            f"拒絕啟動：綁定 {args.host!r}（非本機位址）時必須設定 token，"
+            "請用 --agent-token 或環境變數 AC_AGENT_TOKEN。",
+            file=sys.stderr,
+        )
+        return 2
     assistant = AcAssistant(llm_name=args.llm, trace_dir=ROOT / "logs" / "trace")
     handler = make_handler(
         assistant,

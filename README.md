@@ -42,6 +42,8 @@ python3 -m venv .venv
 
 - **本機示範模式（預設）**：綁定 `127.0.0.1:8001`，強制單一 `Host:port`、POST `Origin` 與 `Content-Type: application/json` 驗證，所有回應附帶安全標頭（`X-Content-Type-Options`、`X-Frame-Options: SAMEORIGIN`、`CSP`、`Referrer-Policy`）。未設定顯式 token 時，開啟 `/agent` 會自動發行隨機 `HttpOnly; SameSite=Strict` session cookie 保護 `/api/agent/*`。
 - **顯式金鑰模式**：透過 `--agent-token <TOKEN>` 或環境變數 `AC_AGENT_TOKEN` 啟動時，`/agent` 不會自動發放 cookie，存取 `/api/agent/*` 必須帶 `Authorization: Bearer <TOKEN>` 或 `X-Agent-Token: <TOKEN>`。
+  - 瀏覽器開 `/agent` 時，頁面會出現 token 輸入框；輸入正確 token 後由 `POST /api/agent/login` 發 `HttpOnly; SameSite=Strict` cookie。
+- **綁定非本機位址（例如 `0.0.0.0`）必須設定 token**，否則程式拒絕啟動（結束碼 2），避免對外自動發客服 cookie。
 
 ### 3. Docker 啟動
 
@@ -49,6 +51,8 @@ python3 -m venv .venv
 docker build -t appliance-cs-agent .
 docker run --rm -p 8001:8001 -e AC_AGENT_TOKEN=change-me appliance-cs-agent
 ```
+
+容器內綁定 `0.0.0.0`，所以**一定要帶 `AC_AGENT_TOKEN`**，否則容器會拒絕啟動；啟動後開 `http://localhost:8001/agent`，在頁面輸入同一個 token 登入。
 
 容器以非 root 使用者 `appuser` 執行，內建 `/health` `HEALTHCHECK`；如需真實模型可透過 `-e LLM_API_KEY=... -e LLM_MODEL=...` 注入。
 
