@@ -6,7 +6,7 @@ from typing import Any
 
 from app.service import CATEGORY_ZH, validate_question
 from core import agent_loop, warranty
-from core.ac_triage import fields_for, prefill
+from core.ac_triage import all_dates, fields_for, prefill
 from core.pii import mask
 
 
@@ -28,6 +28,38 @@ def _safe_warranty_check(assistant, purchase_date: str | None) -> dict | None:
     if "error" in checked or "last_day" not in checked:
         return None
     return checked
+
+
+_WARRANTY_WORDS = ("保固", "保修", "過保", "保期")
+
+
+def _resolve_purchase_date(conversation: dict) -> tuple[str | None, bool]:
+    """決定本輪採用的購買日；回傳 (日期, 是否因多個日期而無法確定)。
+
+    欄位明確填的購買日優先；否則從最新一則有日期的訊息往回找：只有一個日期就採用
+    （顧客更正時以最新為準），同一則訊息有多個不同日期就不猜。
+    """
+    explicit = str(conversation["values"].get("purchase_date", "")).strip()
+    if explicit:
+        dates = all_dates(explicit)
+        return (dates[0] if len(dates) == 1 else explicit), False
+    for text in reversed(conversation["messages"]):
+        dates = all_dates(text)
+        if len(dates) == 1:
+            return dates[0], False
+        if dates:
+            return None, True
+    return None, False
+
+
+def _asks_warranty(assistant, message: str) -> bool:
+    return any(w in message for w in _WARRANTY_WORDS) or assistant._triage_text(message).category == "warranty"
+
+
+def _mentions_date(text: str, iso: str) -> bool:
+    year, month, day = (int(part) for part in iso.split("-"))
+    compact = "".join(text.split())
+    return iso in text or f"{year}年{month}月{day}日" in compact
 
 
 def _attach_warranty_doc(assistant, conversation: dict, result: dict) -> None:
@@ -93,6 +125,13 @@ def customer_chat(assistant, conversation_id: str | None, message: str, values: 
         }, started))
         known = prefill(question)
         known.update(conversation["values"])
+        purchase_date, ambiguous_dates = _resolve_purchase_date(conversation)
+        if purchase_date:
+            known["purchase_date"] = purchase_date
+        else:
+            known.pop("purchase_date", None)
+        if conversation.get("warranty_source") != "model":
+            conversation["warranty"] = None
         fields = assistant._fields(route, known)
         conversation["asked"] = []
         result = {
@@ -107,6 +146,7 @@ def customer_chat(assistant, conversation_id: str | None, message: str, values: 
                 checked = _safe_warranty_check(assistant, known.get("purchase_date"))
                 if checked is not None:
                     conversation["warranty"] = checked
+                    conversation["warranty_source"] = "customer"
                     direct_text = _warranty_sentence(checked) + direct_text
             result["text"] = direct_text
         elif route.lane == "out_of_scope":
@@ -202,26 +242,32 @@ def customer_chat(assistant, conversation_id: str | None, message: str, values: 
                     articles=[],
                     fields=fields,
                 )
+            model_checked = None
             for item in state["observations"]:
                 if item["tool"] == "check_warranty" and "result" in item and "error" not in item["result"]:
-                    conversation["warranty"] = item["result"]
-            if route.category == "warranty" and conversation["warranty"] is None:
-                auto_checked = _safe_warranty_check(assistant, known.get("purchase_date"))
-                if auto_checked is not None:
-                    conversation["warranty"] = auto_checked
-            checked = conversation["warranty"]
-            if not followup_handoff and checked is not None:
-                sentence = _warranty_sentence(checked)
-                if answer_reason or run.stopped != "finish":
-                    result.update(
-                        type="answer",
-                        fields=[],
-                        text=sentence + "請參考下方文章；若沒解決，隨時找客服。",
-                    )
-                    _attach_warranty_doc(assistant, conversation, result)
-                elif result["type"] == "answer" and checked["last_day"] not in result["text"]:
-                    result["text"] = sentence + result["text"]
-                    _attach_warranty_doc(assistant, conversation, result)
+                    model_checked = item["result"]
+            model_checked = model_checked or conversation["warranty"]
+            checked = _safe_warranty_check(assistant, known.get("purchase_date"))
+            from_model = checked is None and not ambiguous_dates and model_checked is not None
+            if from_model:
+                checked = model_checked
+            conversation["warranty"] = checked
+            conversation["warranty_source"] = "model" if from_model else "customer"
+            if not followup_handoff and (from_model or _asks_warranty(assistant, message)):
+                if checked is not None:
+                    sentence = _warranty_sentence(checked)
+                    if answer_reason or run.stopped != "finish":
+                        result.update(
+                            type="answer",
+                            fields=[],
+                            text=sentence + "請參考下方文章；若沒解決，隨時找客服。",
+                        )
+                        _attach_warranty_doc(assistant, conversation, result)
+                    elif result["type"] == "answer" and not _mentions_date(result["text"], checked["last_day"]):
+                        result["text"] = sentence + result["text"]
+                        _attach_warranty_doc(assistant, conversation, result)
+                elif ambiguous_dates and result["type"] == "answer":
+                    result["text"] += "您提到了不只一個日期，請告訴我哪一天是購買日，我才能幫您算保固。"
         return assistant._customer_clean(result)
 
 
