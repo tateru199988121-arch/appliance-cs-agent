@@ -1,6 +1,7 @@
 """顧客端對話 Agent、自助檢索、建案、狀態查詢與補充資料流程。"""
 from copy import deepcopy
 from dataclasses import replace
+import re
 import time
 from typing import Any
 
@@ -33,23 +34,34 @@ def _safe_warranty_check(assistant, purchase_date: str | None) -> dict | None:
 _WARRANTY_WORDS = ("保固", "保修", "過保", "保期")
 
 
-def _resolve_purchase_date(conversation: dict) -> tuple[str | None, bool]:
-    """決定本輪採用的購買日；回傳 (日期, 是否因多個日期而無法確定)。
+_PURCHASE_WORDS = re.compile(r"買|購|入手|發票")
+_CLAUSE_BREAKS = re.compile(r"[,，。;；!！?？\n]")
+_DATE_REPLY_FILLER = re.compile(r"購買日期?|日期|是|的|喔|哦|啦|[\s\W_]")
+_DATE_TEXT = re.compile(r"[0-9０-９]{4}\s*(?:[-/年][0-9０-９]{1,2}[-/月][0-9０-９]{1,2}日?|[0-9０-９]{4})")
 
-    欄位明確填的購買日優先；否則從最新一則有日期的訊息往回找：只有一個日期就採用
-    （顧客更正時以最新為準），同一則訊息有多個不同日期就不猜。
+
+def _is_purchase_statement(text: str) -> bool:
+    """單一日期只有在同一子句提到購買，或整則只回覆日期時，才算購買日（故障日不算）。"""
+    if not _DATE_REPLY_FILLER.sub("", _DATE_TEXT.sub("", text)):
+        return True
+    return any(all_dates(part) and _PURCHASE_WORDS.search(part) for part in _CLAUSE_BREAKS.split(text))
+
+
+def _resolve_purchase_date(conversation: dict, message: str, values: dict) -> tuple[str | None, bool]:
+    """依本輪輸入更新並回傳 (購買日, 是否因多個日期而無法確定)；最新的說法覆蓋舊的。
+
+    本輪欄位填的值優先；其次是本輪訊息：同一則有多個不同日期就不猜；
+    只有故障日之類的日期時沿用先前的購買日。
     """
-    explicit = str(conversation["values"].get("purchase_date", "")).strip()
+    explicit = str(values.get("purchase_date", "")).strip()
+    dates = all_dates(explicit or message)
     if explicit:
-        dates = all_dates(explicit)
-        return (dates[0] if len(dates) == 1 else explicit), False
-    for text in reversed(conversation["messages"]):
-        dates = all_dates(text)
-        if len(dates) == 1:
-            return dates[0], False
-        if dates:
-            return None, True
-    return None, False
+        conversation["purchase"] = (dates[0] if len(dates) == 1 else explicit), False
+    elif len(dates) > 1:
+        conversation["purchase"] = None, True
+    elif dates and _is_purchase_statement(message):
+        conversation["purchase"] = dates[0], False
+    return conversation.get("purchase", (None, False))
 
 
 def _asks_warranty(assistant, message: str) -> bool:
@@ -125,7 +137,9 @@ def customer_chat(assistant, conversation_id: str | None, message: str, values: 
         }, started))
         known = prefill(question)
         known.update(conversation["values"])
-        purchase_date, ambiguous_dates = _resolve_purchase_date(conversation)
+        purchase_date, ambiguous_dates = _resolve_purchase_date(
+            conversation, message, {k: conversation["values"][k] for k in (values or {})},
+        )
         if purchase_date:
             known["purchase_date"] = purchase_date
         else:
