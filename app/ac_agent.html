@@ -11,7 +11,8 @@ main,form,#caseBody,.followup-option,.followup-option span{min-width:0}button,su
 @media(max-width:599px){.metrics-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.metric{display:flex;justify-content:space-between;align-items:center;gap:6px}.metric strong{flex-shrink:0}header>div{min-width:0}h1{font-size:20px}}
 </style></head><body>
 <header><div><h1>AI家電網｜客服工作台</h1><p>本機示範，沒有登入</p></div><a href="/shop">回到商店 ↗</a></header>
-<main><div class="metrics-overview"><div class="metrics" aria-label="服務概況"><div class="metric">顧客查詢<strong id="searches">0</strong></div><div class="metric">累計案件<strong id="cases">0</strong></div><div class="metric">安全急件<strong id="urgentCases">0</strong></div><div class="metric">自助解決率<strong id="rate">—</strong></div></div>
+<main><form id="loginForm" hidden style="background:white;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px"><label for="loginToken">客服授權 token（啟動時設定的 AC_AGENT_TOKEN）</label> <input id="loginToken" type="password" autocomplete="current-password" required> <button type="submit">登入</button> <span id="loginError" role="alert"></span></form>
+<div class="metrics-overview"><div class="metrics" aria-label="服務概況"><div class="metric">顧客查詢<strong id="searches">0</strong></div><div class="metric">累計案件<strong id="cases">0</strong></div><div class="metric">安全急件<strong id="urgentCases">0</strong></div><div class="metric">自助解決率<strong id="rate">—</strong></div></div>
 <div class="metrics" aria-label="處理效率"><div class="metric">每案平均來回<strong id="roundsAverage">—</strong></div><div class="metric">草稿原樣送出<strong id="draftUnchanged">0</strong></div><div class="metric">草稿修改<strong id="draftEdited">0</strong></div></div>
 </div>
 <p id="error" role="alert"></p><p class="muted" id="updated" role="status">每 5 秒自動更新案件清單與指標</p>
@@ -46,9 +47,16 @@ main,form,#caseBody,.followup-option,.followup-option span{min-width:0}button,su
   async function api(path, payload) {
     const options = payload === undefined ? {cache:'no-store'} : {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)};
     const response = await fetch(path, options); const data = await response.json();
+    if (response.status === 401) el('loginForm').hidden = false;
     if (!response.ok) throw new Error(data.error || '暫時無法取得資料');
     return data;
   }
+  el('loginForm').addEventListener('submit', async event => {
+    event.preventDefault();
+    const response = await fetch('/api/agent/login', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:el('loginToken').value})});
+    if (response.ok) { location.reload(); return; }
+    el('loginError').textContent = 'token 錯誤，請重新輸入';
+  });
   function documents(id, docs) {
     const box = el(id); box.textContent = '';
     if (!docs.length) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = '沒有相關文章。'; box.appendChild(p); }

@@ -40,7 +40,7 @@ class BM25Retriever:
         tokenized = [tokenize(f"{d.title}\n{d.body}") for d in docs]
         n = len(docs)
         avgdl = sum(len(t) for t in tokenized) / n
-        df = Counter()
+        df: Counter[str] = Counter()
         for terms in tokenized:
             df.update(set(terms))
         hits: list[Hit] = []

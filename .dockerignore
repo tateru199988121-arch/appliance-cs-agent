@@ -1,0 +1,17 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+.venv
+.pytest_cache
+__pycache__
+*.pyc
+*.pyo
+logs/trace
+logs/screens
+logs/verify
+tests
+ai-workflow
+dist
+.coverage

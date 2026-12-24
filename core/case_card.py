@@ -1,5 +1,5 @@
 """案件處理卡的模型能力與驗證介面；欄位使用 key 到遮罩值的對照。"""
-from typing import Protocol
+from typing import Any, Protocol
 
 from core.models import Doc
 from core.numbers import number_units
@@ -22,7 +22,7 @@ def validate_card(result: dict, question: str, fields: dict[str, str], evidence:
     summary = result["summary"]
     if not isinstance(summary, str) or not summary.strip() or not number_units(summary) <= customer_numbers:
         summary = question[:80]
-    validated = {"summary": mask(summary), "causes": [], "steps": [], "dropped": 0}
+    validated: dict[str, Any] = {"summary": mask(summary), "causes": [], "steps": [], "dropped": 0}
     for section in ("causes", "steps"):
         rows = result[section]
         if not isinstance(rows, list):
@@ -35,13 +35,13 @@ def validate_card(result: dict, question: str, fields: dict[str, str], evidence:
             valid = (isinstance(text, str) and bool(text.strip()) and len(text) <= 300
                      and isinstance(citations, list) and bool(citations)
                      and all(isinstance(cid, str) and cid in by_id for cid in citations))
-            if valid:
+            if valid and isinstance(text, str) and isinstance(citations, list):
                 allowed = customer_numbers.copy()
                 for cid in citations:
                     allowed.update(number_units(by_id[cid].title))
                     allowed.update(number_units(by_id[cid].body))
                 valid = number_units(text) <= allowed
-            if not valid:
+            if not valid or not isinstance(text, str) or not isinstance(citations, list):
                 validated["dropped"] += 1
             elif len(validated[section]) < 5:
                 validated[section].append({"text": mask(text), "citations": list(citations)})

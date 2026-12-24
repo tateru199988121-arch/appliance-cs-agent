@@ -77,6 +77,24 @@ def fields_for(category: str, lane: str) -> tuple[Field, ...]:
     return tuple(Field(k, _LABELS[k], k == "code") for k in ("model", *keys))
 
 
+def all_dates(text: str) -> list[str]:
+    """依出現順序列出文字中所有合法日期（ISO 格式、去重）。"""
+    text = unicodedata.normalize("NFKC", text).upper()
+    date_pattern = (r"(?<![0-9])([0-9]{4})(?:-([0-9]{2})-([0-9]{2})"
+                    r"|/([0-9]{1,2})/([0-9]{1,2})|([0-9]{2})([0-9]{2})"
+                    r"|年([0-9]{1,2})月([0-9]{1,2})日)(?![0-9])")
+    found: list[str] = []
+    for match in re.finditer(date_pattern, text):
+        try:
+            parts = [int(part) for part in match.groups() if part is not None]
+            iso = date(*parts).isoformat()
+        except ValueError:
+            continue
+        if iso not in found:
+            found.append(iso)
+    return found
+
+
 def prefill(text: str) -> dict[str, str]:
     text = unicodedata.normalize("NFKC", text).upper()
     out = {}
@@ -88,14 +106,7 @@ def prefill(text: str) -> dict[str, str]:
         match = re.search(pattern, text)
         if match:
             out[key] = (match.group(1) if key == "order_no" and match.group(1) else match.group())
-    date_pattern = (r"(?<![0-9])([0-9]{4})(?:-([0-9]{2})-([0-9]{2})"
-                    r"|/([0-9]{1,2})/([0-9]{1,2})|([0-9]{2})([0-9]{2})"
-                    r"|年([0-9]{1,2})月([0-9]{1,2})日)(?![0-9])")
-    for match in re.finditer(date_pattern, text):
-        try:
-            parts = [int(part) for part in match.groups() if part is not None]
-            out["purchase_date"] = date(*parts).isoformat()
-            break
-        except ValueError:
-            continue
+    dates = all_dates(text)
+    if dates:
+        out["purchase_date"] = dates[0]
     return out
