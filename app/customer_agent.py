@@ -4,6 +4,7 @@ from dataclasses import replace
 import re
 import time
 from typing import Any
+import unicodedata
 
 from app.service import CATEGORY_ZH, validate_question
 from core import agent_loop, warranty
@@ -34,33 +35,65 @@ def _safe_warranty_check(assistant, purchase_date: str | None) -> dict | None:
 _WARRANTY_WORDS = ("保固", "保修", "過保", "保期")
 
 
-_PURCHASE_WORDS = re.compile(r"買|購|入手|發票")
-_CLAUSE_BREAKS = re.compile(r"[,，。;；!！?？\n]")
-_DATE_REPLY_FILLER = re.compile(r"購買日期?|日期|是|的|喔|哦|啦|[\s\W_]")
-_DATE_TEXT = re.compile(r"[0-9０-９]{4}\s*(?:[-/年][0-9０-９]{1,2}[-/月][0-9０-９]{1,2}日?|[0-9０-９]{4})")
+# 預設「沒讀懂」：只有整句符合下列固定句型，才把日期當成購買日（NFKC、去空白後比對）。
+_DATE = r"(?:\d{4}-\d{2}-\d{2}|\d{4}/\d{1,2}/\d{1,2}|\d{8}|\d{4}年\d{1,2}月\d{1,2}日)"
+_TAIL = r"[喔哦啦]?"
+_PURCHASE_CLAUSES = tuple(re.compile(pattern) for pattern in (
+    rf"(?:我的?|[這那]台)?(?:QL-[A-Z0-9]+)?(?:冷氣)?是?[在於]?{_DATE}(?:買|購買|購入|入手)的?(?:冷氣)?{_TAIL}",
+    rf"(?:我的?)?(?:購買日期?|(?:買|購買)的?日期)[是為:]?{_DATE}{_TAIL}",
+))
+_DATE_ONLY_CLAUSE = re.compile(rf"(?:應該)?是?{_DATE}(?:才對)?{_TAIL}")
+_PREFACE_OR_QUESTION = re.compile(
+    r"不好意思|抱歉|你好|您好|更正(?:一下)?|不對|不是啦?|(?:我)?(?:剛剛|剛才)?(?:記|說|打)錯了?|"
+    r"(?:請問)?(?:這樣|那)?(?:(?:還)?(?:在|有沒有在|是不是在)?(?:保固|保修)(?:期限|期)?[內裡]?|"
+    r"還有(?:保固|保修)|(?:有沒有)?過保了?)[嗎呢嘛]?"
+)
+_MENTIONS_TIME = re.compile(
+    r"(?:19|20)\d\d|民國|\d年|\d月|\d{1,2}[/-]\d{1,2}|[去前今]年|上個?(?:月|週|禮拜)|[年月週天]前"
+)
+_TOUCHES_PURCHASE_DATE = re.compile(
+    r"買的|日期|購入|入手|發票|不對|錯(?!誤)|更早|[零〇一二三四五六七八九十兩]年(?!保固|保修)"
+)
+_RETRACTS = re.compile(r"不對|不是|記錯|說錯|打錯")
+_CONFIRM_DATE = "我還不能確定購買日期，請直接回覆購買日期（例如：2024/01/10 買的），我再幫您算保固。"
 
 
-def _is_purchase_statement(text: str) -> bool:
-    """單一日期只有在同一子句提到購買，或整則只回覆日期時，才算購買日（故障日不算）。"""
-    if not _DATE_REPLY_FILLER.sub("", _DATE_TEXT.sub("", text)):
-        return True
-    return any(all_dates(part) and _PURCHASE_WORDS.search(part) for part in _CLAUSE_BREAKS.split(text))
+def _read_purchase_date(text: str) -> str | None:
+    """確定讀懂整段話裡的購買日才回傳 ISO 日期，否則 None。"""
+    clauses = [
+        "".join(clause.split())
+        for clause in re.split(r"[,。;!?、~…\n]+", unicodedata.normalize("NFKC", text))
+        if clause.strip()
+    ]
+    dates = all_dates(text)
+    dated = [index for index, clause in enumerate(clauses) if _MENTIONS_TIME.search(clause)]
+    if len(dates) != 1 or len(dated) != 1:
+        return None
+    index = dated[0]
+    others = clauses[:index] + clauses[index + 1:]
+    if any(pattern.fullmatch(clauses[index]) for pattern in _PURCHASE_CLAUSES):
+        return None if any(_RETRACTS.search(clause) for clause in clauses[index + 1:]) else dates[0]
+    if _DATE_ONLY_CLAUSE.fullmatch(clauses[index]) and all(map(_PREFACE_OR_QUESTION.fullmatch, others)):
+        return dates[0]
+    return None
 
 
 def _resolve_purchase_date(conversation: dict, message: str, values: dict) -> tuple[str | None, bool]:
-    """依本輪輸入更新並回傳 (購買日, 是否因多個日期而無法確定)；最新的說法覆蓋舊的。
+    """依本輪輸入更新並回傳 (購買日, 是否沒把握而須追問)。
 
-    本輪欄位填的值優先；其次是本輪訊息：同一則有多個不同日期就不猜；
-    只有故障日之類的日期時沿用先前的購買日。
+    讀懂就用新日期覆蓋舊的；提到時間或更正購買日卻讀不懂，就丟掉舊日期改為追問。
     """
     explicit = str(values.get("purchase_date", "")).strip()
-    dates = all_dates(explicit or message)
-    if explicit:
-        conversation["purchase"] = (dates[0] if len(dates) == 1 else explicit), False
-    elif len(dates) > 1:
+    text = explicit or message
+    purchase_date = _read_purchase_date(text)
+    if purchase_date:
+        conversation["purchase"] = purchase_date, False
+    elif (
+        explicit
+        or _MENTIONS_TIME.search(unicodedata.normalize("NFKC", text))
+        or _TOUCHES_PURCHASE_DATE.search(text)
+    ):
         conversation["purchase"] = None, True
-    elif dates and _is_purchase_statement(message):
-        conversation["purchase"] = dates[0], False
     return conversation.get("purchase", (None, False))
 
 
@@ -137,14 +170,14 @@ def customer_chat(assistant, conversation_id: str | None, message: str, values: 
         }, started))
         known = prefill(question)
         known.update(conversation["values"])
-        purchase_date, ambiguous_dates = _resolve_purchase_date(
+        purchase_date, unsure_date = _resolve_purchase_date(
             conversation, message, {k: conversation["values"][k] for k in (values or {})},
         )
         if purchase_date:
             known["purchase_date"] = purchase_date
         else:
             known.pop("purchase_date", None)
-        if conversation.get("warranty_source") != "model":
+        if conversation.get("warranty_source") != "model" or unsure_date:
             conversation["warranty"] = None
         fields = assistant._fields(route, known)
         conversation["asked"] = []
@@ -262,7 +295,8 @@ def customer_chat(assistant, conversation_id: str | None, message: str, values: 
                     model_checked = item["result"]
             model_checked = model_checked or conversation["warranty"]
             checked = _safe_warranty_check(assistant, known.get("purchase_date"))
-            from_model = checked is None and not ambiguous_dates and model_checked is not None
+            # 有任何讀不懂的日期說法時，不採用模型自行挑的日期
+            from_model = checked is None and not unsure_date and model_checked is not None
             if from_model:
                 checked = model_checked
             conversation["warranty"] = checked
@@ -280,8 +314,10 @@ def customer_chat(assistant, conversation_id: str | None, message: str, values: 
                     elif result["type"] == "answer" and not _mentions_date(result["text"], checked["last_day"]):
                         result["text"] = sentence + result["text"]
                         _attach_warranty_doc(assistant, conversation, result)
-                elif ambiguous_dates and result["type"] == "answer":
-                    result["text"] += "您提到了不只一個日期，請告訴我哪一天是購買日，我才能幫您算保固。"
+        if unsure_date and route.lane not in ("urgent", "out_of_scope") and (
+            _asks_warranty(assistant, message) or _MENTIONS_TIME.search(message)
+        ):
+            result["text"] += _CONFIRM_DATE
         return assistant._customer_clean(result)
 
 
